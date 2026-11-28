@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -30,6 +32,9 @@ class MoreScreen extends ConsumerWidget {
     final unread = ref.watch(todayProvider).valueOrNull?.data.notificationsUnread ?? 0;
     final isAdmin = session.user?.isAdmin ?? false;
     final canAct = ref.watch(canActProvider); // eigene Konten und Listen ab Kind
+    ref.listen(pluginPagesProvider, (_, next) {
+      if (next.valueOrNull?.isNotEmpty ?? false) unawaited(warmPluginPageLinks(ref));
+    });
     final pluginPages = ref.watch(pluginPagesProvider).valueOrNull ?? const [];
     void open(Widget page) => Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
 
