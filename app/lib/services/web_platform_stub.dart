@@ -27,3 +27,6 @@ class PendingTab {
 }
 
 PendingTab openPendingTab() => PendingTab();
+
+/// Web only: opens a tab with its final address during a tap.
+void openTab(String url) {}

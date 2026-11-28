@@ -39,6 +39,7 @@ class MainShell extends ConsumerStatefulWidget {
 class _MainShellState extends ConsumerState<MainShell> {
   StreamSubscription<String>? _routes;
   StreamSubscription<void>? _refreshes;
+  AppLifecycleListener? _lifecycle;
 
   static List<(AppTab, IconData, IconData, String)> get _allDestinations => [
     (AppTab.today, Icons.wb_sunny_outlined, Icons.wb_sunny, l10n.tabToday),
@@ -75,7 +76,9 @@ class _MainShellState extends ConsumerState<MainShell> {
       if (!mounted) return;
       _openSharedLink();
       _openRequestedPluginPage(); // the app was started by a tap on the notification
+      unawaited(warmPluginPageLinks(ref));
     });
+    _lifecycle = AppLifecycleListener(onResume: () => unawaited(warmPluginPageLinks(ref)));
     if (widget.startPush) {
       final push = ref.read(pushServiceProvider);
       _routes = push.routes.listen((route) => openRoute(ref, route));
@@ -102,6 +105,7 @@ class _MainShellState extends ConsumerState<MainShell> {
 
   @override
   void dispose() {
+    _lifecycle?.dispose();
     _routes?.cancel();
     _refreshes?.cancel();
     super.dispose();
