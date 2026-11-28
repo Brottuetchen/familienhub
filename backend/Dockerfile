@@ -1,8 +1,19 @@
 # Familienhub – Backend + Web-App in einem Image
 
-# 1) Flutter-Web-App bauen (gleiche Oberfläche wie die Android-App)
-#    Lokal mit vorhandenem Flutter-Image bauen: --build-arg FLUTTER_IMAGE=<image>
-ARG FLUTTER_IMAGE=ghcr.io/cirruslabs/flutter:stable
+# 1) Build the Flutter web app (same UI as the Android app)
+#    Flutter comes from the official release archive, pinned to the version the CI uses (.github/workflows/*.yml).
+#    ghcr.io/cirruslabs/flutter stopped at 3.44 (Dart 3.12); since 2026-11-03 `pub get` failed there and no new image
+#    was published. Build locally with an existing Flutter image instead: --build-arg FLUTTER_IMAGE=<image>
+ARG FLUTTER_IMAGE=flutter-sdk
+FROM --platform=$BUILDPLATFORM debian:bookworm-slim AS flutter-sdk
+ARG FLUTTER_VERSION=3.47.7
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl git unzip xz-utils \
+    && rm -rf /var/lib/apt/lists/*
+RUN curl -fsSL "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_${FLUTTER_VERSION}-stable.tar.xz" \
+    | tar -xJ -C /opt
+ENV PATH=/opt/flutter/bin:$PATH
+RUN git config --global --add safe.directory '*' && flutter config --no-analytics >/dev/null && flutter precache --web
+
 # The web build is the same for every CPU, so it runs natively on the build machine
 FROM --platform=$BUILDPLATFORM ${FLUTTER_IMAGE} AS web
 ARG FH_VERSION=dev
