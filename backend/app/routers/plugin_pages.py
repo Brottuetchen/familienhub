@@ -14,12 +14,12 @@ from typing import Any, Dict, List, Optional
 from urllib.parse import quote
 
 from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import RedirectResponse, Response
 from pydantic import BaseModel, Field
-from sqlalchemy.orm import Session
 
 from app.core import i18n
-from app.core.database import get_db
+from app.core.database import SessionLocal
 from app.core.logging_config import get_logger
 from app.core.security import get_current_user
 from app.models.user import User
@@ -97,8 +97,21 @@ async def page_root_redirect(token: str):
     return RedirectResponse(f"{quote(token)}/", status_code=307, headers={"Cache-Control": "private, no-store"})
 
 
+def _page_user(user_id: int) -> Optional[User]:
+    """The person of a page link, detached from a session that is already closed again.
+
+    Plain def, run in the thread pool: a page opens many requests at once (a story's pictures), and holding one
+    pool connection per request on the event loop for the whole page call froze the server (prod 2026-11-28).
+    """
+    with SessionLocal() as db:
+        user = db.get(User, user_id)
+        if user is not None:
+            db.expunge(user)
+        return user
+
+
 @router.api_route("/plugin-pages/{token}/{path:path}", methods=["GET", "HEAD"], include_in_schema=False)
-async def serve_page(token: str, path: str, request: Request, db: Session = Depends(get_db)):
+async def serve_page(token: str, path: str, request: Request):
     try:
         claims = plugin_pages.verify_token(token)
     except plugin_pages.Expired:
@@ -107,7 +120,7 @@ async def serve_page(token: str, path: str, request: Request, db: Session = Depe
         raise _gone(404, NOT_FOUND)
     user_id, plugin_id, page_id = claims
     plugin, _page = _page_of(plugin_id, page_id)
-    user = db.get(User, user_id)
+    user = await run_in_threadpool(_page_user, user_id) if plugin is not None else None
     if plugin is None or user is None or not user.is_active:
         raise _gone(404, NOT_FOUND)
     # Encoded separators and dots are refused outright; Starlette hands over the decoded path

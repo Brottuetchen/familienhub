@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../l10n/l10n.dart';
 import '../../models/plugin_user.dart';
 import '../../providers/providers.dart';
+import '../../services/web_platform.dart' as webp;
 import '../../widgets/common.dart';
 import 'plugin_page_screen.dart';
 
@@ -31,9 +32,16 @@ final inAppPluginPagesProvider = Provider<bool>(
 /// Asks the hub for a fresh, short-lived link (the page cannot use the app's login) and opens it in the in-app
 /// WebView, or in the browser on the web.
 Future<void> openPluginPage(BuildContext context, WidgetRef ref, String plugin, String page, {String path = ''}) async {
+  final inApp = ref.read(inAppPluginPagesProvider);
+  // Web: open the tab before the first await, while the tap still counts as a user action (Safari, iPhone app).
+  final tab = !inApp && kIsWeb ? webp.openPendingTab() : null;
   try {
     final uri = await ref.read(apiClientProvider).pluginPageLink(plugin, page, path: path);
-    if (ref.read(inAppPluginPagesProvider)) {
+    if (tab != null) {
+      tab.go(uri.toString());
+      return;
+    }
+    if (inApp) {
       if (!context.mounted) return;
       await Navigator.of(context).push(
           MaterialPageRoute<void>(builder: (_) => PluginPageScreen(plugin: plugin, page: page, initialUri: uri)));
@@ -42,6 +50,7 @@ Future<void> openPluginPage(BuildContext context, WidgetRef ref, String plugin, 
     final opened = await ref.read(pageOpenerProvider)(uri);
     if (!opened && context.mounted) showInfo(context, l10n.pluginPageOpenFailed);
   } catch (e) {
+    tab?.close();
     if (context.mounted) showError(context, e);
   }
 }
