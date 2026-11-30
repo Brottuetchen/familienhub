@@ -1949,8 +1949,6 @@
   "pluginPageLoadFailed": "Die Seite ließ sich nicht laden",
   "pluginPageRetry": "Erneut versuchen",
   "pluginPageClose": "Schließen",
-  "pluginPageReady": "Die Seite ist bereit",
-  "pluginPageOpen": "Öffnen",
   "settingsHint": "Profil, Benachrichtigungen, Darstellung, Konten",
   "settingsGroupMe": "Ich",
   "settingsGroupNotifications": "Benachrichtigungen",

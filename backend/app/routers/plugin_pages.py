@@ -33,15 +33,16 @@ router = APIRouter(tags=["plugin-pages"])
 
 NOT_FOUND = "Seite nicht gefunden"
 # What a plugin page may load: its own files, inline scripts and styles (a single-file page is the common case),
-# images and media from the hub, small inline images. Nothing from other servers.
+# images and media from the hub, small inline images. Nothing from other servers. Only the hub itself may frame it: the
+# web app shows plugin pages in an iframe, since the app on the iPhone home screen opens no tabs from a tap.
 PAGE_HEADERS = {
     "Content-Security-Policy": ("default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; "
                                 "img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'self'; "
-                                "form-action 'self'; frame-ancestors 'none'"),
+                                "form-action 'self'; frame-ancestors 'self'"),
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "no-referrer",
     "Cache-Control": "private, no-store",
-    "X-Frame-Options": "DENY",
+    "X-Frame-Options": "SAMEORIGIN",
 }
 
 
