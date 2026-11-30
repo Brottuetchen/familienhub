@@ -19,14 +19,3 @@ void clearStartQuery() {}
 
 /// Server address of the web app incl. a sub-path prefix, e.g. `https://hub.example.org` (web only).
 String? pageBaseUrl() => null;
-
-/// Web only: a tab opened during a tap, filled in later (see the web implementation).
-class PendingTab {
-  void go(String url) {}
-  void close() {}
-}
-
-PendingTab openPendingTab() => PendingTab();
-
-/// Web only: opens a tab with its final address during a tap.
-void openTab(String url) {}

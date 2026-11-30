@@ -79,39 +79,3 @@ void clearStartQuery() {
 
 /// Server address of the web app: the page's base URL, which includes the Home Assistant ingress prefix.
 String? pageBaseUrl() => serverBaseFromPage(web.document.baseURI);
-
-/// A browser tab for a plugin page, opened while the tap is still running: Safari silently blocks `window.open`
-/// once it only follows the link request. Without a tab (blocked, or no tap such as a notification) the page opens
-/// in this window. Not for the app on the iPhone home screen: there a blank tab stays blank when it is pointed at
-/// the link later (prod 2026-11-28), so it gets [openTab] with a link fetched ahead of the tap.
-class PendingTab {
-  PendingTab._(this._window);
-  final web.Window? _window;
-
-  void go(String url) {
-    final tab = _window;
-    if (tab == null) {
-      web.window.location.href = url;
-    } else {
-      tab.location.href = url;
-    }
-  }
-
-  void close() => _window?.close();
-}
-
-PendingTab openPendingTab() {
-  final tab = web.window.open('', '_blank');
-  tab?.opener = null;
-  return PendingTab._(tab);
-}
-
-/// Opens [url] in a new tab right away (call it inside the tap). Blocked: the page opens in this window.
-void openTab(String url) {
-  final tab = web.window.open(url, '_blank');
-  if (tab == null) {
-    web.window.location.href = url;
-  } else {
-    tab.opener = null;
-  }
-}

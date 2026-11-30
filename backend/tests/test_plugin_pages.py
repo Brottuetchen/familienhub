@@ -191,6 +191,8 @@ def test_serves_page_without_bearer_with_strict_headers(client, plug):
                  "media-src 'self'", "img-src 'self' data:"):
         assert part in csp
     assert "http" not in csp
+    # the web app frames the page; nobody else may
+    assert "frame-ancestors 'self'" in csp and r.headers["x-frame-options"] == "SAMEORIGIN"
     assert r.headers["x-content-type-options"] == "nosniff"
     assert r.headers["referrer-policy"] == "no-referrer"
     assert r.headers["cache-control"] == "private, no-store"

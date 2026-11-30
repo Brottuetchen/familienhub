@@ -1224,8 +1224,6 @@
   "pluginPageLoadFailed": "The page could not be loaded",
   "pluginPageRetry": "Try again",
   "pluginPageClose": "Close",
-  "pluginPageReady": "The page is ready",
-  "pluginPageOpen": "Open",
   "settingsHint": "Profile, notifications, appearance, accounts",
   "settingsGroupMe": "Me",
   "settingsGroupNotifications": "Notifications",
