@@ -94,6 +94,10 @@ mixin AdminApi on ApiClientBase {
   Future<InviteInfo> renewInvite(int id) async =>
       InviteInfo.fromJson(await _send('POST', '/api/admin/invites/$id/renew') as Map<String, dynamic>);
 
+  /// One-time code for a person who forgot their password.
+  Future<InviteInfo> createResetCode(int userId) async =>
+      InviteInfo.fromJson(await _send('POST', '/api/admin/users/$userId/reset-code') as Map<String, dynamic>);
+
   Future<void> revokeInvite(int id) => _send('DELETE', '/api/admin/invites/$id');
 
   /// Einladungscode einlösen, eigenes Passwort setzen und anmelden.

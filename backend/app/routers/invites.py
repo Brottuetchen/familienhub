@@ -4,6 +4,7 @@
 - ``GET /api/admin/invites``: offene Einladungen (ohne Codes).
 - ``POST /api/admin/invites/{id}/renew``: neuer Code, der alte wird ungültig.
 - ``DELETE /api/admin/invites/{id}``: zurückziehen; hat sich die Person nie angemeldet, wird ihr Konto deaktiviert.
+- ``POST /api/admin/users/{id}/reset-code``: one-time code for a person who forgot their password (same rules).
 - ``POST /api/invites/accept`` (öffentlich): Code + Passwort → angemeldet. Begrenzte Fehlversuche.
 
 Mit Anmeldedienst (OIDC) meldet sich die Person einfach mit derselben E-Mail an; Name und Rolle stehen dann fest.
@@ -14,6 +15,8 @@ from __future__ import annotations
 import re
 import secrets
 from datetime import datetime, timedelta
+from pathlib import Path
+from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from pydantic import BaseModel, Field, field_validator
@@ -22,7 +25,7 @@ from sqlalchemy.orm import Session
 from app.config import settings
 from app.core.database import get_db
 from app.core.security import (check_rate_limit, create_access_token, create_refresh_token, get_password_hash,
-                               log_login_attempt, require_min_role, set_auth_cookies)
+                               log_login_attempt, require_min_role, revoke_all_refresh_tokens, set_auth_cookies)
 from app.models.invite import Invite
 from app.models.user import ROLE_ADMIN, VALID_ROLES, User
 
@@ -48,12 +51,20 @@ def _view(inv: Invite, user: User) -> dict:
         "id": inv.id, "user_id": user.id, "display_name": user.effective_name, "email": user.email,
         "username": user.username, "role": user.role, "created_at": inv.created_at.isoformat(),
         "expires_at": inv.expires_at.isoformat(), "expired": inv.expires_at < datetime.utcnow(),
+        "reset": user.last_login is not None,  # the person already had access: a password reset, not a first invite
     }
 
 
-def _issue(db: Session, user: User, admin: User) -> tuple[Invite, str]:
+def _issued_view(inv: Invite, user: User, code: str) -> dict:
+    """Answer with the code; it is shown only this once."""
+    return {**_view(inv, user), "code": code, "oidc": bool(settings.oidc_issuer and settings.oidc_client_id),
+            # false: this hub serves no APK, so the app points to the GitHub release instead of /downloads/
+            "downloads": bool(settings.downloads_dir and Path(settings.downloads_dir).is_dir())}
+
+
+def issue_code(db: Session, user: User, admin: Optional[User] = None) -> tuple[Invite, str]:
     code = _new_code()
-    inv = Invite(user_id=user.id, code_hash=Invite.hash(code), created_by=admin.id,
+    inv = Invite(user_id=user.id, code_hash=Invite.hash(code), created_by=admin.id if admin else None,
                  expires_at=datetime.utcnow() + timedelta(days=VALID_DAYS))
     db.add(inv)
     db.commit()
@@ -101,8 +112,8 @@ async def create_invite(data: InviteIn, db: Session = Depends(get_db), admin: Us
     db.add(user)
     db.commit()
     db.refresh(user)
-    inv, code = _issue(db, user, admin)
-    return {**_view(inv, user), "code": code, "oidc": bool(settings.oidc_issuer and settings.oidc_client_id)}
+    inv, code = issue_code(db, user, admin)
+    return _issued_view(inv, user, code)
 
 
 @router.get("/api/admin/invites")
@@ -125,8 +136,8 @@ async def renew_invite(invite_id: int, db: Session = Depends(get_db), admin: Use
     old, user = _open_invite(db, invite_id)
     old.revoked_at = datetime.utcnow()
     db.commit()
-    inv, code = _issue(db, user, admin)
-    return {**_view(inv, user), "code": code, "oidc": bool(settings.oidc_issuer and settings.oidc_client_id)}
+    inv, code = issue_code(db, user, admin)
+    return _issued_view(inv, user, code)
 
 
 @router.delete("/api/admin/invites/{invite_id}")
@@ -137,6 +148,28 @@ async def revoke_invite(invite_id: int, db: Session = Depends(get_db), _: User =
         user.is_active = False  # nie angemeldet: Konto ruht, bis man es wieder freischaltet
     db.commit()
     return {"revoked": True, "deactivated": not user.is_active}
+
+
+def reset_code(db: Session, user: User, admin: Optional[User] = None) -> tuple[Invite, str]:
+    """New code for an existing person; earlier open codes stop working, the old password works until redeemed."""
+    db.query(Invite).filter(Invite.user_id == user.id, Invite.used_at.is_(None), Invite.revoked_at.is_(None)).update(
+        {Invite.revoked_at: datetime.utcnow()}, synchronize_session=False)
+    db.commit()
+    return issue_code(db, user, admin)
+
+
+@router.post("/api/admin/users/{user_id}/reset-code", status_code=201)
+async def create_reset_code(user_id: int, db: Session = Depends(get_db), admin: User = Depends(admin_only)):
+    user = db.get(User, user_id)
+    if not user:
+        raise HTTPException(404, "Person nicht gefunden")
+    if user.id == admin.id:
+        # Otherwise an unlocked phone would be enough to take over the account without the current password
+        raise HTTPException(400, "Das eigene Passwort änderst du im Profil")
+    if not user.is_active:
+        raise HTTPException(409, "Dieses Konto ist deaktiviert")
+    inv, code = reset_code(db, user, admin)
+    return _issued_view(inv, user, code)
 
 
 class AcceptIn(BaseModel):
@@ -165,6 +198,7 @@ async def accept_invite(data: AcceptIn, request: Request, response: Response, db
     inv.used_at = now
     db.commit()
     log_login_attempt("einladung", ip, success=True, db=db)
+    revoke_all_refresh_tokens(user.id, db)  # after a reset, devices signed in with the old password are out
     access = create_access_token(data={"sub": user.username})
     refresh = create_refresh_token(user.id, db, request)
     set_auth_cookies(response, access, refresh)

@@ -1,5 +1,6 @@
 """Einladungen: Person anlegen, Code einlösen (eigenes Passwort), erneuern, zurückziehen."""
 
+import re
 from datetime import datetime, timedelta
 
 import pytest
@@ -76,6 +77,85 @@ def test_wrong_codes_are_rate_limited(client):
     codes = [client.post("/api/invites/accept", json={"code": "AAAA-AAAA-AAAA", "password": "lang-genug-123"}).status_code
              for _ in range(7)]
     assert codes[:5] == [403] * 5 and 429 in codes[5:]
+
+
+def _member(client, auth, email, password="altes-passwort"):
+    """A person who redeemed their invite and is signed in on one device."""
+    body = _invite(client, auth, email, name="Mia", role="partner").json()
+    done = client.post("/api/invites/accept", json={"code": body["code"], "password": password, "client": "app"}).json()
+    client.cookies.clear()
+    return body["user_id"], body["username"], done["refresh_token"]
+
+
+def test_reset_code_sets_new_password_and_ends_old_sessions(client, auth):
+    uid, username, old_refresh = _member(client, auth, "mia.reset1@example.org")
+    r = client.post(f"/api/admin/users/{uid}/reset-code", headers=auth)
+    assert r.status_code == 201, r.text
+    assert r.json()["reset"] is True and len(r.json()["code"]) == 14
+
+    def login(pw):
+        code = client.post("/api/auth/login", json={"username": username, "password": pw}).status_code
+        client.cookies.clear()
+        return code
+
+    assert login("altes-passwort") == 200  # still valid until the code is redeemed
+    done = client.post("/api/invites/accept", json={"code": r.json()["code"], "password": "neues-passwort", "client": "app"})
+    client.cookies.clear()
+    assert done.status_code == 200
+    assert login("altes-passwort") == 401 and login("neues-passwort") == 200
+    assert client.post("/api/auth/refresh", json={"refresh_token": old_refresh}).status_code == 401
+    assert client.post("/api/auth/refresh", json={"refresh_token": done.json()["refresh_token"]}).status_code == 200
+
+
+def test_second_reset_code_replaces_the_first(client, auth):
+    uid, _, _ = _member(client, auth, "mia.reset2@example.org")
+    first = client.post(f"/api/admin/users/{uid}/reset-code", headers=auth).json()["code"]
+    second = client.post(f"/api/admin/users/{uid}/reset-code", headers=auth).json()["code"]
+    assert client.post("/api/invites/accept", json={"code": first, "password": "neues-passwort"}).status_code == 403
+    assert client.post("/api/invites/accept", json={"code": second, "password": "neues-passwort"}).status_code == 200
+    client.cookies.clear()
+
+
+def test_reset_code_limits(client, auth):
+    uid, username, _ = _member(client, auth, "mia.reset3@example.org")
+    url = f"/api/admin/users/{uid}/reset-code"
+    assert client.post(url).status_code == 401
+    member = client.post("/api/auth/login", json={"username": username, "password": "altes-passwort"}).json()["access_token"]
+    client.cookies.clear()
+    assert client.post(url, headers={"Authorization": f"Bearer {member}"}).status_code == 403
+    me = client.get("/api/auth/me", headers=auth).json()["id"]
+    assert client.post(f"/api/admin/users/{me}/reset-code", headers=auth).status_code == 400  # own password: profile
+    assert client.post("/api/admin/users/999999/reset-code", headers=auth).status_code == 404
+    client.patch(f"/api/auth/users/{uid}", headers=auth, json={"is_active": False})
+    assert client.post(url, headers=auth).status_code == 409
+
+
+def test_withdrawing_a_reset_code_keeps_the_account(client, auth):
+    uid, _, _ = _member(client, auth, "mia.reset4@example.org")
+    code = client.post(f"/api/admin/users/{uid}/reset-code", headers=auth).json()
+    assert client.delete(f"/api/admin/invites/{code['id']}", headers=auth).json() == {"revoked": True, "deactivated": False}
+
+
+def test_reset_script_prints_a_working_code(client, auth, capsys):
+    from scripts.reset_password import main
+
+    _, username, _ = _member(client, auth, "mia.reset5@example.org")
+    assert main([]) == 2 and username in capsys.readouterr().out
+    assert main(["gibt-es-nicht"]) == 1
+    capsys.readouterr()
+    assert main([username.upper()]) == 0
+    code = re.search(r"[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}", capsys.readouterr().out).group(0)
+    assert client.post("/api/invites/accept", json={"code": code, "password": "neues-passwort"}).status_code == 200
+    client.cookies.clear()
+
+
+def test_invite_says_whether_the_hub_serves_the_apk(client, auth, monkeypatch, tmp_path):
+    from app.routers import invites
+
+    monkeypatch.setattr(invites.settings, "downloads_dir", None)
+    assert _invite(client, auth, "apk.inv1@example.org").json()["downloads"] is False
+    monkeypatch.setattr(invites.settings, "downloads_dir", str(tmp_path))
+    assert _invite(client, auth, "apk.inv2@example.org").json()["downloads"] is True
 
 
 @pytest.fixture(autouse=True)

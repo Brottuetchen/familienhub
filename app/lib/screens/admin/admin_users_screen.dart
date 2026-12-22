@@ -85,6 +85,19 @@ class _UserTile extends ConsumerWidget {
     }
   }
 
+  Future<void> _resetPassword(BuildContext context, WidgetRef ref) async {
+    try {
+      final code = await ref.read(apiClientProvider).createResetCode(user.id);
+      ref.invalidate(adminInvitesProvider);
+      if (context.mounted) {
+        await showModalBottomSheet<void>(context: context, isScrollControlled: true, useSafeArea: true,
+            builder: (_) => InviteResultSheet(invite: code));
+      }
+    } catch (e) {
+      if (context.mounted) showError(context, e);
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
@@ -134,6 +147,13 @@ class _UserTile extends ConsumerWidget {
                 ),
             ]),
           ],
+          if (!isMe && user.active)
+            TextButton.icon(
+              key: ValueKey('admin-user-reset-${user.id}'),
+              onPressed: () => _resetPassword(context, ref),
+              icon: const Icon(Icons.key_outlined, size: 18),
+              label: Text(l10n.resetPassword),
+            ),
           const Divider(height: 20),
         ]),
       ),
@@ -249,10 +269,10 @@ class _OpenInvites extends ConsumerWidget {
       for (final i in list)
         ListTile(
           key: ValueKey('invite-${i.id}'),
-          leading: Icon(i.expired ? Icons.timer_off_outlined : Icons.mail_outline),
+          leading: Icon(i.expired ? Icons.timer_off_outlined : i.reset ? Icons.key_outlined : Icons.mail_outline),
           title: Text(i.displayName),
           subtitle: Text('${i.email} · ${roleLabels[i.role] ?? i.role} · '
-              '${i.expired ? 'abgelaufen' : 'gültig bis ${localDate('d.M.').format(i.expiresAt!)}'}'),
+              '${i.expired ? l10n.codeExpired : l10n.codeValidUntil(localDate('d.M.').format(i.expiresAt!))}'),
           trailing: Row(mainAxisSize: MainAxisSize.min, children: [
             IconButton(
               tooltip: l10n.newCode,

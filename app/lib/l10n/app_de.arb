@@ -1005,9 +1005,9 @@
   "inviteCopied": "Einladung kopiert – jetzt z. B. per Messenger schicken",
   "copyText": "Text kopieren",
   "inviteCodeOnce": "Der Code wird nur jetzt angezeigt. Verloren? In der Familienliste einen neuen erzeugen.",
-  "enterInviteCode": "Den Code aus der Einladung eingeben (12 Zeichen)",
-  "redeemExplain": "Gib den Code aus deiner Einladung ein und lege dein eigenes Passwort fest.",
-  "inviteCode": "Einladungscode",
+  "enterInviteCode": "Den Code eingeben (12 Zeichen)",
+  "redeemExplain": "Gib den Code ein, den du bekommen hast, und lege dein eigenes Passwort fest.",
+  "inviteCode": "Code",
   "newPassword": "Neues Passwort",
   "redeemAndSignIn": "Einlösen und anmelden",
   "fromMe": "Von mir",
@@ -1967,5 +1967,50 @@
   "adminGroupSystem": "System",
   "areasTitle": "Bereiche",
   "areasHint": "Ungenutzte Bereiche für alle ausblenden",
-  "areasExplanation": "Ausgeschaltete Bereiche verschwinden bei allen aus der Leiste, aus „Mehr“ und von „Heute“. Es wird nichts gelöscht, und Mitteilungen kommen weiterhin."
+  "areasExplanation": "Ausgeschaltete Bereiche verschwinden bei allen aus der Leiste, aus „Mehr“ und von „Heute“. Es wird nichts gelöscht, und Mitteilungen kommen weiterhin.",
+  "resetPassword": "Passwort zurücksetzen",
+  "resetFor": "Neues Passwort für {name}",
+  "@resetFor": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "resetHello": "Hallo {name}, hier ist dein Code für ein neues Passwort im Familienhub.",
+  "@resetHello": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "resetStep1": "1. App öffnen und bei der Anmeldung „Passwort vergessen?“ tippen. Server-Adresse: {server}",
+  "@resetStep1": {
+    "placeholders": {
+      "server": {}
+    }
+  },
+  "resetStep2": "2. Code {code}{until} eingeben und ein neues Passwort festlegen.",
+  "@resetStep2": {
+    "placeholders": {
+      "code": {},
+      "until": {}
+    }
+  },
+  "resetHint": "Das alte Passwort gilt, bis der Code eingelöst ist. Danach sind alle anderen Geräte dieser Person abgemeldet.",
+  "forgotPassword": "Passwort vergessen?",
+  "forgotPasswordHelp": "Bitte einen Admin eurer Familie um einen Code: Mehr → Verwaltung → Familie & Rollen → Passwort zurücksetzen. Damit legst du ein neues Passwort fest.",
+  "forgotPasswordAdmin": "Bist du der einzige Admin? Dann erzeugt dieser Befehl auf dem Server den Code (Benutzername anhängen):",
+  "enterCode": "Code eingeben",
+  "inviteStep1Release": "1. App holen: Android unter {url} (APK-Datei) – iPhone: {server} in Safari öffnen und „Zum Home-Bildschirm“ wählen.",
+  "@inviteStep1Release": {
+    "placeholders": {
+      "url": {},
+      "server": {}
+    }
+  },
+  "codeExpired": "abgelaufen",
+  "codeValidUntil": "gültig bis {date}",
+  "@codeValidUntil": {
+    "placeholders": {
+      "date": {}
+    }
+  }
 }

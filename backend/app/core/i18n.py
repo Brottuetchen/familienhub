@@ -143,6 +143,7 @@ EN: Dict[str, str] = {
     "Dieses Aufgabenkonto gehört nicht zur aktuellen Sitzung": "This task account does not belong to the current session",
     "Dieses Habitica-Konto ist bereits zugeordnet": "This Habitica account is already linked",
     "Dieses Konto ist deaktiviert": "This account is disabled",
+    "Das eigene Passwort änderst du im Profil": "You change your own password in your profile",
     "Dieses Topic ist schon vergeben": "This topic is already taken",
     "Eigene Admin-Rechte kann man nicht entfernen": "You cannot remove your own admin rights",
     "Ein Theme „{name}“ gibt es schon": "A theme “{name}” already exists",

@@ -209,6 +209,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       .push(MaterialPageRoute<void>(builder: (_) => const AcceptInviteScreen())),
                   child: Text(l10n.redeemInvite),
                 ),
+                TextButton(
+                  key: const Key('login-forgot-password'),
+                  onPressed: _busy ? null : () => showDialog<void>(context: context, builder: (_) => const ForgotPasswordDialog()),
+                  child: Text(l10n.forgotPassword),
+                ),
                 ],
                 const SizedBox(height: 8),
                 if (!kIsWeb)

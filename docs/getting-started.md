@@ -66,6 +66,11 @@ APK and IPA are attached to each GitHub release: <https://github.com/Brottuetche
 ## 4. People and sign-in
 
 - **Invite people** under *Administration → Family & roles → Invite person*. The hub creates a message with the app link, server address and a one-time code (valid 7 days). The person redeems it in the app and sets their own password.
+- **Forgotten password:** *Administration → Family & roles → Reset password* creates a one-time code (valid 7 days). The person taps *Forgot password?* on the sign-in page, enters it and chooses a new password. The old password works until then; afterwards their other devices are signed out. If the only admin is locked out, create the code on the server (without a username it lists the usernames):
+
+  ```bash
+  docker compose exec familienhub python -m scripts.reset_password <username>
+  ```
 - **OIDC** (optional, e.g. Authentik, Keycloak):
   - Set `OIDC_ISSUER`, `OIDC_CLIENT_ID` and `OIDC_CLIENT_SECRET`, and register the redirect URIs from `.env.example` with the provider. Authentik providers need the grant types `authorization_code` and `refresh_token`.
   - Invited people sign in with the same email address.
