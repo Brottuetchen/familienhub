@@ -498,8 +498,9 @@ def _reset_sequences(conn: Connection) -> None:
         pk = list(table.primary_key.columns)
         if len(pk) == 1 and pk[0].autoincrement is not False and pk[0].type.python_type is int:
             col = pk[0].name
-            conn.execute(text(
-                f'SELECT setval(pg_get_serial_sequence(:t, :c), COALESCE(MAX("{col}"), 1), MAX("{col}") IS NOT NULL) '
+            # Table and column names come from the hub's own models, never from the archive or a request
+            conn.execute(text(  # nosemgrep: python.sqlalchemy.security.audit.avoid-sqlalchemy-text.avoid-sqlalchemy-text
+                f'SELECT setval(pg_get_serial_sequence(:t, :c), COALESCE(MAX("{col}"), 1), MAX("{col}") IS NOT NULL) '  # nosec B608
                 f'FROM "{table.name}"'), {"t": table.name, "c": col})
 
 
