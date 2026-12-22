@@ -199,6 +199,22 @@ def test_failing_and_slow_plugins_never_break_today(client, auth, make_plugin, m
     assert [c["key"] for c in r.json()["plugin_cards"]] == ["plugin:ext_good:ok"]
 
 
+def test_plugin_card_that_holds_up_today_is_logged(client, auth, make_plugin, monkeypatch, caplog):
+    make_plugin("ext_quick").cards = [{"id": "a", "title": "x"}]
+    slow = make_plugin("ext_slow")
+
+    async def cards(user, db):
+        await asyncio.sleep(0.1)
+        return [{"id": "b", "title": "y"}]
+
+    slow.cards = cards
+    monkeypatch.setattr("app.core.timing.SLOW_SECONDS", 0.05)
+    r = client.get("/api/today", headers=auth)
+    assert len(r.json()["plugin_cards"]) == 2
+    assert [m for m in caplog.messages if m.startswith("Plugin ")] == [
+        m for m in caplog.messages if m.startswith("Plugin ext_slow: today_cards took")] != []
+
+
 def test_plugin_with_missing_required_setting_runs_no_hooks(client, auth, make_plugin):
     plugin = make_plugin("ext_setup", settings=(Setting("EXT_SETUP_URL", "Address"),))
     plugin.cards = [{"id": "a", "title": "x"}]

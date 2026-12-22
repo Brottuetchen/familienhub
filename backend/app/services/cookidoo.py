@@ -12,6 +12,7 @@ from typing import Any, Awaitable, Callable, Dict, List, Optional
 
 from app.core.logging_config import get_logger
 from app.plugins.base import get_setting
+from app.services.last_known import LastKnown
 
 logger = get_logger("service.cookidoo")
 
@@ -72,9 +73,12 @@ class CookidooService:
         self._client = None
         self._cfg: Optional[Dict[str, str]] = None
         self._lock = asyncio.Lock()
+        # A session ends about once a day; the new login takes seconds and must not hold up "Today"
+        self._weeks = LastKnown(keep=24 * 3600)
 
     def reset(self) -> None:
         self._client, self._cfg = None, None
+        self._weeks.clear()
 
     @property
     def configured(self) -> bool:
@@ -128,22 +132,32 @@ class CookidooService:
         while day <= end:
             weeks.append(day)
             day += timedelta(days=7)
+        cfg = config() or {}
         out: Dict[str, List[Dict[str, Any]]] = {}
         for monday in weeks:
-            for d in await self.call(lambda c, m=monday: c.get_recipes_in_calendar_week(m)):
-                if not (start.isoformat() <= d.id <= end.isoformat()):
-                    continue
-                out[d.id] = [{
-                    "title": r.name, "source": "cookidoo", "cookidoo_id": r.id, "minutes": minutes(r.total_time),
-                    "image": r.thumbnail or r.image, "url": r.url,
-                } for r in d.recipes]
+            key = (cfg.get("email"), cfg.get("country"), cfg.get("language"), monday)
+            for iso, recipes in (await self._weeks.get(key, lambda m=monday: self._week(m))).items():
+                if start.isoformat() <= iso <= end.isoformat():
+                    out[iso] = recipes
         return out
 
+    async def _week(self, monday: date) -> Dict[str, List[Dict[str, Any]]]:
+        return {d.id: [{
+            "title": r.name, "source": "cookidoo", "cookidoo_id": r.id, "minutes": minutes(r.total_time),
+            "image": r.thumbnail or r.image, "url": r.url,
+        } for r in d.recipes] for d in await self.call(lambda c: c.get_recipes_in_calendar_week(monday))}
+
     async def add(self, day: date, recipe_id: str) -> None:
-        await self.call(lambda c: c.add_recipes_to_calendar(day, [recipe_id]))
+        try:
+            await self.call(lambda c: c.add_recipes_to_calendar(day, [recipe_id]))
+        finally:
+            self._weeks.clear()
 
     async def remove(self, day: date, recipe_id: str) -> None:
-        await self.call(lambda c: c.remove_recipe_from_calendar(day, recipe_id))
+        try:
+            await self.call(lambda c: c.remove_recipe_from_calendar(day, recipe_id))
+        finally:
+            self._weeks.clear()
 
     async def recipe(self, recipe_id: str) -> Dict[str, Any]:
         r = await self.call(lambda c: c.get_recipe_details(recipe_id))

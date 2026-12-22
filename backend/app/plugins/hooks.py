@@ -10,8 +10,10 @@ from __future__ import annotations
 
 import asyncio
 import re
+import time
 from typing import Any, Awaitable, Callable, Dict, List, Optional, Tuple
 
+from app.core import timing
 from app.core.logging_config import get_logger
 from app.plugins.base import Plugin
 
@@ -140,6 +142,7 @@ def sanitize_cards(plugin: Plugin, raw: Any) -> List[Dict[str, Any]]:
 
 
 async def _today_cards_of(plugin: Plugin, user, db) -> List[Dict[str, Any]]:
+    started = time.monotonic()
     try:
         raw = await asyncio.wait_for(plugin.today_cards(user, db), TODAY_CARDS_TIMEOUT)
     except asyncio.TimeoutError:
@@ -148,6 +151,9 @@ async def _today_cards_of(plugin: Plugin, user, db) -> List[Dict[str, Any]]:
     except Exception as exc:  # noqa: BLE001 - a plugin must never break "Today"
         logger.warning("Plugin %s: today_cards failed: %s", plugin.id, type(exc).__name__)
         return []
+    took = time.monotonic() - started
+    if took > timing.SLOW_SECONDS:  # "Today" waits for the slowest card, like it does for its own sources
+        logger.warning("Plugin %s: today_cards took %.0f ms", plugin.id, took * 1000)
     return sanitize_cards(plugin, raw)
 
 

@@ -7,6 +7,7 @@ import httpx
 from fastapi import HTTPException
 from sqlalchemy.exc import IntegrityError
 
+from app.connectors.base import tls_context
 from app.core.crypto import decrypt
 from app.core.logging_config import get_logger
 from app.models.habitica import HabiticaAccount, HabiticaSelection, HabiticaOperation
@@ -44,7 +45,7 @@ async def remote_request(account, method, path, **kwargs):
         raise HTTPException(409, "Habitica ist deaktiviert oder der Server wurde geändert")
     if method != "GET" and not writes_allowed(account):
         raise HTTPException(409, "Native Schreibfreigabe fehlt: Betreiber muss zuerst den Single-Writer-Übergang prüfen")
-    async with httpx.AsyncClient(timeout=10, follow_redirects=False) as client:
+    async with httpx.AsyncClient(timeout=10, follow_redirects=False, verify=tls_context(True)) as client:
         response = await client.request(method, f"{account.server_url}/api/v3/{path}", headers={
             "x-api-user": account.remote_user_id, "x-api-key": decrypt(account.api_key_enc), "x-client": "familienhub"}, **kwargs)
         response.raise_for_status()
