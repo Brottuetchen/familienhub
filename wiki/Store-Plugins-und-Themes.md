@@ -36,7 +36,7 @@ Im Menü des Plugins unter *Plugins & Zugänge* → *Entfernen*: Das Plugin wird
 - Jede Installation und Änderung der Quellen steht im Log (*Verwaltung → Log*).
 - Der Hub braucht ausgehendes HTTPS zu GitHub-Servern (raw.githubusercontent.com, codeload.github.com; für Plugins auch api.github.com und Python-Paketquellen). Ein Reverse Proxy darf die Installation nicht nach kurzer Zeit abbrechen, siehe [Reverse Proxy und HTTPS](Reverse-Proxy-und-HTTPS).
 
-## Die sieben offiziellen Plugins
+## Die offiziellen Plugins
 
 Sie laufen auf jeder stabilen Version ab 1.0.0. Braucht ein Plugin eine neuere Version, sagt es das bei der Installation ([Fehlerbehebung](Fehlerbehebung#plugin-braucht-eine-neuere-version)).
 
@@ -49,8 +49,10 @@ Sie laufen auf jeder stabilen Version ab 1.0.0. Braucht ein Plugin eine neuere V
 | [Abfahrten](Plugin-Departures) | Nächste Bus- und Bahnabfahrten an eurer Haltestelle |
 | [Grocy](Plugin-Grocy) | Grocy als Einkaufsliste, bald ablaufende Vorräte |
 | [Tandoor](Plugin-Tandoor) | Tandoor als Rezeptquelle |
+| [Rückblick](https://github.com/Brottuetchen/familienhub-store/tree/main/plugins/recap) | Monats- und Jahresrückblick pro Person als Story: Serien, Musik, Hörbücher, Podcasts, Fotos, Spiele (ab 1.1.0) |
+| [Adventskalender](https://github.com/Brottuetchen/familienhub-store/tree/main/plugins/advent) | 24 Türchen mit Rätseln, eigener Fortschritt pro Person, Überraschungen vom Admin (ab 1.1.0) |
 
-**Ehrlicher Hinweis:** Alle sieben wurden bisher **nur gegen simulierte Antworten** automatisch getestet, teils mit einzelnen Ausnahmen (siehe die jeweilige Seite). Rechnet mit Abweichungen bei eurer Version und meldet sie als Issue.
+**Ehrlicher Hinweis:** Immich, Rückblick und Adventskalender laufen im Alltag einer Familie. Die übrigen wurden bisher **nur gegen simulierte Antworten** getestet, teils mit einzelnen Ausnahmen (siehe die jeweilige Seite). Rechnet mit Abweichungen bei eurer Version und meldet sie als Issue.
 
 ## Themes
 

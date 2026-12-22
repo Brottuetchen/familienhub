@@ -43,7 +43,7 @@ Ja, genau dafür gibt es Plugins: Der Hub zeigt die Daten an und lässt sie, wo 
 Der offizielle Store listet nur geprüfte Einträge, jeweils an einen genauen Commit gebunden. Plugins laufen trotzdem **mit vollem Zugriff im Hub**; es gibt keine Sandbox. Installiert nur, was ihr versteht oder wem ihr traut. Details: [Store](Store-Plugins-und-Themes).
 
 ### Sind die Plugins schon an echten Geräten getestet?
-Die offiziellen Plugins wurden bisher mit **simulierten Antworten** getestet; Ausnahmen stehen auf den jeweiligen Seiten (z. B. wurde die Abfahrten-Anzeige manuell gegen eine echte Instanz geprüft). Rechnet mit Abweichungen und meldet sie bitte.
+Immich, Rückblick und Adventskalender laufen im Alltag einer Familie. Die übrigen offiziellen Plugins wurden bisher mit **simulierten Antworten** getestet; Ausnahmen stehen auf den jeweiligen Seiten (z. B. wurde die Abfahrten-Anzeige manuell gegen eine echte Instanz geprüft). Rechnet mit Abweichungen und meldet sie bitte.
 
 ### Wie sicher ist die Bildschirmzeit-Sperre?
 Sie ist **kein Sicherheitsprodukt**; DNS-Sperren lassen sich umgehen. Details auf [Plugin: Bildschirmzeit](Plugin-Screentime).
