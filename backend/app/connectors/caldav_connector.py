@@ -13,6 +13,7 @@ from __future__ import annotations
 import asyncio
 import re
 from datetime import date, datetime, timedelta
+from functools import partial
 from typing import Any, Dict, List, Optional
 
 from app.config import settings
@@ -87,8 +88,8 @@ class CalDAVConnector(BaseConnector):
     def _account_key(self) -> str:
         return caldav_cache.account_key(self.url, self.username, self.password)
 
-    def _calendars(self):
-        return caldav_cache.calendars(self.url, self.username, self.password)
+    def _calendars(self, current: bool = False):
+        return caldav_cache.calendars(self.url, self.username, self.password, current=current)
 
     async def list_calendars(self) -> List[Dict[str, Any]]:
         """Calendars of this account that hold events: id, name, colour, url."""
@@ -225,26 +226,32 @@ class CalDAVConnector(BaseConnector):
             self.logger.warning("python 'caldav' package not installed – calendar disabled")
             return []
 
-        results: List[Dict[str, Any]] = []
-
-        for info in self._calendars():
-            if info.supports("VEVENT") is False:
-                continue  # task-only list: nothing to ask
-            calendar = info.cal
-            cal_id = calendar_id(info.url)  # as listed; search() rewrites calendar.url
-            cal_name = info.name or "Kalender"
-            cal_color = info.color
+        def read(calendar):
             try:
                 found = calendar.search(start=start, end=end, event=True, expand=True)
-            except Exception:  # noqa: BLE001
+            except Exception as exc:  # noqa: BLE001
+                if caldav_cache.is_network_error(exc):
+                    raise
                 # Nicht alle Server unterstützen expand/search identisch.
                 found = calendar.date_search(start=start, end=end)
+            # The answer may be shared between requests; the library parses on first use, so do that here once
+            return [comp for comp in (_safe(lambda: ev.icalendar_component) for ev in found) if comp is not None]
 
-            for ev in found:
-                comp = _safe(lambda: ev.icalendar_component)
-                if comp is None:
-                    continue
-                results.append({**_component_to_event(comp, cal_name, cal_color), "calendar_id": cal_id})
+        # Task-only lists have nothing to answer, unchanged calendars nothing new; the others are asked together
+        infos = [i for i in self._calendars(current=True) if i.supports("VEVENT") is not False]
+        whole_days = start.time() == datetime.min.time()  # a window that starts "now" never comes again
+        answers = caldav_cache.ask_changed(
+            infos, ("events", start.isoformat(), end.isoformat()) if whole_days else None,
+            lambda changed: caldav_cache.run_parallel([partial(read, i.cal) for i in changed]))
+
+        results: List[Dict[str, Any]] = []
+        for info, found in zip(infos, answers):
+            if isinstance(found, Exception):
+                raise found
+            cal_id = calendar_id(info.url)  # as listed; search() rewrites calendar.url
+            cal_name = info.name or "Kalender"
+            for comp in found:
+                results.append({**_component_to_event(comp, cal_name, info.color), "calendar_id": cal_id})
 
         results.sort(key=lambda e: e.get("start") or "")
         return results

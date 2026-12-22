@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import asyncio
 import json
+from copy import copy
+from functools import partial
 from hashlib import sha256
 from datetime import date, datetime
 from typing import Any, Dict, List, Optional
@@ -54,6 +56,59 @@ def _url_key(url) -> str:
     from app.connectors.caldav_connector import _normalize_url
 
     return _normalize_url(str(url))
+
+
+def _search_todos(cal: Any, prop: str, match: Any) -> List[Any]:
+    from caldav.elements import cdav
+
+    # include_completed: the library adds no filters (and requests) of its own
+    return copy(cal).search(todo=True, include_completed=True, filters=[cdav.PropFilter(prop) + match])
+
+
+def _is_open(todo: Any) -> bool:
+    """The caldav library's own rule for "not completed" (servers filter loosely)."""
+    data = todo.data
+    return "STATUS:NEEDS-ACTION" in data or not any(
+        mark in data for mark in ("\nCOMPLETED:", "\nSTATUS:COMPLETED", "\nSTATUS:CANCELLED"))
+
+
+def _due_order(todo: Any) -> tuple:
+    comp = todo.icalendar_component
+    due, priority = comp.get("due"), comp.get("priority")
+    return due.dt.strftime("%F%H%M%S") if due is not None else "2050-01-01", priority if priority is not None else 0
+
+
+def read_todos(infos: List[Any], include_done: bool = False) -> List[Any]:
+    """The tasks of each list, or the exception of a list that failed. Unchanged lists are not asked again."""
+    return caldav_cache.ask_changed(infos, ("todos", include_done),
+                                    lambda changed: _ask_todos([i.cal for i in changed], include_done))
+
+
+def _ask_todos(cals: List[Any], include_done: bool) -> List[Any]:
+    """The tasks of each list, or the exception of a list that failed; all lists are asked at the same time.
+
+    Open tasks: ``cal.todos()`` sends three REPORTs one after the other. Two are enough, "never completed" and
+    "needs action" (a repeating task may keep the date of its last completion), and they can run side by side.
+    """
+    if include_done:
+        return caldav_cache.run_parallel([partial(c.todos, include_completed=True) for c in cals])
+    from caldav.elements import cdav
+
+    answers = caldav_cache.run_parallel([
+        job for c in cals for job in (partial(_search_todos, c, "COMPLETED", cdav.NotDefined()),
+                                      partial(_search_todos, c, "STATUS", cdav.TextMatch("NEEDS-ACTION")))])
+
+    def combine(index: int, cal: Any) -> List[Any]:
+        found = answers[2 * index:2 * index + 2]
+        error = next((f for f in found if isinstance(f, Exception)), None)
+        if error is not None:
+            if caldav_cache.is_network_error(error):
+                raise error
+            return cal.todos(include_completed=False)  # a server that refuses these filters
+        unique = {str(todo.url): todo for part in found for todo in part}
+        return sorted((t for t in unique.values() if _is_open(t)), key=_due_order)
+
+    return caldav_cache.run_parallel([partial(combine, i, c) for i, c in enumerate(cals)])
 
 
 def format_due(value: Any) -> Optional[str]:
@@ -331,11 +386,14 @@ class NextcloudTasksConnector(BaseConnector):
 
     def _get_vtodo_calendars(self, failed_urls: Optional[set[str]] = None):
         """Only the calendars that support VTODO (calendar list and components come from the shared cache)."""
+        return [info.cal for info in self._vtodo_infos(failed_urls)]
+
+    def _vtodo_infos(self, failed_urls: Optional[set[str]] = None, current: bool = False):
         account = self._get_account()
         if not account:
             raise ValueError("No CalDAV account configured")
         vtodo_calendars = []
-        for info in caldav_cache.calendars(account["url"], account["username"], account["password"]):
+        for info in caldav_cache.calendars(account["url"], account["username"], account["password"], current=current):
             supported = info.supports("VTODO")
             if supported is None:
                 logger.debug("Failed to check calendar components for %s", info.url)
@@ -343,7 +401,7 @@ class NextcloudTasksConnector(BaseConnector):
                     failed_urls.add(_url_key(info.url))
                 continue
             if supported:
-                vtodo_calendars.append(info.cal)
+                vtodo_calendars.append(info)
         return vtodo_calendars
 
     def _get_task_lists_config(self, db: Session) -> List[Any]:
@@ -383,15 +441,12 @@ class NextcloudTasksConnector(BaseConnector):
             # Map: caldav_url -> TaskList
             list_map = {_url_key(tl.caldav_url): tl for tl in task_lists}
 
-            calendars = self._get_vtodo_calendars()
             results = []
-
-            for cal in calendars:
-                cal_url = _url_key(cal.url)
-                if cal_url not in list_map:
+            wanted = []
+            for info in self._vtodo_infos(current=True):
+                task_list = list_map.get(_url_key(info.url))
+                if task_list is None:
                     continue
-
-                task_list = list_map[cal_url]
 
                 # Filter nach view
                 # "mine"/"for_me" nur aus der EIGENEN privaten Liste. Geteilte private Listen
@@ -401,49 +456,50 @@ class NextcloudTasksConnector(BaseConnector):
                 # Family-list tasks assigned to me (also the rotation's current turn) count as mine as well
                 if view in ("mine", "for_me") and not (own_personal or family_list):
                     continue
-                if view == "from_me" and task_list.kind == "personal" and task_list.owner_user_id == self.user_id:
+                if view == "from_me" and own_personal:
                     continue
-                if view == "family" and task_list.kind != "family":
+                if view == "family" and not family_list:
                     continue
                 if view == "all" and task_list.kind == "hidden":
                     continue
+                wanted.append((info, task_list, own_personal))
 
-                try:
-                    todos = cal.todos(include_completed=include_done)
-                    for todo in todos:
-                        try:
-                            comp = todo.icalendar_component
-                            task = self._vtodo_to_dict(comp, task_list)
-                            if task.get("uid", "").startswith(LEGACY_HABITICA_PREFIX):
-                                continue  # Spiegel des alten Habitica-Skripts; Habitica kommt nativ übers Plugin
-
-                            # View-Filter nach created_by
-                            assigned_to_me = task.get("assignee") == self.user_id
-                            if view == "mine":
-                                # Everything I have to do: my own list (also from others) and family tasks for me
-                                if not own_personal and not assigned_to_me:
-                                    continue
-                            elif view == "for_me":
-                                # Given to me by someone else: in my list, or a family task assigned to me
-                                created_by = task.get("created_by")
-                                if not created_by or created_by == self.user_id:
-                                    continue
-                                if not own_personal and not assigned_to_me:
-                                    continue
-                            elif view == "from_me":
-                                # Given by me to someone else (not what I assigned to myself)
-                                created_by = task.get("created_by")
-                                if created_by != self.user_id or assigned_to_me:
-                                    continue
-
-                            results.append(task)
-                        except Exception as exc:
-                            logger.debug("Failed to parse VTODO: %s", exc)
-                            continue
-                except Exception as exc:
-                    logger.debug("Failed to fetch todos from calendar: %s", exc)
+            answers = read_todos([info for info, _, _ in wanted], include_done)
+            for (_, task_list, own_personal), todos in zip(wanted, answers):
+                if isinstance(todos, Exception):
+                    logger.debug("Failed to fetch todos from calendar: %s", todos)
                     self._partial = True  # an incomplete answer must not be kept in the read cache
                     continue
+                for todo in todos:
+                    try:
+                        comp = todo.icalendar_component
+                        task = self._vtodo_to_dict(comp, task_list)
+                        if task.get("uid", "").startswith(LEGACY_HABITICA_PREFIX):
+                            continue  # Spiegel des alten Habitica-Skripts; Habitica kommt nativ übers Plugin
+
+                        # View-Filter nach created_by
+                        assigned_to_me = task.get("assignee") == self.user_id
+                        if view == "mine":
+                            # Everything I have to do: my own list (also from others) and family tasks for me
+                            if not own_personal and not assigned_to_me:
+                                continue
+                        elif view == "for_me":
+                            # Given to me by someone else: in my list, or a family task assigned to me
+                            created_by = task.get("created_by")
+                            if not created_by or created_by == self.user_id:
+                                continue
+                            if not own_personal and not assigned_to_me:
+                                continue
+                        elif view == "from_me":
+                            # Given by me to someone else (not what I assigned to myself)
+                            created_by = task.get("created_by")
+                            if created_by != self.user_id or assigned_to_me:
+                                continue
+
+                        results.append(task)
+                    except Exception as exc:
+                        logger.debug("Failed to parse VTODO: %s", exc)
+                        continue
 
             return results
         finally:
