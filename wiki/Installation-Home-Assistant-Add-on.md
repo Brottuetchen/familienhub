@@ -40,7 +40,7 @@ Alles andere (Nextcloud, Home Assistant, Paperless …) stellt ihr als Admin in 
 
 ## Bekannte Einschränkungen
 
-- **Kein Eintrag in der HA-Seitenleiste (Ingress).** Die Web-App ist für den Pfad `/` gebaut. Daran wird gearbeitet ([#28](https://github.com/Brottuetchen/familienhub/issues/28)). Behelf: In HA ein *Webseite*-Dashboard anlegen, das auf die HTTPS-Adresse des Hubs zeigt.
+- **Seitenleiste (ab Add-on 1.1.0):** Auf der Add-on-Seite *In Seitenleiste anzeigen* einschalten. Im Hub meldest du dich einmal mit deinem Familienhub-Konto an; die Anmeldung bei Home Assistant reicht nicht. Die Handy-Apps nutzen weiter Port 8000 oder deine HTTPS-Adresse.
 - **Kein automatischer Umzug** von SQLite nach PostgreSQL. Wer später wechseln will, nutzt die Docker-Compose-Variante; eine Sicherung aus der App lässt sich laut Dokumentation zwischen beiden Datenbanken einspielen (siehe [Backup](Backup-und-Wiederherstellen)).
 - Die Apps gehören nicht zum Add-on, siehe [Apps installieren](Apps-installieren). Das Handy muss die Adresse erreichen (Heim-WLAN, VPN wie WireGuard oder Tailscale, oder Reverse Proxy). Port 8000 nicht ohne HTTPS ins Internet freigeben.
 - Firebase-Push, eigene VAPID-Schlüssel und der Downloads-Ordner sind keine Add-on-Optionen. Web Push funktioniert ohne Zutun (Schlüssel in `/data/vapid.json`).
