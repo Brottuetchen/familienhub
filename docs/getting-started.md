@@ -90,6 +90,10 @@ Enter credentials for Nextcloud, Home Assistant, Paperless, Seerr, Shelfarr, Coo
 
 With a CalDAV server, set the shared family calendar and connect the phones to the same server, so the iPhone and Android calendar and reminder apps show the same data as the hub: [calendar & phone](calendar.md).
 
+### Hide unused areas
+
+Under *Administration → Areas* an admin switches off areas the family does not use: meal plan, reminders, birthdays, timetable and stars. They disappear for everyone from the tab bar, *More* and "Today". This only affects what is shown: nothing is deleted, notifications keep arriving, and an area comes back complete when you switch it on again (`PUT /api/admin/hidden-areas`). Tasks, calendar and shopping follow their plugins instead (*Administration → Plugins & access*).
+
 ### Customise "Today"
 
 Everyone arranges their own "Today" screen with the sliders icon in its header: drag cards to reorder them, switch them on or off and, in tile themes (see [themes](themes.md)), choose half width so two cards sit side by side. "Reset to default" returns to the family default. Admins can save their arrangement as the family default (shown to everyone without an own layout) in the same editor. Without a family default the classic arrangement applies. The layout is stored on the server (`GET/PUT/DELETE /api/me/today-layout`, admin default under `/api/admin/today-layout`); an older server simply keeps the classic arrangement.

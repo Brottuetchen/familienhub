@@ -58,10 +58,11 @@ class _TodayLayoutEditorState extends ConsumerState<TodayLayoutEditor> {
         _ => id,
       };
 
-  /// Cards of switched-off modules are not offered; they keep their place at the end when saving.
+  /// Cards of switched-off modules and hidden areas are not offered; they keep their place at the end when saving.
   bool _available(String id) {
     if (isPluginCardId(id)) return _pluginCards.any((c) => c.key == id);
     final modules = ref.read(appModulesProvider);
+    if (!modules.shows(id)) return false;
     return switch (id) {
       'tasks' => modules.has('tasks'),
       'shopping' => modules.has('shopping'),

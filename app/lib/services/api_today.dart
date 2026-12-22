@@ -7,6 +7,10 @@ mixin TodayApi on ApiClientBase {
   Future<ApiResult<AppModules>> modules() => _cachedGet(
       '/api/modules', 'modules', (j) => AppModules.fromJson(j as Map<String, dynamic>));
 
+  /// Admin: areas nobody in the family needs. Only hides them, nothing is deleted.
+  Future<void> saveHiddenAreas(Iterable<String> areas) =>
+      _send('PUT', '/api/admin/hidden-areas', body: {'hidden': areas.toList()});
+
   // ── Heute ──────────────────────────────────────────────────────────────────
 
   Future<ApiResult<TodayData>> today() => _cachedGet(

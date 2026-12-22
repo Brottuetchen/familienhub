@@ -58,7 +58,7 @@
   "notificationsDevices": "Notifications & devices",
   "appearanceHint": "Colour scheme for this device",
   "administration": "Administration",
-  "administrationHint": "System status, family, house, plugins, log",
+  "administrationHint": "System status, family, house, areas, plugins, log",
   "sendFeedback": "Send feedback",
   "sendFeedbackHint": "Bugs, wishes – to the family or the developers",
   "server": "Server",
@@ -1239,5 +1239,8 @@
   "adminGroupFamily": "Family",
   "adminGroupData": "Data",
   "adminGroupExtensions": "Extensions",
-  "adminGroupSystem": "System"
+  "adminGroupSystem": "System",
+  "areasTitle": "Areas",
+  "areasHint": "Hide unused areas for everyone",
+  "areasExplanation": "Areas you switch off disappear from the tab bar, from More and from Today for everyone. Nothing is deleted, and notifications keep arriving."
 }

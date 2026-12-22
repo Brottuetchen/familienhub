@@ -54,7 +54,7 @@ class _TaskEditState extends ConsumerState<TaskEditSheet> {
             items: [for (final p in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]) DropdownMenuItem(value: p, child: Text('$p'))],
             onChanged: _busy ? null : (v) => setState(() => _priority = v),
           ),
-          if (!widget.task.isHabitica) ...[
+          if (!widget.task.isHabitica && ref.read(appModulesProvider).shows('stars')) ...[
             const SizedBox(height: 16),
             DropdownButtonFormField<int>(
               key: const Key('edit-stars'),

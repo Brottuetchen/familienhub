@@ -13,6 +13,7 @@ Faster opening, a tidier settings screen, access keys with limited rights, and p
 - **Plugin pages.** A plugin can serve its own pages (`pages` in the manifest and the `page()` hook): HTML, scripts, images, audio and video. They are listed under *More* and open inside the app, on the web as well, through a signed link that is valid for 15 minutes. A notification can open such a page with the route `/plugin-page/<plugin>/<page>`.
 - **Personal plugin settings.** Plugins can ask every person for settings of their own (`personal_settings` in the manifest), under *More → Settings → My connections*. Secrets are stored encrypted. Plugins read them with `get_personal_setting(user_id, key)` and can test them with `test_personal_settings`.
 - **Picture cards.** A plugin card on "Today" can carry up to ten pictures that you swipe through (`slides`).
+- **Hide unused areas.** Under *Administration → Areas* an admin hides the meal plan, reminders, birthdays, timetable or stars for the whole family. They disappear from the tab bar, *More* and "Today"; nothing is deleted.
 - Named lists show up in the shopping and task overview, with the person filter on that screen.
 
 ### Changed
