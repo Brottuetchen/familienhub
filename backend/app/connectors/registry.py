@@ -6,8 +6,7 @@ Name/Kategorie, aggregierte Health-Checks und globale Suche.
 
 from __future__ import annotations
 
-import asyncio
-from typing import Any, Dict, List, Optional
+from typing import Dict, List, Optional
 
 from app.config import get_settings
 from app.connectors.base import BaseConnector
@@ -51,31 +50,10 @@ class ConnectorRegistry:
             return connector
         return None
 
-    def by_category(self, category: str) -> Optional[BaseConnector]:
-        for c in self._connectors.values():
-            if c.category == category and self._is_enabled(c):
-                return c
-        return None
-
     def all(self) -> List[BaseConnector]:
         return [c for c in self._connectors.values() if self._is_enabled(c)]
 
     # --- Aggregierte Operationen ---
-
-    async def health_all(self) -> List[Dict[str, Any]]:
-        """Parallele Health-Checks aller Connectors."""
-        connectors = self.all()
-        results = await asyncio.gather(*(c.health() for c in connectors), return_exceptions=True)
-        out: List[Dict[str, Any]] = []
-        for connector, res in zip(connectors, results):
-            base = connector.info()
-            if isinstance(res, Exception):
-                base.update({"status": "error", "detail": str(res)})
-            else:
-                base.update(res)
-            out.append(base)
-        return out
-
 
 # Singleton-Instanz
 registry = ConnectorRegistry()

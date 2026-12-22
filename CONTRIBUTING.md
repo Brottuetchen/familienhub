@@ -43,7 +43,7 @@ Maintainers: Weblate setup is described in [docs/translations.md](docs/translati
 ```bash
 # backend
 cd backend && python -m venv .venv && . .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 PYTHONPATH=. pytest -q
 
 # app (Flutter 3.47)

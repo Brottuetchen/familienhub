@@ -15,7 +15,7 @@ from app.services import idempotency, shopping_recipes
 from app.services.ingredients import OpenItem, plan_merge
 
 router = APIRouter(prefix="/api/shopping", tags=["shopping"])
-logger = logging.getLogger("hermes.shopping")
+logger = logging.getLogger("familienhub.shopping")
 
 
 class AddItemRequest(BaseModel):

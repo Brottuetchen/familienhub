@@ -1,4 +1,4 @@
-"""SQLAlchemy-Modelle für Hermes Family OS."""
+"""SQLAlchemy-Modelle für Familienhub."""
 
 from app.models.habitica import HabiticaAccount, HabiticaSelection, HabiticaOperation
 from app.models.task_completion import TaskCompletion

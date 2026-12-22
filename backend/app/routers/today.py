@@ -17,7 +17,7 @@ from app.models.reminder import Reminder, visible_to
 from app.models.user import User
 
 router = APIRouter(prefix="/api", tags=["today"])
-logger = logging.getLogger("hermes.today")
+logger = logging.getLogger("familienhub.today")
 
 # Seconds a source may take before "Heute" shows its fail-soft state instead of waiting (#71)
 SOURCE_TIMEOUT = {"events": 8.0, "tasks": 8.0, "meals": 6.0, "shopping": 5.0, "reminders": 3.0, "weather": 4.0, "house": 6.0, "birthdays": 3.0, "timetable": 4.0}

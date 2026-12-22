@@ -100,6 +100,9 @@ jobs:
 
   release:
     needs: [check, apk, ipa]
+    # GitHub's macOS runners are sometimes unavailable for hours. The release then comes without the IPA;
+    # "Re-run failed jobs" builds it later and attaches it.
+    if: ${{ !cancelled() && needs.check.result == 'success' && needs.apk.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -114,7 +117,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           VER="${GITHUB_REF_NAME#v}"
-          for f in dist/*.ipa; do mv "$f" "dist/familienhub-$VER.ipa"; done
+          IPHONE="the IPA follows; until then use the web app (Safari → Add to Home Screen)."
+          for f in dist/*.ipa; do
+            [ -e "$f" ] || { echo "::warning::No IPA: re-run the failed jobs later to attach it."; break; }
+            mv "$f" "dist/familienhub-$VER.ipa"
+            IPHONE="sideload \`familienhub-$VER.ipa\` with SideStore or Sideloadly, or use the web app (Safari → Add to Home Screen)."
+          done
           cp docker-compose.yml dist/
           # Make the attached Compose file work for this exact release,
           # including pre-releases where the default :latest tag is not published.
@@ -124,7 +132,7 @@ jobs:
           cat > notes.md <<NOTES
           **Server:** \`docker compose up -d\` with the attached \`docker-compose.yml\` (image \`ghcr.io/${GITHUB_REPOSITORY,,}:$VER\`).
           **Android:** install \`familienhub-$VER.apk\` (or follow this repo's releases in Obtainium).
-          **iPhone:** sideload \`familienhub-$VER.ipa\` with SideStore or Sideloadly, or use the web app (Safari → Add to Home Screen).
+          **iPhone:** $IPHONE
           Setup guide: [getting started](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/docs/getting-started.md)
           NOTES
           sed -i 's/^ *//' notes.md

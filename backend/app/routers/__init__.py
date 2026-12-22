@@ -1,1 +1,1 @@
-"""API-Router für Hermes Family OS."""
+"""API-Router für Familienhub."""

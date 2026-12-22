@@ -1,7 +1,7 @@
 """Basis-Abstraktion für Connectors.
 
-Ein Connector ist die Brücke zwischen Hermes und einem externen Fachsystem
-(Nextcloud, Vikunja, KitchenOwl, Paperless, Home Assistant, ...). Hermes
+Ein Connector ist die Brücke zwischen dem Hub und einem externen Fachsystem
+(Nextcloud, Vikunja, KitchenOwl, Paperless, Home Assistant, ...). Der Hub
 speichert diese Daten NICHT doppelt, sondern liest/schreibt live über die API
 des jeweiligen Systems.
 
@@ -83,12 +83,6 @@ class BaseConnector:
             resp = await client.get(path, **kwargs)
             resp.raise_for_status()
             return resp.json()
-
-    async def _post_json(self, path: str, json: Any, **kwargs: Any) -> Any:
-        async with self._client() as client:
-            resp = await client.post(path, json=json, **kwargs)
-            resp.raise_for_status()
-            return resp.json() if resp.content else None
 
     # --- Standardmethoden ---
 

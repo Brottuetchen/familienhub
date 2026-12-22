@@ -31,7 +31,7 @@ from app.models.user import ROLE_ADMIN, ROLE_PARTNER, User
 from app.services.voice_time import parse_when
 
 router = APIRouter(prefix="/api/voice", tags=["voice"])
-logger = logging.getLogger("hermes.voice")
+logger = logging.getLogger("familienhub.voice")
 
 MAX_ITEMS = 20
 SPOKEN_LIMIT = 8  # items read out loud before "and N more"

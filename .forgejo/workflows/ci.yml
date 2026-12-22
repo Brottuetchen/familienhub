@@ -17,7 +17,7 @@ jobs:
           curl -LsSf https://astral.sh/uv/install.sh | sh
           export PATH="$HOME/.local/bin:$PATH"
           uv venv -q --python 3.12 --python-preference only-managed /tmp/venv
-          uv pip install -q -p /tmp/venv -r backend/requirements.txt ruff
+          uv pip install -q -p /tmp/venv -r backend/requirements-dev.txt ruff
       - name: Tests
         working-directory: backend
         run: PYTHONPATH=. /tmp/venv/bin/python -m pytest -q

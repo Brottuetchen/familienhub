@@ -21,7 +21,7 @@ from app.models.list_template import ListTemplate, ListTemplateItem
 from app.models.user import ROLE_PARTNER, User
 
 router = APIRouter(prefix="/api/templates", tags=["templates"])
-logger = logging.getLogger("hermes.templates")
+logger = logging.getLogger("familienhub.templates")
 
 MAX_ITEMS = 200
 

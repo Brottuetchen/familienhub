@@ -4,41 +4,37 @@
 fastapi==0.143.3
 # Starlette ausdrücklich ≥ 1.3.1 (bekannte Lücken in älteren Versionen)
 starlette==1.8.0
-uvicorn[standard]==0.54.0
-python-multipart==0.0.32
+uvicorn[standard]==0.58.0
+python-multipart==0.0.37
 
 # --- Config & Validation ---
-pydantic==2.10.4
-pydantic-settings==2.7.1
+pydantic==2.14.4
+pydantic-settings==2.16.4
 
 # --- Auth / Security ---
 # PyJWT statt python-jose: jose zieht ecdsa nach (Lücke ohne Fix)
 PyJWT[crypto]==2.15.1
-bcrypt==4.2.1
+bcrypt==4.3.0
 cryptography==50.0.2
 
 # --- Database ---
 sqlalchemy==2.0.36
-alembic==1.14.1
+alembic==1.20.1
 # PostgreSQL-Treiber (für Produktion via docker-compose)
-psycopg2-binary==2.9.10
+psycopg2-binary==2.9.13
 
 # --- HTTP client (Connectors) ---
 httpx==0.28.1
 
 # --- Push Notifications ---
-pywebpush==2.0.0
-google-auth==2.36.0
+pywebpush==2.5.0
+google-auth==2.63.7
 
 # --- Plugin Cookidoo (Wochenplan, Rezeptsuche; braucht Python ≥ 3.12) ---
 cookidoo-api==0.18.4
 
 # --- Kalender (CalDAV/Nextcloud) ---
-caldav==1.4.0
-icalendar==6.1.0
-recurring-ical-events==3.8.2  # calendar subscriptions (ICS) with repeating events
+caldav==1.6.0
+icalendar==6.3.2
+recurring-ical-events==3.10.3  # calendar subscriptions (ICS) with repeating events
 python-dateutil==2.9.0.post0
-
-# --- Tests (optional) ---
-pytest==9.1.1
-respx==0.21.1

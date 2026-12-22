@@ -1,0 +1,4 @@
+# Tests; not part of the server image
+-r requirements.txt
+pytest==9.1.1
+respx==0.21.1

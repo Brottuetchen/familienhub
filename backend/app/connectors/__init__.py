@@ -1,4 +1,4 @@
-"""Connector-Layer – Hermes' intelligente Schicht über den Fachsystemen."""
+"""Connector layer over the connected services."""
 
 from app.connectors.registry import get_registry, registry
 

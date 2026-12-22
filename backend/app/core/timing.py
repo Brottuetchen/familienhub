@@ -17,7 +17,7 @@ async def timed(name: str, make: Callable[[], Awaitable[Any]], *, timeout: float
     After ``timeout`` seconds the source is given up: its ``default`` (or ``on_timeout()``) is returned
     instead and a warning is logged. Other exceptions propagate; the sources handle their own failures.
     """
-    log = logger or logging.getLogger("hermes.timing")
+    log = logger or logging.getLogger("familienhub.timing")
     started = time.monotonic()
     try:
         return await asyncio.wait_for(make(), timeout)

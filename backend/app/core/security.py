@@ -9,7 +9,7 @@ from __future__ import annotations
 import hashlib
 import secrets
 from datetime import datetime, timedelta
-from typing import Dict, Iterable, Optional
+from typing import Dict, Optional
 
 import bcrypt
 from fastapi import Depends, HTTPException, Request, Response, status
@@ -258,27 +258,6 @@ def _remember_language(request: Request, user: User, db: Session) -> None:
             db.commit()
         except Exception:  # noqa: BLE001 – never fail a request over this
             db.rollback()
-
-
-async def get_current_active_user(current_user: User = Depends(get_current_user)) -> User:
-    return current_user
-
-
-def require_roles(*roles: str):
-    """Dependency-Factory: erlaubt nur die angegebenen Rollen."""
-
-    allowed: Iterable[str] = set(roles)
-
-    async def _dep(current_user: User = Depends(get_current_user)) -> User:
-        user_role = current_user.role or (ROLE_ADMIN if current_user.is_admin else ROLE_PARTNER)
-        if user_role not in allowed and not current_user.is_admin:
-            raise HTTPException(
-                status_code=status.HTTP_403_FORBIDDEN,
-                detail=f"Requires one of roles: {', '.join(sorted(allowed))}",
-            )
-        return current_user
-
-    return _dep
 
 
 def require_min_role(min_role: str):

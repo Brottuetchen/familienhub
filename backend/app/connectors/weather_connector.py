@@ -141,18 +141,6 @@ class WeatherConnector(BaseConnector):
             self.logger.warning("weather forecast failed: %s", exc)
             return []
 
-    async def will_rain_tomorrow(self) -> Optional[bool]:
-        """Proaktiver Hinweis-Helfer: Regnet es morgen wahrscheinlich?"""
-        forecast = await self.get_forecast(days=2)
-        if len(forecast) < 2:
-            return None
-        tomorrow = forecast[1]
-        prob = tomorrow.get("precip_probability")
-        code = tomorrow.get("code") or 0
-        rainy_codes = {51, 53, 55, 61, 63, 65, 80, 81, 82, 95, 96, 99}
-        return bool((prob is not None and prob >= 50) or int(code) in rainy_codes)
-
-
 def _at(seq: Optional[List[Any]], idx: int) -> Any:
     if not seq or idx >= len(seq):
         return None

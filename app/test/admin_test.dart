@@ -43,7 +43,7 @@ FakeBackend _backend() {
   });
   b.json('PUT', '/api/admin/settings', {'saved': true, 'plugins': []});
   b.json('GET', '/api/admin/log', {'items': [
-    {'time': '2026-10-17T18:00:00+00:00', 'level': 'WARNING', 'source': 'hermes.media', 'message': 'Seerr nicht erreichbar'},
+    {'time': '2026-10-17T18:00:00+00:00', 'level': 'WARNING', 'source': 'familienhub.media', 'message': 'Seerr nicht erreichbar'},
   ]});
   return b;
 }
@@ -186,6 +186,6 @@ void main() {
     await tester.pumpWidget(appWith(_backend().api(), const AdminLogScreen()));
     await tester.pumpAndSettle();
     expect(find.text('Seerr nicht erreichbar'), findsOneWidget);
-    expect(find.textContaining('hermes.media'), findsOneWidget);
+    expect(find.textContaining('familienhub.media'), findsOneWidget);
   });
 }

@@ -1,6 +1,6 @@
-"""Hermes-eigene Erinnerungen.
+"""Erinnerungen im eigenen Speicher des Hubs.
 
-Erinnerungen sind einer der wenigen Datentypen, die Hermes selbst speichert
+Erinnerungen sind einer der wenigen Datentypen, die der Hub selbst speichert
 (statt sie an ein Fachsystem zu delegieren) – etwa "Heute Abend an den Müll
 denken". Sie werden im Dashboard und über Push ausgespielt.
 """
