@@ -6,7 +6,7 @@
 #   trivy        – Fehlkonfigurationen in Dockerfile/Compose (HIGH/CRITICAL)
 #   bandit       – unsichere Muster im Python-Code (ab mittlerer Schwere)
 #   semgrep      – Sicherheitsregeln für Python
-# Aufruf: .forgejo/ci/security.sh [werkzeug …]   (ohne Angabe: alle)
+# Aufruf: tools/ci/security.sh [werkzeug …]   (ohne Angabe: alle)
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 BIN="${TOOLS_DIR:-/tmp/security-tools}"; mkdir -p "$BIN"; export PATH="$BIN:$PATH"

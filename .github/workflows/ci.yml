@@ -2,8 +2,18 @@ name: CI
 
 on:
   push:
+    branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# main requires these jobs (branch protection): test, lint, Translation files, Flutter, Android APK
+# and "Security scans" from security.yml. Rename a job only together with that setting.
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -33,7 +43,7 @@ jobs:
       - name: Ruff (nur echte Fehler, kein Style-Rauschen)
         run: |
           pip install ruff
-          ruff check backend --select E9,F63,F7,F82
+          ruff check backend --select E9,F63,F7,F82,F401
 
   arb:
     name: Translation files
@@ -69,3 +79,16 @@ jobs:
         run: flutter analyze --no-fatal-infos
       - name: Test
         run: flutter test
+
+  # Builds what a release builds (same action), so a broken Android build shows up here and not at the tag
+  apk:
+    name: Android APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/build-apk
+        with:
+          name: "0.0.0"
+          number: "1"
+          version: ci

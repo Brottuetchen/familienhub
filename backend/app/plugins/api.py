@@ -243,7 +243,7 @@ async def proxy_image(
     media_type = sniff_image_type(body[:16])
     if media_type is None or media_type not in allowed_types:
         raise HTTPException(415, "Kein erlaubtes Bildformat")
-    etag = '"' + hashlib.sha1(body).hexdigest()[:24] + '"'  # noqa: S324 - cache validator, not security
+    etag = '"' + hashlib.sha256(body).hexdigest()[:24] + '"'
     cache = {"Cache-Control": f"private, max-age={int(max_age)}", "ETag": etag, "X-Content-Type-Options": "nosniff"}
     if request is not None and request.headers.get("if-none-match") == etag:
         return Response(status_code=304, headers=cache)

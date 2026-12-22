@@ -1,0 +1,39 @@
+name: Build the Android APK
+description: One way to build the APK for pull requests and for releases, so a release cannot fail on something CI never tried.
+inputs:
+  name:
+    description: Version name, e.g. 1.2.3
+    required: true
+  number:
+    description: Build number
+    required: true
+  version:
+    description: Full version the app shows
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-java@v4
+      with:
+        distribution: temurin
+        java-version: "17"
+        cache: gradle
+    - uses: subosito/flutter-action@v2
+      with:
+        flutter-version: "3.47.7"
+        channel: stable
+        cache: true
+    - name: Android NDK
+      shell: bash
+      run: tools/ci/install_ndk.sh
+    # Signed with the key in FAMILIENHUB_SIGNING, without it with a throwaway debug key (fine for CI)
+    - name: Build APK
+      shell: bash
+      working-directory: app
+      env:
+        NAME: ${{ inputs.name }}
+        NUM: ${{ inputs.number }}
+        VERSION: ${{ inputs.version }}
+      run: |
+        flutter pub get
+        flutter build apk --release --build-name="$NAME" --build-number="$NUM" --dart-define=FH_VERSION="$VERSION"
