@@ -127,7 +127,7 @@ class _MainShellState extends ConsumerState<MainShell> {
     final modules = ref.watch(appModulesProvider);
     final destinations = [
       for (final d in _allDestinations)
-        if (_moduleFor[d.$1] == null || modules.has(_moduleFor[d.$1]!)) d,
+        if ((_moduleFor[d.$1] == null || modules.has(_moduleFor[d.$1]!)) && (d.$1 != AppTab.meals || modules.shows('meals'))) d,
     ];
     var tab = ref.watch(tabProvider);
     if (!destinations.any((d) => d.$1 == tab)) tab = AppTab.today; // Bereich abgeschaltet

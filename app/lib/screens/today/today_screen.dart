@@ -37,6 +37,7 @@ class TodayScreen extends ConsumerWidget {
             error: (e, _) => ErrorView(error: e, onRetry: refresh),
             data: (result) {
               final online = !result.offline;
+              final modules = ref.watch(appModulesProvider);
               final layout = (ref.watch(todayLayoutProvider).valueOrNull?.data ?? TodayLayout.builtin)
                   .forStyle(bento: style.bento)
                   .withPluginCards([for (final c in result.data.pluginCards) c.key]); // new ones: at the end
@@ -55,7 +56,7 @@ class TodayScreen extends ConsumerWidget {
               );
               final shown = [
                 for (final c in layout.cards)
-                  if (c.visible && cards[c.id] != null) (cards[c.id]!, halves.contains(c.id)),
+                  if (c.visible && modules.shows(c.id) && cards[c.id] != null) (cards[c.id]!, halves.contains(c.id)),
               ];
               Widget body;
               if (isWide(context)) {
@@ -74,7 +75,7 @@ class TodayScreen extends ConsumerWidget {
                     unread: result.data.notificationsUnread,
                     status: ReadStatusIcon(result: result),
                   ),
-                  if (ref.watch(appModulesProvider).has('tasks')) const TaskFilterBar(),
+                  if (modules.has('tasks')) const TaskFilterBar(),
                   Padding(padding: const EdgeInsets.all(16), child: body),
                 ],
               );
@@ -129,7 +130,8 @@ class TodayScreen extends ConsumerWidget {
         .toList();
     final tasksOk = filter == null ? data.tasks.isOk : (filtered?.isOk ?? true);
     final nextEvent = data.events.isEmpty ? null : data.events.first;
-    final stars = ref.watch(starsProvider).valueOrNull?.data;
+    // A hidden area costs no request either
+    final stars = modules.shows('stars') ? ref.watch(starsProvider).valueOrNull?.data : null;
 
     return {
       // Kids mode: only for people who use stars (the server decides), so everyone else sees no card

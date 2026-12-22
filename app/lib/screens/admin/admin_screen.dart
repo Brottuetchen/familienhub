@@ -7,6 +7,7 @@ import '../../widgets/common.dart';
 import '../more/plugins_admin_screen.dart';
 import '../more/service_keys_screen.dart';
 import '../setup/setup_wizard_screen.dart';
+import 'admin_areas_screen.dart';
 import 'admin_backup_screen.dart';
 import 'admin_feedback_screen.dart';
 import 'admin_house_screen.dart';
@@ -80,6 +81,13 @@ class AdminScreen extends ConsumerWidget {
               title: l10n.house,
               subtitle: l10n.houseAdminHint,
               onTap: () => open(const AdminHouseScreen()),
+            ),
+            _Area(
+              key: const Key('admin-areas'),
+              icon: Icons.visibility_outlined,
+              title: l10n.areasTitle,
+              subtitle: l10n.areasHint,
+              onTap: () => open(const AdminAreasScreen()),
             ),
             SectionHeader(l10n.adminGroupData),
             _Area(

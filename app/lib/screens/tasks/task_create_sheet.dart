@@ -158,7 +158,7 @@ class _TaskCreateSheetState extends ConsumerState<TaskCreateSheet> {
         onChanged: _saving ? null : (v) => setState(() => _priority = v ?? 0),
       ));
     }
-    if (place != 'habitica') {
+    if (place != 'habitica' && ref.read(appModulesProvider).shows('stars')) {
       fields.add(DropdownButtonFormField<int>(
         key: const Key('task-field-stars'),
         isExpanded: true,

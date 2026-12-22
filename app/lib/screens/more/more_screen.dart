@@ -63,19 +63,22 @@ class MoreScreen extends ConsumerWidget {
             subtitle: Text(unread > 0 ? l10n.unreadCount(unread) : l10n.notificationsHistory),
             onTap: () => open(const NotificationsScreen()),
           ),
-          ListTile(
-            leading: const Icon(Icons.notifications_active_outlined),
-            title: Text(l10n.reminders),
-            onTap: () => open(const RemindersScreen()),
-          ),
-          if (canAct)
+          if (modules.shows('reminders'))
             ListTile(
+              key: const Key('more-reminders'),
+              leading: const Icon(Icons.notifications_active_outlined),
+              title: Text(l10n.reminders),
+              onTap: () => open(const RemindersScreen()),
+            ),
+          if (canAct && modules.shows('birthdays'))
+            ListTile(
+              key: const Key('more-birthdays'),
               leading: const Icon(Icons.cake_outlined),
               title: Text(l10n.birthdays),
               subtitle: Text(l10n.birthdaysHint),
               onTap: () => open(const BirthdaysScreen()),
             ),
-          if (canAct)
+          if (canAct && modules.shows('timetable'))
             ListTile(
               key: const Key('more-timetable'),
               leading: const Icon(Icons.calendar_view_week_outlined),
@@ -83,7 +86,7 @@ class MoreScreen extends ConsumerWidget {
               subtitle: Text(l10n.timetableHint),
               onTap: () => open(const TimetableScreen()),
             ),
-          if (canAct)
+          if (canAct && modules.shows('stars'))
             ListTile(
               key: const Key('more-stars'),
               leading: const Icon(Icons.star_outline_rounded),

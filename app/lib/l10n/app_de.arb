@@ -83,7 +83,7 @@
   "notificationsDevices": "Benachrichtigungen & Geräte",
   "appearanceHint": "Farbschema für dieses Gerät",
   "administration": "Verwaltung",
-  "administrationHint": "Systemzustand, Familie, Haus, Plugins, Protokoll",
+  "administrationHint": "Systemzustand, Familie, Haus, Bereiche, Plugins, Protokoll",
   "sendFeedback": "Feedback senden",
   "sendFeedbackHint": "Fehler, Wünsche – an die Familie oder die Entwickler",
   "server": "Server",
@@ -1964,5 +1964,8 @@
   "adminGroupFamily": "Familie",
   "adminGroupData": "Daten",
   "adminGroupExtensions": "Erweiterungen",
-  "adminGroupSystem": "System"
+  "adminGroupSystem": "System",
+  "areasTitle": "Bereiche",
+  "areasHint": "Ungenutzte Bereiche für alle ausblenden",
+  "areasExplanation": "Ausgeschaltete Bereiche verschwinden bei allen aus der Leiste, aus „Mehr“ und von „Heute“. Es wird nichts gelöscht, und Mitteilungen kommen weiterhin."
 }
