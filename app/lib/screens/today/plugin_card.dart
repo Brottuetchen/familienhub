@@ -8,9 +8,10 @@ import '../../l10n/l10n.dart';
 import '../../models/plugin_card.dart';
 import '../../providers/providers.dart';
 import '../../widgets/common.dart';
+import '../more/plugin_pages.dart';
 
 /// A card an installed plugin adds to "Today": title, icon, a few lines, an optional picture and badge, and an
-/// optional link that opens outside the app. The server has already validated and shortened all of it.
+/// optional target: a page of the plugin (inside the app) or a link (outside). The server has already validated and shortened all of it.
 /// The picture is a hub path (`/api/plugins/<id>/…`) and is loaded with the login, like other hub images.
 class PluginCard extends ConsumerWidget {
   final PluginCardData card;
@@ -28,16 +29,21 @@ class PluginCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final muted = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
-    final link = _link;
+    final page = card.page;
+    final link = page == null ? _link : null;
     final slides = card.slides.length >= 2 ? card.slides : const <PluginCardSlide>[];
     final image = slides.isEmpty ? card.image : null;
     return SectionCard(
       key: Key('plugin-card-${card.key}'),
       icon: pluginCardIcon(card.icon),
       title: card.title,
-      onTap: link == null ? null : () => _open(link),
+      onTap: page != null
+          ? () => openPluginPage(context, ref, card.plugin, page.id, path: page.path)
+          : (link == null ? null : () => _open(link)),
       trailing: card.badge == null
-          ? (link == null ? null : Icon(Icons.open_in_new, size: 18, color: theme.colorScheme.onSurfaceVariant))
+          ? (page != null
+              ? Icon(Icons.chevron_right, size: 20, color: theme.colorScheme.onSurfaceVariant)
+              : (link == null ? null : Icon(Icons.open_in_new, size: 18, color: theme.colorScheme.onSurfaceVariant)))
           : ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 96),
               child: Container(

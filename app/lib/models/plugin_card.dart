@@ -30,6 +30,9 @@ class PluginCardData {
   final String? link;
   final String? badge;
 
+  /// The plugin's own page that a tap opens inside the app: page id and the path below it.
+  final ({String id, String path})? page;
+
   /// Two or more pictures are shown as one swipeable card instead of [image].
   final List<PluginCardSlide> slides;
 
@@ -43,6 +46,7 @@ class PluginCardData {
     this.image,
     this.link,
     this.badge,
+    this.page,
     this.slides = const [],
   });
 
@@ -50,6 +54,7 @@ class PluginCardData {
     String? text(Object? v) => v is String && v.trim().isNotEmpty ? v : null;
     final rawLines = json['lines'];
     final rawSlides = json['slides'];
+    final page = json['page'];
     return PluginCardData(
       key: text(json['key']) ?? '',
       plugin: text(json['plugin']) ?? '',
@@ -64,6 +69,7 @@ class PluginCardData {
       image: text(json['image']),
       link: text(json['link']),
       badge: text(json['badge']),
+      page: page is Map && text(page['id']) != null ? (id: page['id'] as String, path: text(page['path']) ?? '') : null,
       slides: [
         if (rawSlides is List)
           for (final s in rawSlides.whereType<Map>())
