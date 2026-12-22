@@ -1,36 +1,50 @@
 # Changelog
 
-All notable changes per release. Versions follow the Git tags (`v1.0.1` → image `ghcr.io/brottuetchen/familienhub:1.0.1`).
+All notable changes per release. Versions follow the Git tags (`v1.1.0` → image `ghcr.io/brottuetchen/familienhub:1.1.0`).
 
 ## [Unreleased]
 
+## [1.1.0]
+
+Faster opening, a tidier settings screen, access keys with limited rights, and plugins that can bring their own pages.
+
 ### Added
-- Plugins can ask every person for settings of their own (`personal_settings` in the manifest). They show up under *More → My connections*; secrets are stored encrypted. Plugins read them with `get_personal_setting(user_id, key)` and can test them with `test_personal_settings`.
-- Plugins can serve their own pages (`pages` in the manifest and the `page()` hook): HTML, scripts, images, audio and video, opened from *More* through a signed link that is valid for 15 minutes. A notification can open such a page with the route `/plugin-page/<plugin>/<page>`.
-- Database: new table `plugin_user_settings` (migration at startup). Removing a plugin or deleting a person deletes their personal plugin settings.
+- **Access keys with limited rights.** When you create a key you choose voice assistant, read only, full access, or single areas with read or write (`api:<area>:read|write`). See [access keys](docs/voice-assistant.md#scopes-for-the-normal-api).
+- **Plugin pages.** A plugin can serve its own pages (`pages` in the manifest and the `page()` hook): HTML, scripts, images, audio and video. They are listed under *More* and open inside the app, on the web as well, through a signed link that is valid for 15 minutes. A notification can open such a page with the route `/plugin-page/<plugin>/<page>`.
+- **Personal plugin settings.** Plugins can ask every person for settings of their own (`personal_settings` in the manifest), under *More → Settings → My connections*. Secrets are stored encrypted. Plugins read them with `get_personal_setting(user_id, key)` and can test them with `test_personal_settings`.
+- **Picture cards.** A plugin card on "Today" can carry up to ten pictures that you swipe through (`slides`).
+- Named lists show up in the shopping and task overview, with the person filter on that screen.
 
-### Fixed
-- Closing a plugin page in the app now stops its audio and video: the page gets a `familienhub:close` event and is unloaded.
+### Changed
+- **Settings have their own screen.** *More → Settings* holds profile, notifications and devices, appearance, accounts and connections. *Administration* is grouped under headings, and themes are managed there. Where your tasks are stored has its own entry.
+- A named list is one line: name, person, and a menu to add, assign, rename or delete. Items are not numbered.
+- A list assigned to a person stays private. Others see only the items assigned to them.
+- Habitica tasks show up under *Mine* without ticking each one in the account screen.
+- The home greeting shrinks so the name stays on one line. The task filter stays on its own row.
 
-### Performance
-- Opening the app after a break shows the saved content at once. The access token lives for 30 minutes and an expired one locked the saved content until everything was loaded again; the app now renews it first.
+### Faster
+- Opening the app after a break shows the saved content at once. The access token lives for 30 minutes, and an expired one locked the saved content until everything was loaded again; the app now renews it first.
 - "Today", tasks and calendar need far fewer requests to the CalDAV server: one for the list of all calendars (before: three per calendar) and none for calendars that have not changed (`getctag`). Calendars that did change are read side by side.
 - Cookidoo's daily new login no longer holds up "Today": after one second the last known plan is shown.
 - Weather is kept for ten minutes and survives a short outage of the weather service.
 - The house card costs a third of the CPU time per refresh (shared TLS context for all connectors).
 - Requests to a CalDAV server end after 30 seconds. Plugin cards that take longer than 1.5 seconds are logged.
 
-### Changed
-- Plugin pages open inside the app (full-screen WebView on Android and iOS) instead of the external browser, so a page such as the monthly recap can autoplay its soundtrack. Other links open in the browser; an expired link is renewed automatically. The web app still opens a new tab.
-- Habitica tasks show up in Meine without ticking each one in the account screen.
-- Named lists sit in the shopping and task overview, with the person filter on that screen.
-- A named list is one line: name, person, and a menu to add, assign, rename or delete. Items are not numbered.
-- A list assigned to a person stays private. Others see only the items assigned to them.
-- The home greeting shrinks so the name stays on one line. The task filter stays on its own row.
+### Fixed
+- An installed plugin with a yes/no or number setting failed to load after a restart, and updating it was refused.
+- A plugin page with many pictures could use up all database connections and freeze the server.
+- A server built from `main` (`:edge`) is no longer told to update to the version it already has.
+- Closing a plugin page stops its audio and video: the page gets a `familienhub:close` event and is unloaded.
+
+### Upgrading
+1. Download a backup in Administration first.
+2. `docker compose pull && docker compose up -d` (that follows `:latest`), or pin this release: `FAMILIENHUB_VERSION=1.1.0 docker compose pull && FAMILIENHUB_VERSION=1.1.0 docker compose up -d`
+3. Startup adds the table `plugin_user_settings`; coming from 1.0.0 also the tables for named lists. No new settings.
+4. Install the new Android APK or iOS IPA from this release. The web app updates with the server image.
 
 ## [1.0.1]
 
-Patch release. The image tag `latest` points here.
+Patch release, published as server image only. The apps for it are part of 1.1.0.
 
 ### Added
 - Move a calendar event into another writable calendar.
