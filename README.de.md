@@ -93,7 +93,7 @@ Es ist keine Konfiguration nötig. Dann `http://<host>:8000` im Browser öffnen 
 
 [![Repository zu meinem Home Assistant hinzufügen](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FBrottuetchen%2Ffamilienhub-ha-addon)
 
-Das Add-on betreibt den Hub in Home Assistant (SQLite, Daten in `/data`) und ist auf Port 8000 erreichbar. Der Hub kann bereits unter einem Ingress-Pfad laufen ([Details](docs/home-assistant.md), englisch). Den Eintrag in der Home-Assistant-Seitenleiste liefert erst ein Add-on-Release, das Ingress einschaltet ([#28](https://github.com/Brottuetchen/familienhub/issues/28)). Mehr im [Add-on-Repository](https://github.com/Brottuetchen/familienhub-ha-addon).
+Das Add-on betreibt den Hub in Home Assistant (SQLite, Daten in `/data`). Es öffnet sich in der Home-Assistant-Seitenleiste ([Details](docs/home-assistant.md), englisch) und auf Port 8000, den die Handy-Apps nutzen. Mehr im [Add-on-Repository](https://github.com/Brottuetchen/familienhub-ha-addon).
 
 ### Apps
 
