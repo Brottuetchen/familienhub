@@ -115,6 +115,30 @@ def test_slides_keep_valid_pictures_only_and_are_limited(make_plugin):
     assert hooks.sanitize_card(plugin, {**GOOD, "slides": "nope"})["slides"] == []
 
 
+def test_card_opens_a_page_of_its_plugin(make_plugin):
+    from types import SimpleNamespace as NS
+
+    def page(plugin, **fields):
+        card = hooks.sanitize_card(plugin, {"id": "a", "title": "x", **fields})
+        return card.get("page")
+
+    none, one, two = make_plugin("ext_none"), make_plugin("ext_one"), make_plugin("ext_two")
+    one.pages, two.pages = (NS(id="calendar"),), (NS(id="calendar"), NS(id="stats"))
+    # not mentioned: the only page, unless the card already leads somewhere or does not want to
+    assert page(one) == {"id": "calendar", "path": ""}
+    assert page(one, link="http://unsafe.example") == {"id": "calendar", "path": ""}
+    assert page(one, link="https://example.org/x") is None and page(one, page=False) is None
+    assert page(none) is None and page(two) is None
+    # chosen by the plugin
+    assert page(two, page="stats") == {"id": "stats", "path": ""}
+    assert page(two, page={"id": "calendar", "path": "open/22"}) == {"id": "calendar", "path": "open/22"}
+    assert page(two, page="stats", link="https://example.org/x") == {"id": "stats", "path": ""}
+    # unknown pages and paths that leave the page are dropped, the card stays
+    for bad in ("other", 5, ["calendar"], {}, {"id": "calendar", "path": "../../x"}, {"id": "calendar", "path": "/x"},
+                {"id": "calendar", "path": 5}):
+        assert page(two, page=bad) is None
+
+
 @pytest.mark.parametrize("image", [
     "/api/plugins/other/img.png", "https://evil.example/x.png", "//evil.example/x.png", "/api/plugins/ext_demo/",
     "/api/plugins/ext_demo/../../auth/me", "/api/plugins/ext_demo/%2e%2e/auth", "/api/plugins/ext_demo//x",

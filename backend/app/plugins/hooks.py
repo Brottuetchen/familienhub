@@ -93,6 +93,20 @@ def _slides(plugin_id: str, raw: Any) -> List[Dict[str, Any]]:
     return out
 
 
+def _card_page(plugin: Plugin, raw: Dict[str, Any], has_link: bool) -> Optional[Dict[str, str]]:
+    """The plugin's own page that a tap on the card opens: ``"page": "<id>"`` or ``{"id": ..., "path": ...}``.
+
+    A card that says nothing about it and has no link opens the plugin's page if there is exactly one;
+    ``"page": False`` keeps such a card without a target."""
+    pages = [p.id for p in plugin.pages]
+    wanted = raw.get("page")
+    if wanted is None:
+        return {"id": pages[0], "path": ""} if len(pages) == 1 and not has_link else None
+    page_id, path = (wanted.get("id"), wanted.get("path") or "") if isinstance(wanted, dict) else (wanted, "")
+    path = clean_page_path(path)
+    return {"id": page_id, "path": path} if page_id in pages and path is not None else None
+
+
 def sanitize_card(plugin: Plugin, raw: Any) -> Optional[Dict[str, Any]]:
     """The card as the app gets it, or None if it is unusable (no id or nothing to show). Invalid optional
     fields are dropped, the card stays."""
@@ -112,6 +126,8 @@ def sanitize_card(plugin: Plugin, raw: Any) -> Optional[Dict[str, Any]]:
         if len(lines) >= MAX_LINES:
             break
     icon = raw.get("icon")
+    link = valid_link(raw.get("link"))
+    page = _card_page(plugin, raw, link is not None)
     return {
         "key": f"{PLUGIN_CARD_PREFIX}{plugin.id}:{card_id}",
         "plugin": plugin.id,
@@ -121,9 +137,10 @@ def sanitize_card(plugin: Plugin, raw: Any) -> Optional[Dict[str, Any]]:
         "icon": icon if icon in CARD_ICONS else DEFAULT_ICON,
         "lines": lines,
         "image": valid_image(plugin.id, raw.get("image")),
-        "link": valid_link(raw.get("link")),
+        "link": link,
         "badge": _clean(raw.get("badge"), MAX_BADGE),
         "slides": _slides(plugin.id, raw.get("slides")),
+        **({"page": page} if page else {}),
     }
 
 

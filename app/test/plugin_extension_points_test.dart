@@ -8,6 +8,7 @@ import 'package:familienhub/models/today.dart';
 import 'package:familienhub/models/today_layout.dart';
 import 'package:familienhub/providers/providers.dart';
 import 'package:familienhub/screens/more/plugin_install_screen.dart';
+import 'package:familienhub/screens/more/plugin_pages.dart';
 import 'package:familienhub/screens/stars/stars_screen.dart';
 import 'package:familienhub/screens/today/plugin_card.dart';
 import 'package:familienhub/screens/today/today_layout_editor.dart';
@@ -132,6 +133,35 @@ void main() {
     expect(b.requests, isEmpty, reason: 'no image, nothing to load');
   });
 
+  testWidgets('a card with a page opens it in the app, on the path the plugin chose', (tester) async {
+    final b = FakeBackend();
+    b.on('POST', '/api/plugin-pages/demo/calendar/link',
+        (_) => jsonResponse({'url': '/plugin-pages/tok/open/22', 'expires_in': 900}));
+    final opened = <Uri>[];
+    await tester.pumpWidget(_cardApp(b, ProviderScope(
+      overrides: [
+        inAppPluginPagesProvider.overrideWithValue(false),
+        pageOpenerProvider.overrideWithValue((uri) async {
+          opened.add(uri);
+          return true;
+        }),
+      ],
+      child: PluginCard(
+          card: _card({'page': {'id': 'calendar', 'path': 'open/22'}, 'badge': null}),
+          openUrl: (u) async => fail('opened as a link')),
+    )));
+    expect(find.byIcon(Icons.chevron_right), findsOneWidget);
+    await tester.tap(find.text('Müllabfuhr'));
+    await tester.pumpAndSettle();
+    expect(opened.single.path, '/plugin-pages/tok/open/22');
+    expect(b.requests.single.url.path, '/api/plugin-pages/demo/calendar/link');
+    expect(jsonDecode(b.requests.single.body), {'path': 'open/22'});
+  });
+  test('a page without an id is ignored', () {
+    expect(_card({'page': {'path': 'x'}}).page, isNull);
+    expect(_card({'page': 'calendar'}).page, isNull);
+    expect(_card({'page': {'id': 'calendar'}}).page, (id: 'calendar', path: ''));
+  });
   testWidgets('a link opens outside the app, only https', (tester) async {
     final opened = <Uri>[];
     final b = FakeBackend();

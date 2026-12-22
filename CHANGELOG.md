@@ -12,6 +12,7 @@ Faster opening, a tidier settings screen, access keys with limited rights, and p
 - **Access keys with limited rights.** When you create a key you choose voice assistant, read only, full access, or single areas with read or write (`api:<area>:read|write`). See [access keys](docs/voice-assistant.md#scopes-for-the-normal-api).
 - **Plugin pages.** A plugin can serve its own pages (`pages` in the manifest and the `page()` hook): HTML, scripts, images, audio and video. They are listed under *More* and open inside the app, on the web as well, through a signed link that is valid for 15 minutes. A notification can open such a page with the route `/plugin-page/<plugin>/<page>`.
 - **Personal plugin settings.** Plugins can ask every person for settings of their own (`personal_settings` in the manifest), under *More → Settings → My connections*. Secrets are stored encrypted. Plugins read them with `get_personal_setting(user_id, key)` and can test them with `test_personal_settings`.
+- **Cards open their plugin's page.** Tapping a plugin card on "Today" opens the plugin's page inside the app (`page`, or automatically if the plugin has exactly one page).
 - **Picture cards.** A plugin card on "Today" can carry up to ten pictures that you swipe through (`slides`).
 - Named lists show up in the shopping and task overview, with the person filter on that screen.
 
