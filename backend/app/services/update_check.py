@@ -49,6 +49,8 @@ def pick_release(releases: Any, current: str) -> Optional[Dict[str, Any]]:
         return None
     allow_pre = is_prerelease(current)
     ours = parse_version(current)
+    if ours and ours[4][:1] == parse_version("0.0.0-edge")[4]:
+        ours = (*ours[:3], 1, ())  # built from main: not older than the release with the same number
     best, best_key = None, None
     for r in releases:
         if not isinstance(r, dict) or r.get("draft"):

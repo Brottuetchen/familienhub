@@ -80,6 +80,19 @@ def test_prereleases_only_for_prerelease_users(client, auth, monkeypatch):
     assert "FAMILIENHUB_VERSION=1.0.0-beta.2" in r["docker_command"]
 
 
+@pytest.mark.parametrize("current, available", [
+    ("1.1.0-edge+812", False),  # built from main after the version was raised: not older than the release
+    ("1.0.1-edge+758", True),
+    ("1.1.0-beta.3", True),
+])
+def test_builds_from_main_are_not_told_to_update_to_their_own_version(client, auth, monkeypatch, current, available):
+    monkeypatch.setattr(update_check, "__version__", current)
+    with _github() as http:
+        http.get(url__startswith=API).respond(json=[_rel("v1.1.0"), _rel("v1.1.0-beta.4", pre=True)])
+        r = client.get("/api/admin/update", headers=auth).json()
+    assert r["available"] is available and r["latest"] == ("1.1.0" if available else None)
+
+
 def test_drafts_and_odd_tags_are_ignored(client, auth):
     with _github() as http:
         http.get(url__startswith=API).respond(json=[_rel("v9.0.0", draft=True), _rel("nightly"), _rel("v1.0.1")])
