@@ -14,6 +14,7 @@ Faster opening, a tidier settings screen, access keys with limited rights, and p
 - **Personal plugin settings.** Plugins can ask every person for settings of their own (`personal_settings` in the manifest), under *More → Settings → My connections*. Secrets are stored encrypted. Plugins read them with `get_personal_setting(user_id, key)` and can test them with `test_personal_settings`.
 - **Cards open their plugin's page.** Tapping a plugin card on "Today" opens the plugin's page inside the app (`page`, or automatically if the plugin has exactly one page).
 - **Picture cards.** A plugin card on "Today" can carry up to ten pictures that you swipe through (`slides`).
+- **Forgotten passwords.** An admin creates a one-time code for a person (*Administration → Family & roles → Reset password*); with it they choose a new password, and their other devices are signed out. If the only admin is locked out: `docker compose exec familienhub python -m scripts.reset_password <username>`.
 - **Hide unused areas.** Under *Administration → Areas* an admin hides the meal plan, reminders, birthdays, timetable or stars for the whole family. They disappear from the tab bar, *More* and "Today"; nothing is deleted.
 - Named lists show up in the shopping and task overview, with the person filter on that screen.
 
@@ -33,6 +34,7 @@ Faster opening, a tidier settings screen, access keys with limited rights, and p
 - Requests to a CalDAV server end after 30 seconds. Plugin cards that take longer than 1.5 seconds are logged.
 
 ### Fixed
+- The invite text linked to `/downloads/` for the Android app even if the hub serves no APK. It now links to the GitHub release in that case.
 - An installed plugin with a yes/no or number setting failed to load after a restart, and updating it was refused.
 - A plugin page with many pictures could use up all database connections and freeze the server.
 - A server built from `main` (`:edge`) is no longer told to update to the version it already has.

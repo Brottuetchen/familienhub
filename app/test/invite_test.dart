@@ -42,6 +42,50 @@ void main() {
     expect(sso, contains('oma@example.org'));
   });
 
+  test('invite text points to the GitHub release when the hub serves no APK', () {
+    final text = inviteText(invite: InviteInfo.fromJson({..._invite(), 'downloads': false}), server: 'https://hub.test');
+    expect(text, contains(releasesUrl));
+    expect(text, isNot(contains('/downloads/')));
+  });
+
+  testWidgets('admin creates a code for a new password, not for the own account', (tester) async {
+    await setScreenSize(tester, const Size(420, 1600));
+    final b = _backend();
+    b.json('GET', '/api/admin/users', [
+      {'id': 1, 'username': 'alex', 'display_name': 'Alex', 'role': 'admin', 'is_active': true, 'links': {}},
+      {'id': 9, 'username': 'mia', 'display_name': 'Mia', 'role': 'child', 'is_active': true, 'links': {}},
+      {'id': 10, 'username': 'ben', 'display_name': 'Ben', 'role': 'guest', 'is_active': false, 'links': {}},
+    ]);
+    b.json('POST', '/api/admin/users/9/reset-code',
+        {..._invite(id: 7, code: 'NEUE-CODE-WXYZ'), 'display_name': 'Mia', 'reset': true}, status: 201);
+    await tester.pumpWidget(appWith(b.api(), const AdminUsersScreen()));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('admin-user-reset-1')), findsNothing);
+    expect(find.byKey(const ValueKey('admin-user-reset-10')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('admin-user-reset-9')));
+    await tester.pumpAndSettle();
+    expect(find.text('Neues Passwort für Mia'), findsOneWidget);
+    final text = tester.widget<SelectableText>(find.byKey(const Key('invite-text'))).data!;
+    expect(text, contains('NEUE-CODE-WXYZ'));
+    expect(text, contains('Passwort vergessen?'));
+    expect(text, isNot(contains('eingeladen')));
+  });
+
+  testWidgets('sign-in page explains a forgotten password and leads to the code', (tester) async {
+    await setScreenSize(tester, const Size(420, 1400));
+    final b = _backend();
+    b.json('GET', '/api/health', {'status': 'ok', 'oidc': false});
+    b.json('GET', '/api/setup/status', {'needs_setup': false});
+    await tester.pumpWidget(appWith(b.api(store: MemorySessionStore(url: 'https://hub.test')), const LoginScreen()));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('login-forgot-password')));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('scripts.reset_password'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('forgot-enter-code')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('accept-code')), findsOneWidget);
+  });
+
   testWidgets('Person einladen: Daten senden, Code und Text zum Kopieren zeigen', (tester) async {
     await setScreenSize(tester, const Size(420, 1400));
     final b = _backend();

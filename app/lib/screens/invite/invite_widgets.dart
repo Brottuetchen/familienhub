@@ -8,13 +8,24 @@ import '../../services/api_exceptions.dart';
 import '../../widgets/common.dart';
 import '../../l10n/l10n.dart';
 
-/// Text zum Teilen (Messenger, Mail): App, Server-Adresse, Anmeldung bzw. Code.
+/// Where the APK is when the hub does not serve one itself.
+const releasesUrl = 'https://github.com/Brottuetchen/familienhub/releases/latest';
+
+/// Text to share (messenger, mail): app, server address, sign-in or code; for a password reset only the code.
 String inviteText({required InviteInfo invite, required String server}) {
   final until = invite.expiresAt == null ? '' : l10n.validUntil(localDate('d.M.').format(invite.expiresAt!));
+  if (invite.reset) {
+    return [
+      l10n.resetHello(invite.displayName),
+      '',
+      l10n.resetStep1(server),
+      l10n.resetStep2(invite.code ?? '', until),
+    ].join('\n');
+  }
   return [
     l10n.inviteHello(invite.displayName),
     '',
-    l10n.inviteStep1(server),
+    if (invite.downloads) l10n.inviteStep1(server) else l10n.inviteStep1Release(releasesUrl, server),
     l10n.inviteStep2(server),
     if (invite.oidc) l10n.inviteStep3Oidc(invite.email),
     if (invite.oidc && invite.code != null) l10n.inviteStep3OidcCode(invite.code!, until),
@@ -99,7 +110,7 @@ class InviteResultSheet extends ConsumerWidget {
       builder: (context, snap) {
         final text = inviteText(invite: invite, server: snap.data ?? '');
         return ListView(shrinkWrap: true, padding: const EdgeInsets.all(20), children: [
-          Text(l10n.inviteFor(invite.displayName), style: theme.textTheme.titleLarge),
+          Text(invite.reset ? l10n.resetFor(invite.displayName) : l10n.inviteFor(invite.displayName), style: theme.textTheme.titleLarge),
           const SizedBox(height: 12),
           if (invite.code != null)
             SelectableText(invite.code!, key: const Key('invite-code'), textAlign: TextAlign.center,
@@ -115,13 +126,14 @@ class InviteResultSheet extends ConsumerWidget {
             key: const Key('invite-copy'),
             onPressed: () async {
               await Clipboard.setData(ClipboardData(text: text));
-              if (context.mounted) showInfo(context, l10n.inviteCopied);
+              if (context.mounted) showInfo(context, invite.reset ? l10n.copied : l10n.inviteCopied);
             },
             icon: const Icon(Icons.copy),
             label: Text(l10n.copyText),
           ),
           const SizedBox(height: 8),
           Text(l10n.inviteCodeOnce),
+          if (invite.reset) ...[const SizedBox(height: 8), Text(l10n.resetHint)],
         ]);
       },
     );
@@ -202,5 +214,34 @@ class _AcceptInviteScreenState extends ConsumerState<AcceptInviteScreen> {
           FilledButton(key: const Key('accept-submit'), onPressed: _busy ? null : _submit,
               child: _busy ? const HubLoader(size: 20) : Text(l10n.redeemAndSignIn)),
         ]),
+      );
+}
+
+/// Sign-in page: how to get a new password, and the way to enter the code.
+class ForgotPasswordDialog extends StatelessWidget {
+  const ForgotPasswordDialog({super.key});
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+        title: Text(l10n.forgotPassword),
+        content: SingleChildScrollView(
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(l10n.forgotPasswordHelp),
+            const SizedBox(height: 12),
+            Text(l10n.forgotPasswordAdmin),
+            const SizedBox(height: 8),
+            SelectableText('docker compose exec familienhub python -m scripts.reset_password',
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(fontFamily: 'JetBrainsMono')),
+          ]),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context), child: Text(l10n.cancel)),
+          FilledButton(
+            key: const Key('forgot-enter-code'),
+            onPressed: () => Navigator.of(context)
+                .pushReplacement(MaterialPageRoute<void>(builder: (_) => const AcceptInviteScreen())),
+            child: Text(l10n.enterCode),
+          ),
+        ],
       );
 }

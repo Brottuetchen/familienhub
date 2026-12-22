@@ -31,7 +31,15 @@ Per Einladung (*Verwaltung → Familie & Rollen → Person einladen*), siehe [Pe
 Eltern: Partner (oder Admin). Kinder: Kind. Besuch und Großeltern: Gast. Tabelle in [Personen und Rollen](Personen-und-Rollen).
 
 ### Ich habe mein Passwort vergessen.
-Beim Prüfen des Codes fand sich **keine** "Passwort vergessen"-Funktion und kein Zurücksetzen durch einen anderen Admin; angemeldet kann man sein Passwort ändern (mindestens 10 Zeichen). Das Skript `python -m scripts.create_admin` legt nur einen Admin an, solange noch keiner existiert. Wer sich ausgesperrt hat, fragt in den [Discussions](https://github.com/Brottuetchen/familienhub/discussions) und hält ein [Backup](Backup-und-Wiederherstellen) bereit. Nutzt ihr OIDC, setzt das Passwort beim Identitätsanbieter zurück.
+Bittet einen Admin um einen Code: *Mehr → Verwaltung → Familie & Rollen → Passwort zurücksetzen*. Auf der Anmeldeseite *Passwort vergessen?* antippen, Code eingeben, neues Passwort festlegen (mindestens 10 Zeichen). Der Code gilt 7 Tage und nur einmal; danach sind eure anderen Geräte abgemeldet.
+
+Ist der **einzige Admin** ausgesperrt, erzeugt dieser Befehl auf dem Server den Code (ohne Benutzername zeigt er alle Benutzernamen):
+
+```bash
+docker compose exec familienhub python -m scripts.reset_password <benutzername>
+```
+
+Das geht ab Version 1.1.0. Nutzt ihr OIDC, setzt das Passwort beim Identitätsanbieter zurück.
 
 ### Wo sind meine Daten?
 Im Docker-Volume `familienhub_db` (PostgreSQL) und `familienhub_data` (Schlüssel, Backups, Plugins). Beide gehören zum Backup.

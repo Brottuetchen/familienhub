@@ -245,6 +245,8 @@ class InviteInfo {
   final bool expired;
   final String? code;
   final bool oidc;
+  final bool downloads; // the hub serves the APK under /downloads/; older servers do not say and are taken as true
+  final bool reset; // the person had access before: new password, not a first invite
 
   const InviteInfo({
     required this.id,
@@ -255,6 +257,8 @@ class InviteInfo {
     this.expired = false,
     this.code,
     this.oidc = false,
+    this.downloads = true,
+    this.reset = false,
   });
 
   factory InviteInfo.fromJson(Map<String, dynamic> j) => InviteInfo(
@@ -266,6 +270,8 @@ class InviteInfo {
         expired: j['expired'] == true,
         code: j['code'] as String?,
         oidc: j['oidc'] == true,
+        downloads: j['downloads'] != false,
+        reset: j['reset'] == true,
       );
 }
 
