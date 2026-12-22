@@ -26,7 +26,7 @@ Die Verwaltung zeigt, wenn es eine neuere Version gibt (mit Link zu den Release-
 
 ## Home-Assistant-Add-on
 
-Update im Add-on-Store anstoßen, vorher ein HA-Backup machen, siehe [Home-Assistant-Add-on](Installation-Home-Assistant-Add-on).
+Update in Home Assistant unter *Einstellungen → Apps* anstoßen, vorher ein HA-Backup machen, siehe [Home-Assistant-Add-on](Installation-Home-Assistant-Add-on).
 
 ## Wenn etwas schiefgeht
 
