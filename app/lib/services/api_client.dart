@@ -281,9 +281,37 @@ class ApiClientBase {
   Future<bool> _cacheAllowed() async {
     if (_ended) return false;
     final token = await store.accessToken();
-    if (token == null) return false;
+    return token != null && !_isExpired(token);
+  }
+
+  static bool _isExpired(String token) {
     final exp = _claims(token)?['exp'];
-    return exp is! num || DateTime.now().millisecondsSinceEpoch < exp * 1000;
+    return exp is num && DateTime.now().millisecondsSinceEpoch >= exp * 1000;
+  }
+
+  /// A token that was just issued looked expired: this device's clock is wrong, only a 401 counts then.
+  bool _clockIsWrong = false;
+
+  /// The access token lives for half an hour, so it has usually expired when somebody opens the app. Renewing it
+  /// first saves every waiting request a 401 and a second try, and the saved data may be shown right away.
+  Future<void> _renewExpired() async {
+    final token = await store.accessToken();
+    if (_ended || _clockIsWrong || token == null || !_isExpired(token)) return;
+    if (!await _refresh()) return; // the request itself finds out why
+    final renewed = await store.accessToken();
+    _clockIsWrong = renewed != null && _isExpired(renewed);
+  }
+
+  /// Renews the token that ended at [expiry]. True once the server has confirmed the session.
+  Future<bool> renewAfter(DateTime expiry) async {
+    if (_ended) return false;
+    final current = await accessExpiresAt();
+    if (current != null && current != expiry) return true; // another reader was faster
+    try {
+      return await _refresh();
+    } catch (_) {
+      return false; // offline or signed out meanwhile
+    }
   }
 
   Future<String> _scope() async {
@@ -297,7 +325,14 @@ class ApiClientBase {
 
   Future<ApiResult<T>?> cached<T>(String key, T Function(dynamic) parse) async {
     final epoch = _epoch;
-    if (!await _cacheAllowed()) return null;
+    if (!await _cacheAllowed()) {
+      try {
+        await _renewExpired();
+      } catch (_) {
+        return null; // offline: an expired session shows nothing
+      }
+      if (epoch != _epoch || !await _cacheAllowed()) return null;
+    }
     await loadPending();
     final value = await cache.get('${await _scope()}:$key');
     if (epoch != _epoch || value == null) return null;
@@ -375,6 +410,15 @@ class ApiClientBase {
     Duration? timeout,
   }) async {
     final epoch = _epoch;
+    if (auth) {
+      try {
+        await _renewExpired();
+      } catch (e) {
+        if (epoch != _epoch) throw UnauthorizedException();
+        if (isNetworkError(e) && method != 'GET') throw OfflineException(); // nothing was sent yet
+        rethrow;
+      }
+    }
     final base = baseUrl ?? await store.baseUrl();
     final token = auth ? await store.accessToken() : null;
     if (epoch != _epoch || (auth && (_ended || token == null))) throw UnauthorizedException();

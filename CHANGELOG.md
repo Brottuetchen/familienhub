@@ -12,6 +12,14 @@ All notable changes per release. Versions follow the Git tags (`v1.0.1` → imag
 ### Fixed
 - Closing a plugin page in the app now stops its audio and video: the page gets a `familienhub:close` event and is unloaded.
 
+### Performance
+- Opening the app after a break shows the saved content at once. The access token lives for 30 minutes and an expired one locked the saved content until everything was loaded again; the app now renews it first.
+- "Today", tasks and calendar need far fewer requests to the CalDAV server: one for the list of all calendars (before: three per calendar) and none for calendars that have not changed (`getctag`). Calendars that did change are read side by side.
+- Cookidoo's daily new login no longer holds up "Today": after one second the last known plan is shown.
+- Weather is kept for ten minutes and survives a short outage of the weather service.
+- The house card costs a third of the CPU time per refresh (shared TLS context for all connectors).
+- Requests to a CalDAV server end after 30 seconds. Plugin cards that take longer than 1.5 seconds are logged.
+
 ### Changed
 - Plugin pages open inside the app (full-screen WebView on Android and iOS) instead of the external browser, so a page such as the monthly recap can autoplay its soundtrack. Other links open in the browser; an expired link is renewed automatically. The web app still opens a new tab.
 - Habitica tasks show up in Meine without ticking each one in the account screen.
