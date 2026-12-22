@@ -9,7 +9,10 @@ Everything is built by GitHub Actions. Nobody needs Flutter, Xcode or Docker on 
 | | | tag `v1.2.3-beta.1` | `:1.2.3-beta.1`, `:beta` |
 | Android APK, iOS IPA, `docker-compose.yml` | `release.yml` | tag `v*` | GitHub release with the files and `SHA256SUMS.txt` (tags with `-` become pre-releases) |
 | iOS IPA only | `ios.yml` | push to `main` touching `app/`, or by hand | workflow artifact (14 days) |
-| Tests | `ci.yml` | every push and PR | – |
+| Tests and a trial build of the Android APK | `ci.yml` | every PR and push to `main` | – |
+| Security scans | `security.yml` | every PR, push to `main`, weekly | – |
+
+`main` is protected: changes arrive through pull requests, and these checks must be green before a merge. Releases build the APK with the same action as CI ([`build-apk`](https://github.com/Brottuetchen/familienhub/tree/main/.github/actions/build-apk)).
 
 ## Publishing a beta (e.g. v1.0.0-beta.2)
 
@@ -58,6 +61,7 @@ Important: the iOS IPA is **unsigned** and must be signed by the installer's App
 2. Merge to `main`.
 3. Tag and push: `git tag v1.2.3 && git push origin v1.2.3` (pre-release: `v1.2.3-beta.1`).
    `release.yml` stops if the tag does not match the version in `pubspec.yaml`.
+4. Check that the **Release** workflow is green and the release has its files. If a job failed for an outside reason (a broken download, for example), use *Re-run failed jobs*. Never move a tag that was already published.
 
 ## Repository secrets for the Android app
 
