@@ -2,7 +2,7 @@
 
 Bringt zwei Dinge vom Deutschen Wetterdienst auf den Heute-Bildschirm: **amtliche Wetterwarnungen** für euren Ort (mit Push-Mitteilung) und den **Pollenflug-Gefahrenindex** für eure Region. Kein Konto und kein API-Schlüssel nötig. Nur für Orte in **Deutschland**.
 
-Voraussetzung: **Familienhub 1.0.0-beta.3 oder neuer**. Ausführlich (Englisch): [README des Plugins](https://github.com/Brottuetchen/familienhub-store/tree/main/plugins/dwd)
+Voraussetzung: **Familienhub 1.0.0 oder neuer**. Ausführlich (Englisch): [README des Plugins](https://github.com/Brottuetchen/familienhub-store/tree/main/plugins/dwd)
 
 ## Was es tut
 

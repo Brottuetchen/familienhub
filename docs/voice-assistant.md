@@ -18,7 +18,7 @@ you ──► Assist ──► custom sentence ──► intent_script ──►
 
 ## 1. Create an access key in the app
 
-1. Open the app: **More → Access for assistants → New access**.
+1. Open the app: **More → Settings → Access for assistants → New access**.
 2. Name it, for example "Home Assistant", and choose the access type:
    - **Voice assistant** (default): the **voice** preset, exactly the six voice scopes below and nothing else.
    - **Read only**: the **read** preset, every `api:<area>:read` scope; the key can read but never change anything.

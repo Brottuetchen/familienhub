@@ -6,7 +6,7 @@ Das Add-on betreibt Familienhub direkt in Home Assistant. Es ist **experimentell
 
 - Server und Web-App in einem Add-on, mit einer **SQLite**-Datenbank (statt PostgreSQL). Alle Daten liegen im `/data`-Ordner des Add-ons.
 - Erreichbar auf Port **8000**: `http://<home-assistant-adresse>:8000`.
-- Die Add-on-Version entspricht der Familienhub-Version.
+- Die Add-on-Version nennt die Familienhub-Version, die darin steckt. Sie erscheint etwas später als das Release.
 
 ## Installieren
 

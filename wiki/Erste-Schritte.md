@@ -30,7 +30,8 @@ Danach führt der Assistent in vier Schritten durch die Grundlagen:
 - **Mitteilungen** einrichten: [Push-Benachrichtigungen](Push-Benachrichtigungen)
 - **Backup** einschalten: [Backup und Wiederherstellen](Backup-und-Wiederherstellen)
 - **Heute-Bildschirm anpassen:** Mit dem Regler-Symbol in der Kopfzeile von *Heute* ordnet jede Person ihre eigenen Karten (Reihenfolge, ein-/ausblenden, in Kachel-Themes halbe Breite). Admins können ihre Anordnung als Familienstandard speichern.
-- **Aussehen:** *Mehr → Aussehen*, Themes siehe [Store: Plugins und Themes](Store-Plugins-und-Themes).
+- **Aussehen:** *Mehr → Einstellungen → Darstellung*, weitere Themes siehe [Store: Plugins und Themes](Store-Plugins-und-Themes).
+- **Nicht genutzte Bereiche ausblenden:** Unter *Verwaltung → Bereiche* blendet ein Admin Essensplan, Erinnerungen, Geburtstage, Stundenplan oder Sterne für alle aus. Es wird nichts gelöscht.
 - **Dienste verbinden** (Nextcloud, Home Assistant, Paperless, Seerr, Shelfarr, Cookidoo, Habitica, ntfy, Wetter): *Verwaltung → Plugins & Zugänge*. Zugangsdaten werden verschlüsselt gespeichert und wirken ohne Neustart. Persönliche Konten (Nextcloud, Habitica, Paperless-Token, ntfy) trägt jede Person selbst in der App ein.
 - **Kalender auf dem Handy** mit einem CalDAV-Server teilen: [Kalender und Handy](https://github.com/Brottuetchen/familienhub/blob/main/docs/calendar.md) (Englisch).
 

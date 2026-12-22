@@ -11,7 +11,7 @@ Bus 12 → Schulzentrum · 7:50            cancelled
 
 (Die Beispielzeilen stammen aus der README; Texte der Karte folgen der App-Sprache.) Das Abzeichen zeigt die Minuten bis zur nächsten Abfahrt, die fährt; `(+2)` ist die Verspätung; mit **Gehzeit** werden nicht mehr erreichbare Abfahrten ausgeblendet. Die Karte erscheint nur im gewählten **Zeitfenster** (z. B. 06:30 bis 08:30, Mo–Fr) und nie ohne Abfahrten.
 
-Voraussetzung: **Familienhub 1.0.0-beta.3 oder neuer**. Ausführlich (Englisch): [README des Plugins](https://github.com/Brottuetchen/familienhub-store/tree/main/plugins/departures)
+Voraussetzung: **Familienhub 1.0.0 oder neuer**. Ausführlich (Englisch): [README des Plugins](https://github.com/Brottuetchen/familienhub-store/tree/main/plugins/departures)
 
 ## Woher die Daten kommen
 

@@ -5,7 +5,7 @@
 - **Person B:** iPhone.
   - Zuerst die **installierte Web-App (PWA)** mit Web-Push über Safari, Voraussetzung iOS 16.4+ und App auf dem Home-Bildschirm.
   - Später die native iOS-App aus derselben Flutter-Codebasis (braucht Apple-Developer-Account und TestFlight).
-- Weitere Rollen sind im Datenmodell vorhanden (Kind, Gast), werden aber noch nicht genutzt.
+- Kind und Gast sind eigene Rollen mit weniger Rechten, siehe `docs/security.md`.
 
 ## Push
 - Android-App: **Firebase Cloud Messaging (FCM, HTTP v1)**. Ausdrücklich **nicht** über ntfy oder UnifiedPush.
@@ -25,21 +25,10 @@ Modell:
 
 ### Paket 1: Aufräumen und Fokus
 
-- **Feature-Flags:** Settings für Module (Medien, Finanzen, Pakete, Inventar, Dokumente, KitchenOwl, Vikunja) – alle default aus, konfigurierbar über `.env`.
-  - Feature-Flag-System in `core/features.py` implementiert.
-  - Alle betroffenen Router prüfen Flags: ausgeschaltete Module geben 404 oder leere Listen zurück, nie ein Fehler im Backend.
-  - So bleibt die API sauber und Frontend muss nicht mit deaktiviertem Code rechnen.
+Stand Dezember 2026: Die damaligen Feature-Flags (`core/features.py`) und die Konnektoren für Plex, Sonarr, Radarr, Audiobookshelf, TeddyCloud, Homebox, KitchenOwl und Vikunja gibt es nicht mehr. Was sichtbar ist, bestimmen aktive Plugins, die Quellen je Bereich und *Administration → Bereiche* (`services/hidden_areas.py`).
 
-- **Plex-Konnektor entfernt:**
-  - Grund: Laut `docs/internal/ENTSCHEIDUNGEN.md` ist Plex nicht mehr im Einsatz (vgl. „Medien: Finanzen, Pakete, Inventar (Homebox), Dokumente (Paperless). Der Code bleibt, die Module sind per Feature-Flag aus. **Plex gibt es nicht mehr.**").
-  - Gelöschte Dateien: `plex_connector.py`, Imports aus `registry.py`, Endpunkte `/media/streams` und `/media/recent` aus `media.py`.
-  - Plex-Optionen in `config.py` entfernt; Konfigurationsplatzhalter in `.env.example` kommentiert.
+### Aufgabenlisten in Nextcloud
 
-- **APP_NAME konfigurierbar:** Default-Wert auf „Familienhub" gesetzt, kann per `APP_NAME`-Env überschrieben werden.
-
-- **Router bereinigt:**
-  - `media.py`: Nur noch Hörbücher, Tonies, Sonarr, Radarr, Overseerr. Aggregierter Endpunkt `/now-playing` ohne Plex.
-  - Alle Endpunkte nutzen Feature-Flags; ausgeschaltete Module geben 404 (bei Writes) oder [] (bei Reads).
 - Die Listen sind in Nextcloud gegenseitig mit Schreibrecht geteilt.
 - **„Für den anderen“** heißt: Die Aufgabe wird in der Liste der anderen Person angelegt.
   - Ersteller und Zuständige stehen zusätzlich in `X-FAMILIENHUB-CREATED-BY` und `X-FAMILIENHUB-ASSIGNEE`. So zeigt der Hub „von Anna für Ben“.
@@ -59,16 +48,12 @@ Cookidoo (Thermomix) ist in Home Assistant integriert. Der Hub liest und schreib
 | `todo.cookidoo_einkaufsliste` | Zutaten aus geplanten Rezepten |
 | `todo.cookidoo_zusatzliche_kaufe` | Freie Einkaufsartikel. Hier landen manuell hinzugefügte Artikel. |
 
-Das Abo ist Premium und läuft bis 26.11.2026; ohne Abo muss es weiter funktionieren (leere Daten statt Fehler).
+Ohne Cookidoo-Abo muss alles weiter funktionieren (leere Daten statt Fehler).
 - Die eigenen Essensplan- und Rezept-Module aus Hermes bleiben für Gerichte ohne Cookidoo.
 - KitchenOwl wird nicht mehr genutzt.
 
 ## Termine
 Nextcloud-Kalender über CalDAV (bestehender Konnektor), mit Farben pro Person.
-
-## Was vorerst ausgeblendet wird
-Medien (Sonarr, Radarr, Plex, Overseerr, Audiobookshelf, TeddyCloud), Finanzen, Pakete, Inventar (Homebox), Dokumente (Paperless).
-Der Code bleibt, die Module sind per Feature-Flag aus. **Plex gibt es nicht mehr.**
 
 ## Später
 - Android-Widgets (Heute, Einkauf) und Schnellaktionen
@@ -132,7 +117,7 @@ Verträge, Single-Writer-Cutover und bewusste Grenzen: `docs/internal/AUFGABENPR
 - **Ablauf wie beim Theme-Installer:** Link einfügen → `POST /api/plugins/inspect` löst auf **einen Commit** auf und liest `familienhub-plugin.json` → Prüfbildschirm (Autor, Version, Commit, Hosts, Fähigkeiten, Warnung, Bestätigung) → Formular aus den Manifest-Einstellungen → `POST /api/plugins/install` (genau dieser Commit) → Hot-Load ohne Neustart. Aktualisieren = erneut prüfen und installieren (Werte bleiben, nur neue Pflichtfelder fragen); Entfernen löscht Routen, Dateien, Datensatz und Einstellungen sofort.
 - **Das Manifest ist die Wahrheit** (Konfigurationsdatei, wie gewünscht): strenge Prüfung, unbekannte Felder abgelehnt, höchstens 64 KB. Einstellungsschlüssel müssen mit `<ID in Großbuchstaben>_` beginnen; Plugin-IDs, die zu Kern-/Eingebaut-Namen führen würden (Präfixe von Kern-Settings, eingebaute IDs, Fähigkeitsnamen), sind reserviert. Der Installer ersetzt Name, Version, Beschreibung und Einstellungen des Plugin-Objekts durch die Manifestwerte und verweigert das Laden, wenn die Klasse mehr Einstellungen oder Fähigkeiten deklariert als das Manifest.
 - **Sicherheitsgrenzen (bewusst):** Nur Admins; Schalter `PLUGIN_INSTALL_ENABLED` (Standard an); nur `api.github.com`, `raw.githubusercontent.com`, `codeload.github.com` (https, keine Weiterleitungen, Zeit- und Größengrenzen); Tarball höchstens 10 MB, sicher entpackt (keine Links/Geräte/`..`, höchstens 2000 Dateien/50 MB); `pip install --target <DATA_DIR>/plugins/site/<id>` ohne Shell, mit Zeitlimit und ohne Hub-Geheimnisse in der Umgebung; Routen installierter Plugins nur unter `/api/plugins/<id>/` und immer mit Anmeldung; Geheimnisse wie bisher Fernet-verschlüsselt (`config_store`), nie zurückgegeben; Installation/Entfernen im Protokoll. **Kein Sandbox:** Plugin-Code läuft im Hub-Prozess mit vollem Zugriff, die Oberfläche sagt das vor jeder Installation. Der Admin bestätigt die Quelle.
-- **Speicherort:** `<DATA_DIR>/plugins/{src,site,tmp}`; Tabelle `installed_plugins` (Migration `d1e2f3a4b5c6`). **`/app/data` muss ein dauerhaftes Volume sein.** Das Standard-Compose hat `familienhub_data`; die Referenzinstallation (`/opt/stacks/familienhub/compose.yml`) bindet `/app/data` **nicht** ein: dort gehen installierte Plugins bei jedem `up -d --build` verloren (Datensatz bleibt, Fehler in der Liste, gleicher Commit erneut installieren repariert). Vor produktiver Nutzung Volume ergänzen.
+- **Speicherort:** `<DATA_DIR>/plugins/{src,site,tmp}`; Tabelle `installed_plugins` (Migration `d1e2f3a4b5c6`). **`/app/data` muss ein dauerhaftes Volume sein.** Das Standard-Compose hat dafür `familienhub_data`. Ohne Volume gehen installierte Plugins bei jedem neuen Container verloren (der Datensatz bleibt; denselben Commit erneut installieren repariert es).
 - **Grenzen:** Aktualisieren/Entfernen von Plugins mit kompilierten Erweiterungen braucht einen Neustart (die App sagt es). Installierte Plugins können keine Alembic-Migrationen mitbringen. Lange Installationen (pip) brauchen ein Proxy-Timeout von mindestens 300 s. Kein Katalog, keine Signaturen, keine automatische Update-Prüfung.
 - Anleitung für Plugin-Autoren und Vorlage: `docs/plugins.md`, `examples/plugin-template/` (die Vorlage ist durch `tests/test_plugin_template.py` abgesichert).
 

@@ -15,7 +15,7 @@ Der Aufbau ist in den **Einstellungs-Dateien von Home Assistant** (YAML) zu erle
 
 ## Ablauf in vier Schritten
 
-1. **Zugang in der App erstellen:** *Mehr → Zugänge für Assistenten → Neuer Zugang.* Benennt ihn (z. B. "Home Assistant"). Er entsteht mit der Vorlage *Sprache* (genau sechs Berechtigungen, sonst nichts). Der Schlüssel (`fhp_…`) wird **nur einmal** angezeigt; der Hub speichert nur einen Hash. Ein Schlüssel handelt **als die Person, die ihn erstellt hat**: Erinnerungen und Aufgaben gehören ihr, und es gelten ihre Rollen. Widerrufen geht jederzeit in demselben Bildschirm.
+1. **Zugang in der App erstellen:** *Mehr → Einstellungen → Zugänge für Assistenten → Neuer Zugang.* Benennt ihn (z. B. "Home Assistant"). Er entsteht mit der Vorlage *Sprache* (genau sechs Berechtigungen, sonst nichts). Der Schlüssel (`fhp_…`) wird **nur einmal** angezeigt; der Hub speichert nur einen Hash. Ein Schlüssel handelt **als die Person, die ihn erstellt hat**: Erinnerungen und Aufgaben gehören ihr, und es gelten ihre Rollen. Widerrufen geht jederzeit in demselben Bildschirm.
 2. **Schlüssel in Home Assistant ablegen:** in der `secrets.yaml` eine Zeile `familienhub_auth: "Bearer fhp_HIER_DEN_SCHLUESSEL"`.
 3. **`rest_command` und `intent_script`** in die `configuration.yaml` übernehmen (Vorlage in der Referenz) und `hub.example.org` durch die Hub-Adresse ersetzen (HTTPS, wenn von außen erreichbar).
 4. **Sätze** je Sprache in `custom_sentences/de/familienhub.yaml` (und `en`) anlegen, dann Sätze neu laden (Home Assistant neu starten, *Entwicklerwerkzeuge → YAML* oder Aktion `conversation.reload`) und unter *Einstellungen → Sprachassistenten → Debug* ausprobieren.

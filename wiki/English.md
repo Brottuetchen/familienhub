@@ -27,7 +27,7 @@ Status: 1.1.0 is the current stable release. See the [latest release](https://gi
 | Roadmap | [roadmap](https://github.com/Brottuetchen/familienhub/blob/main/docs/roadmap.md) |
 | Changelog | <https://github.com/Brottuetchen/familienhub/blob/main/CHANGELOG.md> |
 | Home Assistant add-on (experimental) | [familienhub-ha-addon](https://github.com/Brottuetchen/familienhub-ha-addon) |
-| Documentation website (in progress) | <https://brottuetchen.github.io/familienhub/> |
+| Documentation website | <https://brottuetchen.github.io/familienhub/> |
 
 ## Help and community
 

@@ -8,7 +8,7 @@
   - `NTFY_PUBLIC_URL` (optional): the address people enter in the ntfy app, if it differs from the one the hub publishes to (e.g. hub → LAN `http://ntfy.lan:8093`, phones → `https://ntfy.example.org`).
   - `NTFY_TOKEN` (optional): token the hub uses to publish. Needed if the server denies anonymous publishing.
   - `HUB_PUBLIC_URL` (optional): address of the hub that phones can reach. It enables tap-to-open and the reminder buttons (*Done*, *In 1 hr*, *Tomorrow*).
-- **Each person** turns on *Notifications via ntfy* under *More → Notifications & devices*:
+- **Each person** turns on *Notifications via ntfy* under *More → Settings → Notifications & devices*:
   - The hub creates a random secret topic (`fh_…`).
   - The person subscribes to it in the ntfy app.
 - Every notification goes to the person's devices (Firebase, Web Push) **and** to their ntfy topic. Quiet hours and category switches apply as usual.

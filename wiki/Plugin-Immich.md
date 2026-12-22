@@ -2,7 +2,7 @@
 
 Zeigt Fotos von diesem Tag in früheren Jahren auf dem **Heute**-Bildschirm ("Vor 3 Jahren"), aus eurer selbst gehosteten [Immich](https://immich.app)-Fotobibliothek.
 
-Voraussetzung: **Familienhub 1.0.0-beta.3 oder neuer**. Ausführliche Beschreibung (Englisch): [README des Plugins](https://github.com/Brottuetchen/familienhub-store/tree/main/plugins/immich)
+Voraussetzung: **Familienhub 1.0.0 oder neuer**. Ausführliche Beschreibung (Englisch): [README des Plugins](https://github.com/Brottuetchen/familienhub-store/tree/main/plugins/immich)
 
 ## Was es tut
 

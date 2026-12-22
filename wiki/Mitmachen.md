@@ -5,7 +5,7 @@ Familienhub ist ein Familienprojekt, das gewachsen ist. Jede Hilfe zählt, auch 
 ## Fragen, Ideen, Zeigen
 
 - [GitHub Discussions](https://github.com/Brottuetchen/familienhub/discussions): Fragen, Ideen, "so nutzen wir es".
-- Dieses **Wiki** darf von allen bearbeitet werden, die ein GitHub-Konto mit Schreibrecht haben. Fehlt etwas oder ist etwas veraltet, ändert die Seite oder schreibt es in die Discussions. Schreibt hier **keine echten Adressen, Namen oder Zugangsdaten** eures Haushalts hinein; nehmt Beispiele wie "Mia" und `familienhub.example.org`.
+- Dieses **Wiki** liegt im Ordner [`wiki/`](https://github.com/Brottuetchen/familienhub/tree/main/wiki) des Repositorys. Fehlt etwas oder ist etwas veraltet, schickt einen Pull Request oder schreibt es in die Discussions. Schreibt hier **keine echten Adressen, Namen oder Zugangsdaten** eures Haushalts hinein; nehmt Beispiele wie "Mia" und `familienhub.example.org`.
 
 ## Fehler und Wünsche melden
 
@@ -19,7 +19,7 @@ Bitte **nicht öffentlich** melden. Nutzt GitHubs privates Advisory (*Security �
 
 ## Übersetzen
 
-Deutsch und Englisch gibt es. Weitere Sprachen sind willkommen; geplant ist **Weblate** ([#25](https://github.com/Brottuetchen/familienhub/issues/25)). Bis dahin: `app/lib/l10n/app_en.arb` nach `app_<code>.arb` kopieren, Werte übersetzen und die Sprache in `appLanguages` in `app/lib/l10n/l10n.dart` eintragen, wie in [CONTRIBUTING](https://github.com/Brottuetchen/familienhub/blob/main/CONTRIBUTING.md) beschrieben. Texte des Servers (Fehlermeldungen, Mitteilungen) werden in `backend/app/core/i18n.py` übersetzt.
+Deutsch und Englisch gibt es. Weitere Sprachen sind willkommen; geplant ist **Weblate** ([#25](https://github.com/Brottuetchen/familienhub/issues/25)). Bis dahin: `app/lib/l10n/app_en.arb` nach `app_<code>.arb` kopieren, Werte übersetzen, wie in [CONTRIBUTING](https://github.com/Brottuetchen/familienhub/blob/main/CONTRIBUTING.md) beschrieben. Texte des Servers (Fehlermeldungen, Mitteilungen) werden in `backend/app/core/i18n.py` übersetzt.
 
 ## Themes und Plugins beitragen
 

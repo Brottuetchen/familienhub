@@ -10,7 +10,7 @@ Unter **Mehr → Verwaltung → Store** installieren Admins geprüfte Plugins un
 4. **Verbindung testen** (falls das Plugin einen Test hat): prüft die eingetragenen Werte. Das Ergebnis erscheint im Installationsbildschirm. Ein fehlgeschlagener Test macht die Installation nicht rückgängig; ihr könnt die Einstellungen danach korrigieren (*Verwaltung → Plugins & Zugänge → das Plugin*).
 5. Das Plugin ist sofort aktiv, **ohne Neustart**.
 
-Ein **Theme** wird geprüft und gespeichert wie ein Theme aus einem Link und steht dann der ganzen Familie unter *Mehr → Aussehen* zur Verfügung. Themes enthalten keinen Code.
+Ein **Theme** wird geprüft und gespeichert wie ein Theme aus einem Link und steht dann der ganzen Familie unter *Mehr → Einstellungen → Darstellung* zur Verfügung. Themes enthalten keinen Code.
 
 ## Zugangsdaten
 
@@ -38,7 +38,7 @@ Im Menü des Plugins unter *Plugins & Zugänge* → *Entfernen*: Das Plugin wird
 
 ## Die sieben offiziellen Plugins
 
-Sie brauchen alle **Familienhub 1.0.0-beta.3 oder neuer**. Auf beta.2 werden sie zwar gelistet, bleiben aber inaktiv und sagen, dass sie beta.3 brauchen ([Fehlerbehebung](Fehlerbehebung#plugin-sagt-braucht-100-beta3)).
+Sie laufen auf jeder stabilen Version ab 1.0.0. Braucht ein Plugin eine neuere Version, sagt es das bei der Installation ([Fehlerbehebung](Fehlerbehebung#plugin-braucht-eine-neuere-version)).
 
 | Plugin | Was es tut |
 |---|---|
@@ -54,7 +54,7 @@ Sie brauchen alle **Familienhub 1.0.0-beta.3 oder neuer**. Auf beta.2 werden sie
 
 ## Themes
 
-Die elf Themes aus der [Theme-Galerie](https://github.com/Brottuetchen/familienhub-themes) stehen im Store (jeweils hell und dunkel). Zusätzlich bringt der Hub fünf eingebaute Themes mit (Warm, Liquid Glass, Clean Cards, Neo-Brutalism, Pixel). Jede Person wählt Thema und *Hell / Dunkel / Automatisch* je Gerät unter *Mehr → Aussehen*. Ein Theme aus einem Link installiert ein Admin unter *Mehr → Aussehen → Von GitHub*. Eigene Themes bauen: [Themes](https://github.com/Brottuetchen/familienhub/blob/main/docs/themes.md) (Englisch).
+Die elf Themes aus der [Theme-Galerie](https://github.com/Brottuetchen/familienhub-themes) stehen im Store (jeweils hell und dunkel). Zusätzlich bringt der Hub fünf eingebaute Themes mit (Warm, Liquid Glass, Clean Cards, Neo-Brutalism, Pixel). Jede Person wählt Thema und *Hell / Dunkel / Automatisch* je Gerät unter *Mehr → Einstellungen → Darstellung*. Ein Theme aus einem Link installiert ein Admin unter *Mehr → Verwaltung → Themes → Aus GitHub*. Eigene Themes bauen: [Themes](https://github.com/Brottuetchen/familienhub/blob/main/docs/themes.md) (Englisch).
 
 ## Eigene Plugins
 

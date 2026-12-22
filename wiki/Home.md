@@ -4,7 +4,7 @@
 
 Dieses Wiki ist **praktisch** gemeint: Anleitungen, FAQ und Fehlerhilfe für Familien und Selbsthoster. Jede Seite darf von der Community verbessert werden. Die genaue Referenz (Englisch) steht im Ordner [docs/ im Repository](https://github.com/Brottuetchen/familienhub/tree/main/docs), siehe [English](English).
 
-> **Status:** öffentliche Beta. Rechnet mit Ecken und Kanten. Die aktuelle Version steht auf der [Release-Seite](https://github.com/Brottuetchen/familienhub/releases/latest).
+> **Status:** stabil und täglich im Einsatz, aber ein junges Projekt: Rechnet mit Ecken und Kanten. Die aktuelle Version steht auf der [Release-Seite](https://github.com/Brottuetchen/familienhub/releases/latest).
 
 ## Schnellstart
 
@@ -30,4 +30,4 @@ Dieses Wiki ist **praktisch** gemeint: Anleitungen, FAQ und Fehlerhilfe für Fam
 - Fragen und Ideen: [Discussions](https://github.com/Brottuetchen/familienhub/discussions)
 - Fehler melden: [Issues](https://github.com/Brottuetchen/familienhub/issues) (auch auf Deutsch)
 - Store: <https://github.com/Brottuetchen/familienhub-store> · Themes: <https://github.com/Brottuetchen/familienhub-themes>
-- Dokumentationswebsite (im Aufbau): <https://brottuetchen.github.io/familienhub/>
+- Dokumentationswebsite (Englisch): <https://brottuetchen.github.io/familienhub/>

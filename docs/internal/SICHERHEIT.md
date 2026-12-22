@@ -19,7 +19,7 @@ OSV-Scanner, Trivy, Bandit, Semgrep).
 `/api/health`, `/api/auth/login`, `/api/auth/refresh`, `/api/auth/oidc/{start,callback,exchange}`, `/api/setup/{status,admin}`
 (nur solange kein Admin existiert, mit Einrichtungscode), `/api/invites/accept` (Code, Fehlversuche begrenzt),
 `/api/push/vapid-public-key`, `/api/reminders/{id}/action` (eigenes kurzlebiges Token je Erinnerung und Person).
-Alle anderen der rund 130 Endpunkte verlangen eine Anmeldung.
+Alle anderen Endpunkte verlangen eine Anmeldung.
 
 ## Prüfung 18.10.2026: Befunde und Stand
 

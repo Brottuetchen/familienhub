@@ -19,7 +19,7 @@ Other systems send notifications through the hub. The hub stores them in the his
 | Field | Meaning |
 |------|-----------|
 | `to` | `family`, `admins`, a username or a list of them (case-insensitive) |
-| `category` | one of `house`, `shopping`, `media`, `documents`, `reminder`, `task_due`, `task_assigned`, `system` |
+| `category` | one of `house`, `shopping`, `media`, `documents`, `reminder`, `task_due`, `task_assigned`, `stars`, `plugins`, `system` |
 | `route` | area that opens on tap, e.g. `/shopping` |
 | `silent` | `true` stores the notification in the history without push, for sources that push themselves |
 

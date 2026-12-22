@@ -24,16 +24,12 @@ Aus dem Quellcode gebaut? Dann `git pull` und den Build-Befehl wiederholen.
 
 Die Verwaltung zeigt, wenn es eine neuere Version gibt (mit Link zu den Release-Notes und dem Update-Befehl). Der Hub fragt dafür ein paar Mal am Tag die GitHub-Releases ab. Vorabversionen (`-beta.N`) werden nur angeboten, wenn ihr selbst eine Vorabversion betreibt. Abschalten: *Verwaltung → Updates* oder `UPDATE_CHECK=false` in der `.env`.
 
-## Beispiel: von beta.2 auf beta.3
-
-Laut Changelog: Backup, neue Version starten, drei neue Migrationen laufen beim Start, keine neuen Einstellungen. Beta.3 behebt außerdem ein Einfrieren des Servers unter Last und bringt die ersten sieben [offiziellen Plugins](Store-Plugins-und-Themes). Auf beta.2 bleiben diese Plugins nach der Installation inaktiv und melden, dass sie beta.3 brauchen, siehe [Fehlerbehebung](Fehlerbehebung).
-
 ## Home-Assistant-Add-on
 
 Update im Add-on-Store anstoßen, vorher ein HA-Backup machen, siehe [Home-Assistant-Add-on](Installation-Home-Assistant-Add-on).
 
 ## Wenn etwas schiefgeht
 
-Eine Sicherung einer **neueren** Version wird nicht in eine ältere eingespielt (der Hub lehnt sie ab). Ein Zurückgehen auf eine ältere Version ist in der Dokumentation nicht beschrieben; verlasst euch deshalb auf das Backup von vorher und meldet das Problem als [Issue](https://github.com/Brottuetchen/familienhub/issues).
+Eine Sicherung einer **neueren** Version wird nicht in eine ältere eingespielt (der Hub lehnt sie ab). Zurück auf eine ältere Version geht nur mit dem Backup von vorher: alte Version frisch starten, Backup einspielen. Meldet das Problem als [Issue](https://github.com/Brottuetchen/familienhub/issues).
 
 Referenz (Englisch): [Getting started, Abschnitt Update](https://github.com/Brottuetchen/familienhub/blob/main/docs/getting-started.md#8-update)

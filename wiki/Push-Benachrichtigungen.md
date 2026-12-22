@@ -6,7 +6,7 @@ Alle Mitteilungen laufen durch eine Stelle im Hub. Sie landen **immer** im Verla
 
 | Kanal | Für wen | Aufwand für den Admin | Aufwand für die Person |
 |---|---|---|---|
-| **Web Push** | Browser und Web-App auf dem Home-Bildschirm, auch iPhone ab iOS 16.4 | keiner: Schlüssel entstehen beim ersten Start von selbst | *Mehr → Benachrichtigungen & Geräte → Benachrichtigungen auf diesem Gerät aktivieren* |
+| **Web Push** | Browser und Web-App auf dem Home-Bildschirm, auch iPhone ab iOS 16.4 | keiner: Schlüssel entstehen beim ersten Start von selbst | *Mehr → Einstellungen → Benachrichtigungen & Geräte → Benachrichtigungen auf diesem Gerät aktivieren* |
 | **ntfy** | alle mit der ntfy-App, besonders iPhones mit sideloader App | ntfy-Plugin einrichten (siehe unten) | *Benachrichtigungen über ntfy* einschalten, das gezeigte Topic in der ntfy-App abonnieren |
 | **Firebase (FCM)** | Android-App | Firebase-Projekt, Dienstkonto, **eigener App-Build** mit `google-services.json` | Benachrichtigungen erlauben |
 
@@ -31,7 +31,7 @@ Auf einem Handy dürfen mehrere Kanäle gleichzeitig aktiv sein; jede Mitteilung
 - `NTFY_TOKEN` (optional): nötig, wenn euer Server anonymes Senden verbietet.
 - `HUB_PUBLIC_URL` (optional): erreichbare Hub-Adresse; ermöglicht Antippen zum Öffnen und die Knöpfe *Erledigt / In 1 Std / Morgen* bei Erinnerungen.
 
-**Jede Person:** *Mehr → Benachrichtigungen & Geräte → Benachrichtigungen über ntfy* einschalten. Der Hub erzeugt ein geheimes Topic (`fh_…`). In der ntfy-App den Server eintragen und das Topic abonnieren.
+**Jede Person:** *Mehr → Einstellungen → Benachrichtigungen & Geräte → Benachrichtigungen über ntfy* einschalten. Der Hub erzeugt ein geheimes Topic (`fh_…`). In der ntfy-App den Server eintragen und das Topic abonnieren.
 
 **Datenschutz:** Das Topic ist das Passwort. Wer es kennt, kann mitlesen. *Neues Topic* ersetzt ein verratenes. Über das öffentliche `ntfy.sh` laufen Titel und Text über einen fremden Server; ein **selbst gehosteter ntfy** wird empfohlen. Für einen eigenen Server mit `deny-all` und den nötigen Befehlen siehe [ntfy](https://github.com/Brottuetchen/familienhub/blob/main/docs/ntfy.md) (Englisch). Für sofortige Zustellung auf iOS muss die iOS-App exakt die `base-url` des Servers benutzen.
 
@@ -48,7 +48,7 @@ Die `google-services.json` gehört **nie** ins Repository.
 ## Ruhezeiten, Kategorien, Test
 
 - Jede Person stellt Ruhezeiten ein und schaltet Kategorien an/aus: Aufgabe zugewiesen, Aufgabe fällig, Erinnerung, Einkauf, Haus, Medien, Dokumente, Sterne, Plugins, System.
-- **Test:** *Mehr → Benachrichtigungen & Geräte → Test-Benachrichtigung senden*. Die App sagt, wie viele Kanäle erreicht wurden.
+- **Test:** *Mehr → Einstellungen → Benachrichtigungen & Geräte → Test-Benachrichtigung senden*. Die App sagt, wie viele Kanäle erreicht wurden.
 - Plugins senden über die Kategorie *Plugins* (max. 20 Push-Aufrufe pro Plugin und Stunde).
 
 ## Mitteilungen von anderen Systemen
