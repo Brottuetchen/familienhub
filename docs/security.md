@@ -1,12 +1,12 @@
 # Security
 
-Continuous checks on every pull request, on `main` and weekly (`.forgejo/workflows/security.yml`):
+Continuous checks on every pull request, on `main` and weekly (`.github/workflows/security.yml`):
 - gitleaks (secrets)
 - pip-audit and OSV-Scanner (known vulnerabilities in Python and Flutter dependencies)
 - Trivy (Dockerfile, Compose)
 - Bandit and Semgrep (unsafe patterns)
 
-Run them locally with `.forgejo/ci/security.sh`. A full manual review was done on 2026-10-18; its findings and fixes are in [`internal/SICHERHEIT.md`](https://github.com/Brottuetchen/familienhub/blob/main/docs/internal/SICHERHEIT.md) (German).
+Run them locally with `tools/ci/security.sh`. A full manual review was done on 2026-10-18; its findings and fixes are in [`internal/SICHERHEIT.md`](https://github.com/Brottuetchen/familienhub/blob/main/docs/internal/SICHERHEIT.md) (German).
 
 ## Principles
 - **Sign-in:** local accounts (bcrypt) or OIDC with PKCE, `state` and `nonce`. Short-lived access tokens (JWT), rotating refresh tokens. The app's OIDC return (`familienhub://auth`) is bound to the app by PKCE.
