@@ -16,12 +16,20 @@ Design-Prinzipien:
 
 from __future__ import annotations
 
+import ssl
+from functools import lru_cache
 from typing import Any, Dict, List, Optional
 
 import httpx
 
 from app.config import settings
 from app.core.logging_config import get_logger
+
+
+@lru_cache(maxsize=2)
+def tls_context(verify: bool) -> ssl.SSLContext:
+    """Shared by all clients: building one reads the whole CA bundle, about 12 ms of CPU per request."""
+    return httpx.create_ssl_context(verify=verify)
 
 
 class ConnectorError(Exception):
@@ -65,7 +73,7 @@ class BaseConnector:
             base_url=base,
             headers=self._auth_headers(),
             timeout=settings.connector_timeout,
-            verify=settings.verify_tls,
+            verify=tls_context(settings.verify_tls),
             follow_redirects=True,
             **kwargs,
         )

@@ -10,6 +10,7 @@ from typing import Any, Dict, List, Optional
 
 from app.config import settings
 from app.connectors.base import BaseConnector
+from app.services.last_known import LastKnown
 
 # WMO Weather Interpretation Codes -> (Beschreibung, Emoji)
 WMO_CODES: Dict[int, tuple[str, str]] = {
@@ -58,6 +59,11 @@ class WeatherConnector(BaseConnector):
 
     API_HOST = "https://api.open-meteo.com"
 
+    def __init__(self) -> None:
+        super().__init__()
+        # Open-Meteo computes new values every 15 minutes; a short outage does not empty the weather card
+        self._answers = LastKnown(fresh=600, keep=2 * 3600, on_error=True)
+
     @property
     def is_configured(self) -> bool:
         # Open-Meteo needs no key; the plugin decides (saved coordinates or the WEATHER_ENABLED default)
@@ -70,10 +76,12 @@ class WeatherConnector(BaseConnector):
         return self.API_HOST
 
     async def _probe(self) -> bool:
-        data = await self.get_current()
-        return bool(data)
+        return bool(await self._ask())  # the service itself, never a stored answer
 
     async def _forecast(self) -> Dict[str, Any]:
+        return await self._answers.get((settings.weather_latitude, settings.weather_longitude), self._ask)
+
+    async def _ask(self) -> Dict[str, Any]:
         params = {
             "latitude": settings.weather_latitude,
             "longitude": settings.weather_longitude,

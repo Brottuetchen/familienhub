@@ -32,8 +32,17 @@ class CachedRead<T> extends StateNotifier<AsyncValue<ApiResult<T>>> {
     _expiry = Timer(expiresAt.difference(DateTime.now()), () {
       _generation++;
       state = const AsyncLoading();
-      refresh().ignore();
+      _showAgain(expiresAt).ignore();
     });
+  }
+
+  /// The kept data is hidden when the access token ends. As soon as the server has renewed the session it is
+  /// shown again, while the new data is still loading.
+  Future<void> _showAgain(DateTime expiry) async {
+    final generation = _generation;
+    final renewed = await api.renewAfter(expiry);
+    if (!mounted || generation != _generation) return;
+    await (renewed ? _initialize() : refresh());
   }
 
   CachedRead(this.api, this.key, this.parse, this.load)

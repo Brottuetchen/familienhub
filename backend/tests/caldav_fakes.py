@@ -1,10 +1,17 @@
-"""Fake CalDAV server for the performance tests: sleeps and counts every round trip."""
+"""Fake CalDAV servers for the performance tests: they sleep and count every round trip.
 
+``FakeDAV`` is a server that has to be asked property by property. ``ListingDAV`` answers one PROPFIND with
+everything about all calendars, like Nextcloud does, and parses it with the caldav library's own code.
+"""
+
+import threading
 import time
 from datetime import datetime, timedelta
 from types import SimpleNamespace as NS
 
 from icalendar import Calendar
+
+HOME = "/remote.php/dav/calendars/perf/"
 
 BASE = "https://cloud.perf.example/remote.php/dav"
 LATENCY = 0.05
@@ -17,10 +24,19 @@ class Server:
         self.latency = latency
         self.calls = []
         self.clients = 0
+        self.running = self.most_running = 0
+        self.tags = {}  # calendar -> change tag; counted up by a test that changes a calendar
+        self.with_tags = True
+        self._count = threading.Lock()
 
     def hit(self, what):
-        self.calls.append(what)
+        with self._count:
+            self.calls.append(what)
+            self.running += 1
+            self.most_running = max(self.most_running, self.running)
         time.sleep(self.latency)
+        with self._count:
+            self.running -= 1
 
 
 class FakeTodo:
@@ -55,7 +71,9 @@ class FakeCalendar:
         self.server.hit("todos")
         return [FakeTodo(f"{self.name}-1", f"Aufgabe {self.name}")]
 
-    def search(self, **kwargs):
+    def search(self, todo=None, **kwargs):
+        if todo:
+            raise RuntimeError("400 unsupported filter")  # tasks only the library's way, with todos()
         self.server.hit("events")
         return [FakeEvent(f"{self.name}-e", f"Termin {self.name}")]
 
@@ -75,6 +93,62 @@ class FakeDAV:
                 FakeCalendar(self.server, "Privat", ["VEVENT"]), FakeCalendar(self.server, "Ferien", ["VEVENT"])]
 
 
+
+class ListedCalendar(FakeCalendar):
+    """A calendar whose tasks and events are read with ``search``, as the real library does."""
+
+    ical = {}  # calendar name -> list of (url, VTODO lines); set by a test
+
+    def __init__(self, server, name, url):
+        super().__init__(server, name, [])
+        self.url = str(url)
+
+    def search(self, todo=None, filters=(), **kwargs):
+        if not todo:
+            return super().search(**kwargs)
+        prop = filters[0].attributes["name"]
+        self.server.hit(f"todos:{self.name}:{prop}")
+        out = []
+        for url, lines in self.ical.get(self.name, [("1.ics", f"UID:{self.name}-1\nSUMMARY:Aufgabe {self.name}")]):
+            if (prop == "COMPLETED") == ("COMPLETED:" not in lines) or (prop == "STATUS" and "NEEDS-ACTION" in lines):
+                data = f"BEGIN:VCALENDAR\nBEGIN:VTODO\n{lines}\nEND:VTODO\nEND:VCALENDAR\n"
+                comp = next(c for c in Calendar.from_ical(data).walk() if c.name == "VTODO")
+                out.append(NS(url=url, data=data, icalendar_component=comp))
+        return out
+
+
+class ListingDAV(FakeDAV):
+    calendars = {"Anna": "VTODO", "Familie": "VTODO", "Privat": "VEVENT", "Ferien": "VEVENT"}
+
+    def __init__(self, server, **kwargs):
+        from caldav.lib.url import URL
+
+        super().__init__(server, **kwargs)
+        self.url = URL.objectify(BASE)
+
+    def principal(self):
+        self.server.hit("principal")
+        return NS(calendars=self._calendars, calendar_home_set=NS(url=f"https://cloud.perf.example{HOME}"))
+
+    def propfind(self, url, body, depth):
+        from caldav.davclient import DAVResponse
+
+        assert depth == 1 and url.endswith(HOME)
+        self.server.hit("listing")
+        rows = [f"<d:response><d:href>{HOME}</d:href><d:propstat><d:prop><d:resourcetype><d:collection/></d:resourcetype>"
+                "</d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response>"]
+        for name, component in self.calendars.items():
+            tag = f"<s:getctag>{self.server.tags.get(name, 0)}-x</s:getctag>" if self.server.with_tags else ""
+            rows.append(
+                f"<d:response><d:href>{HOME}{name}/</d:href><d:propstat><d:prop>"
+                f"<d:resourcetype><d:collection/><c:calendar/></d:resourcetype><d:displayname>{name}</d:displayname>"
+                f"<a:calendar-color>#112233FF</a:calendar-color>{tag}<c:supported-calendar-component-set>"
+                f'<c:comp name="{component}"/></c:supported-calendar-component-set></d:prop>'
+                "<d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response>")
+        xml = ('<?xml version="1.0"?><d:multistatus xmlns:d="DAV:" xmlns:c="urn:ietf:params:xml:ns:caldav" '
+               'xmlns:a="http://apple.com/ns/ical/" xmlns:s="http://calendarserver.org/ns/">' + "".join(rows)
+               + "</d:multistatus>").encode()
+        return DAVResponse(NS(headers={"Content-Type": "application/xml"}, content=xml, status_code=207, reason=""))
 
 
 def setup_perf_user(client):
