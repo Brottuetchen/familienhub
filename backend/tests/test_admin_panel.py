@@ -108,8 +108,8 @@ def test_house_entities_for_picker(client, auth, monkeypatch):
 
 def test_log_buffer_redacts_secrets(client, auth):
     log_buffer.clear()
-    logging.getLogger("hermes.test").warning("Aufruf fehlgeschlagen token=abc123 Bearer xyz fhp_" + "a" * 20)
-    logging.getLogger("hermes.test").info("nur Info")
+    logging.getLogger("familienhub.test").warning("Aufruf fehlgeschlagen token=abc123 Bearer xyz fhp_" + "a" * 20)
+    logging.getLogger("familienhub.test").info("nur Info")
     items = client.get("/api/admin/log", headers=auth).json()["items"]
-    assert len(items) == 1 and items[0]["level"] == "WARNING" and items[0]["source"] == "hermes.test"
+    assert len(items) == 1 and items[0]["level"] == "WARNING" and items[0]["source"] == "familienhub.test"
     assert "abc123" not in items[0]["message"] and "xyz" not in items[0]["message"] and "aaaa" not in items[0]["message"]

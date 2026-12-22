@@ -12,7 +12,7 @@ from typing import Any, Dict, Iterable, List
 from app.core.database import SessionLocal
 from app.models.hub import ShoppingItemRecipes
 
-logger = logging.getLogger("hermes.shopping")
+logger = logging.getLogger("familienhub.shopping")
 
 
 def key(summary: str) -> str:

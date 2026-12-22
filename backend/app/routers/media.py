@@ -28,7 +28,7 @@ from app.routers.notifications import service_key
 from app.services.notify import notify
 
 router = APIRouter(prefix="/api/media", tags=["media"])
-logger = logging.getLogger("hermes.media")
+logger = logging.getLogger("familienhub.media")
 
 MediaType = Literal["movie", "tv"]
 POSTER = "https://image.tmdb.org/t/p/w342"

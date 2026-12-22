@@ -61,7 +61,7 @@ Important: the iOS IPA is **unsigned** and must be signed by the installer's App
 2. Merge to `main`.
 3. Tag and push: `git tag v1.2.3 && git push origin v1.2.3` (pre-release: `v1.2.3-beta.1`).
    `release.yml` stops if the tag does not match the version in `pubspec.yaml`.
-4. Check that the **Release** workflow is green and the release has its files. If a job failed for an outside reason (a broken download, for example), use *Re-run failed jobs*. Never move a tag that was already published.
+4. Check that the **Release** workflow is green and the release has its files. If a job failed for an outside reason (a broken download, for example), use *Re-run failed jobs*. If GitHub has no free macOS runner, the release appears without the IPA; re-running the failed job attaches it. Never move a tag that was already published.
 
 ## Repository secrets for the Android app
 

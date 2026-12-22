@@ -38,6 +38,10 @@ Faster opening, a tidier settings screen, access keys with limited rights, and p
 - A server built from `main` (`:edge`) is no longer told to update to the version it already has.
 - Closing a plugin page stops its audio and video: the page gets a `familienhub:close` event and is unloaded.
 
+### Under the hood
+- Current versions of the server libraries; test tools are no longer part of the image. Unused code from the project's beginnings is gone.
+- Log names start with `familienhub.` everywhere.
+
 ### Upgrading
 1. Download a backup in Administration first.
 2. `docker compose pull && docker compose up -d` (that follows `:latest`), or pin this release: `FAMILIENHUB_VERSION=1.1.0 docker compose pull && FAMILIENHUB_VERSION=1.1.0 docker compose up -d`

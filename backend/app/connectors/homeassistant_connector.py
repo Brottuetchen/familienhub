@@ -212,50 +212,6 @@ class HomeAssistantConnector(BaseConnector):
                 return control if control["state"] is not None else None
         return None
 
-    async def get_overview(self) -> Dict[str, Any]:
-        """Verdichtete Smart-Home-Übersicht fürs Dashboard."""
-        if not self.is_configured:
-            return {}
-        states = await self.get_states()
-        lights_on = [s for s in states if s["entity_id"].startswith("light.") and s["state"] == "on"]
-        doors_open = [
-            s
-            for s in states
-            if s["entity_id"].startswith("binary_sensor.")
-            and (s["attributes"].get("device_class") in {"door", "window"})
-            and s["state"] == "on"
-        ]
-        temps = [
-            s
-            for s in states
-            if s["entity_id"].startswith("sensor.")
-            and s["attributes"].get("device_class") == "temperature"
-        ]
-        return {
-            "lights_on": len(lights_on),
-            "doors_windows_open": len(doors_open),
-            "open_entities": [d["name"] for d in doors_open],
-            "temperature_sensors": [
-                {"name": t["name"], "value": t["state"], "unit": t["attributes"].get("unit_of_measurement")}
-                for t in temps[:5]
-            ],
-        }
-
-    async def call_service(self, domain: str, service: str, entity_id: str) -> bool:
-        """Ruft einen HA-Service auf (z.B. light.turn_on)."""
-        if not self.is_configured:
-            return False
-        try:
-            async with self._client() as client:
-                resp = await client.post(
-                    f"/api/services/{domain}/{service}", json={"entity_id": entity_id}
-                )
-                resp.raise_for_status()
-                return True
-        except Exception as exc:  # noqa: BLE001
-            self.logger.warning("homeassistant call_service failed: %s", exc)
-            return False
-
     async def get_todo_items(self, entity_id: str, status: Optional[List[str]] = None) -> List[Dict[str, Any]]:
         """Liest Items einer Todo-Liste (HA liefert ohne status nur offene)."""
         if not self.is_configured:

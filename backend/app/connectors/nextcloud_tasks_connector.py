@@ -905,20 +905,3 @@ class NextcloudTasksConnector(BaseConnector):
             "assignee": assignee,
             "etag": None,  # TODO: ETag aus todo-Objekt wenn nötig
         }
-
-    @staticmethod
-    def _format_date(value: Any) -> Optional[str]:
-        """Datum formatieren."""
-        if not value:
-            return None
-        if isinstance(value, str):
-            return value
-        if isinstance(value, datetime):
-            return value.isoformat()
-        if hasattr(value, "dt"):
-            dt = value.dt
-            if isinstance(dt, datetime):
-                return dt.isoformat()
-            if hasattr(dt, "isoformat"):
-                return dt.isoformat()
-        return str(value)

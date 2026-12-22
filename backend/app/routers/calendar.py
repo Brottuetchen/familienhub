@@ -21,7 +21,7 @@ from app.models.user import User, ROLE_PARTNER
 from app.services.holidays import upcoming_holidays
 
 router = APIRouter(prefix="/api/calendar", tags=["calendar"])
-logger = logging.getLogger("hermes.calendar")
+logger = logging.getLogger("familienhub.calendar")
 
 
 class EventCreateRequest(BaseModel):

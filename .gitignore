@@ -43,7 +43,6 @@ backend/*.db
 backend/*.db-journal
 *.db
 *.db-journal
-hermes.db
 
 # Python venv
 backend/.venv/

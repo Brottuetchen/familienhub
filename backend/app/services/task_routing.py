@@ -24,7 +24,7 @@ from app.models.task_assignment import TaskAssignment
 from app.models.user import User
 from app.plugins.registry import plugin_registry
 
-logger = logging.getLogger("hermes.task_routing")
+logger = logging.getLogger("familienhub.task_routing")
 
 # Source names of the hub itself are never hard-coded: the fallback is the active tasks plugin flagged ``fallback``.
 

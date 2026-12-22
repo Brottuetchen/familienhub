@@ -1,4 +1,4 @@
-"""Logging-Setup für Hermes."""
+"""Logging setup."""
 
 import logging
 

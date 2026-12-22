@@ -78,15 +78,6 @@ def next_weekday(weekday_idx: int, hour: int = 9, minute: int = 0, ref: Optional
     return candidate
 
 
-def next_at(hour: int = 9, minute: int = 0, ref: Optional[datetime] = None) -> datetime:
-    """Heute zur Uhrzeit – oder morgen, falls schon vorbei."""
-    ref = ref or datetime.now()
-    candidate = ref.replace(hour=hour, minute=minute, second=0, microsecond=0)
-    if candidate <= ref:
-        candidate += timedelta(days=1)
-    return candidate
-
-
 def label(recurrence: str) -> str:
     return {
         "daily": "täglich",

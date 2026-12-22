@@ -1,4 +1,4 @@
-"""Alembic-Environment für Hermes Family OS.
+"""Alembic-Environment für Familienhub.
 
 Nutzt die App-Settings (``DATABASE_URL``) und ``Base.metadata`` als Zielschema.
 SQLite-tauglich (``render_as_batch``), damit spätere ALTERs auch dort laufen.

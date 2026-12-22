@@ -1,4 +1,4 @@
-"""Erinnerungen (Hermes-eigener Speicher)."""
+"""Erinnerungen (eigener Speicher des Hubs)."""
 
 from __future__ import annotations
 

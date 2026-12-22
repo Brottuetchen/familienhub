@@ -20,7 +20,7 @@ from app.services.cookidoo import CookidooUnavailable, cookidoo_service
 from app.services.cookidoo import plugin_active as cookidoo_plugin_active
 
 router = APIRouter(prefix="/api/meals", tags=["meals"])
-logger = logging.getLogger("hermes.meals")
+logger = logging.getLogger("familienhub.meals")
 
 
 class MealEntryRequest(BaseModel):

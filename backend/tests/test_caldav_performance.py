@@ -154,7 +154,7 @@ def test_slow_sources_are_logged(caplog):
             await asyncio.sleep(0.05)
             return 1
 
-        with caplog.at_level(logging.DEBUG, logger="hermes.timing"):
+        with caplog.at_level(logging.DEBUG, logger="familienhub.timing"):
             assert await timing.timed("demo", work, timeout=1, default=0) == 1
             timing.SLOW_SECONDS, old = 0.01, timing.SLOW_SECONDS
             try:

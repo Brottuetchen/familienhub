@@ -1,4 +1,4 @@
-"""Rezepte & Essensplanung (Hermes-eigen)."""
+"""Rezepte & Essensplanung (eigener Speicher des Hubs)."""
 
 from __future__ import annotations
 

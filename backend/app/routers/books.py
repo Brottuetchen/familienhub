@@ -26,7 +26,7 @@ from app.routers.notifications import service_key
 from app.services.notify import notify
 
 router = APIRouter(prefix="/api/books", tags=["books"])
-logger = logging.getLogger("hermes.books")
+logger = logging.getLogger("familienhub.books")
 
 BookType = Literal["ebook", "audiobook"]
 

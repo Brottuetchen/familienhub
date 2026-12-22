@@ -21,7 +21,7 @@ from app.schemas import CanonicalUUID
 from app.plugins.registry import plugin_registry
 
 router = APIRouter(prefix="/api/tasks", tags=["tasks"])
-logger = logging.getLogger("hermes.tasks")
+logger = logging.getLogger("familienhub.tasks")
 
 
 def validate_caldav_url(url: str) -> str:
