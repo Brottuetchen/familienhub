@@ -2,7 +2,7 @@
 
 Verbindet euer selbst gehostetes [Grocy](https://grocy.info) mit Familienhub: Grocy kann die **Einkaufsliste** des Hubs sein, *Heute* zeigt **bald ablaufende Vorräte**, und Eltern bekommen **eine Mitteilung pro Produkt**, bevor es abläuft.
 
-Voraussetzung: **Familienhub 1.0.0-beta.3 oder neuer**. Ausführlich (Englisch): [README des Plugins](https://github.com/Brottuetchen/familienhub-store/tree/main/plugins/grocy)
+Voraussetzung: **Familienhub 1.0.0 oder neuer**. Ausführlich (Englisch): [README des Plugins](https://github.com/Brottuetchen/familienhub-store/tree/main/plugins/grocy)
 
 ## Was es tut
 

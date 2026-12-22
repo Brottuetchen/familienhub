@@ -176,7 +176,7 @@
       "listName": {}
     }
   },
-  "nextcloudFirst": "Bitte zuerst unter Mehr → CalDAV-Konto dein Konto eintragen",
+  "nextcloudFirst": "Bitte zuerst unter Mehr → Einstellungen → CalDAV-Konto dein Konto eintragen",
   "noConnectionNotSaved": "Keine Verbindung zum Server – Änderung nicht gespeichert",
   "nativeStateStale": "Änderung bestätigt, aber der native Zustand konnte nicht aktualisiert werden. Bitte neu laden; nicht wiederholen.",
   "catTaskAssigned": "Neue Aufgabe für mich",

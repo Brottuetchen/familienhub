@@ -2,13 +2,13 @@
 
 A theme is a single `theme.json` file: colours plus a small, fixed set of style switches. A theme contains no CSS, no code and no free text apart from its name, so any theme is safe to install.
 
-Familienhub ships five themes (`backend/app/themes/`): Warm, Liquid Glass, Clean Cards, Neo-Brutalism and Pixel. Admins can install more from GitHub, for example the eleven from the [theme gallery](#theme-gallery). Each person picks a theme and *Light / Dark / Automatic* per device under **More → Appearance**.
+Familienhub ships five themes (`backend/app/themes/`): Warm, Liquid Glass, Clean Cards, Neo-Brutalism and Pixel. Admins can install more from GitHub, for example the eleven from the [theme gallery](#theme-gallery). Each person picks a theme and *Light / Dark / Automatic* per device under **More → Settings → Appearance**.
 
 ## Theme gallery
 
 [**Brottuetchen/familienhub-themes**](https://github.com/Brottuetchen/familienhub-themes) has eleven ready-made themes, each with a light and a dark variant: 8-Bit Gameboy, Candy Pop, Cyberpunk, E-Ink Reader, Matcha Zen, Midnight OLED, Nordic Fjord, Retro Synthwave, Solarized Paper, Swiss Bauhaus and Präzision.
 
-To install one, an admin opens **More → Appearance → From GitHub** and pastes its link from the gallery's README, e.g. `https://github.com/Brottuetchen/familienhub-themes/blob/main/gameboy-pocket/theme.json`. New themes for the gallery are welcome as pull requests there.
+To install one, an admin opens **More → Administration → Themes → From GitHub** and pastes its link from the gallery's README, e.g. `https://github.com/Brottuetchen/familienhub-themes/blob/main/gameboy-pocket/theme.json`. New themes for the gallery are welcome as pull requests there.
 
 ## The file
 
@@ -56,7 +56,7 @@ The server checks every field (`validate_theme` in `backend/app/routers/themes.p
 ## Share a theme
 
 1. Create a public GitHub repository, or a folder in an existing one, with your `theme.json`. A screenshot in the README helps.
-2. Anyone with admin rights on a hub opens **More → Appearance → From GitHub** and pastes the address, e.g.
+2. Anyone with admin rights on a hub opens **More → Administration → Themes → From GitHub** and pastes the address, e.g.
    - `https://github.com/you/familienhub-forest` (uses `theme.json` in the default branch)
    - `https://github.com/you/themes/blob/main/forest/theme.json`
 

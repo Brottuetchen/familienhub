@@ -20,7 +20,7 @@ final personalPluginsProvider = FutureProvider.autoDispose<List<PersonalPlugin>>
   }
 });
 
-/// *More → My connections*: one entry per plugin, each opens its form.
+/// *More → Settings → My connections*: one entry per plugin, each opens its form.
 class ConnectionsScreen extends ConsumerWidget {
   const ConnectionsScreen({super.key});
 

@@ -33,7 +33,7 @@ Status: December 2026. Familienhub 1.1.0 is the current stable release and runs 
 **Make it yours**
 - Plugin and theme store with reviewed entries and pinned commits, see [store](store.md) ([#7](https://github.com/Brottuetchen/familienhub/issues/7)); the index lives in [familienhub-store](https://github.com/Brottuetchen/familienhub-store)
 - Themes with light/dark variants and fonts, installable from GitHub; [theme gallery](https://github.com/Brottuetchen/familienhub-themes)
-- Plugins from GitHub links, with a [guide and template](plugins.md)
+- Plugins from GitHub links, with a [guide and template](plugins.md); plugins can bring their own pages, cards and personal settings
 - German and English, including server texts
 
 **Apps**
@@ -48,7 +48,7 @@ Status: December 2026. Familienhub 1.1.0 is the current stable release and runs 
 ## In progress / next
 
 - **Kiosk mode** for a wall tablet: first as the web app with its own account ([#5](https://github.com/Brottuetchen/familienhub/issues/5))
-- **Home Assistant add-on sidebar:** the hub's sub-path support is in 1.0.0; the add-on still has to enable ingress ([#28](https://github.com/Brottuetchen/familienhub/issues/28))
+- **Home Assistant add-on sidebar:** the hub can already run under a sub-path; the add-on still has to enable ingress ([#28](https://github.com/Brottuetchen/familienhub/issues/28))
 - **Public demo instance**, planned on the Oracle Cloud free tier ([#22](https://github.com/Brottuetchen/familienhub/issues/22))
 - **One-click install** beyond the add-on: Unraid, TrueNAS, Proxmox ([#23](https://github.com/Brottuetchen/familienhub/issues/23))
 - **iOS widgets and TestFlight**, which need the Apple Developer licence and are the funding goal ([#9](https://github.com/Brottuetchen/familienhub/issues/9))
@@ -57,7 +57,7 @@ Status: December 2026. Familienhub 1.1.0 is the current stable release and runs 
 
 - **F-Droid build** without Firebase ([#24](https://github.com/Brottuetchen/familienhub/issues/24))
 - **iOS push via APNs**, once the project has an Apple Developer account (until then: ntfy or the web app)
-- **More sources:** Grocy, Vikunja/Todoist, Google and Microsoft
+- **More sources:** Vikunja/Todoist, Google and Microsoft (Grocy and Tandoor are plugins in the store)
 - **Small follow-ups from the docs:**
   - an entry for the native Android app in the share sheet for [recipe import](recipe-import.md#share-into-the-app) (the web app already has a share target)
   - a Home Assistant custom integration on top of the stable `/api/voice` endpoints, see [voice assistant](voice-assistant.md)

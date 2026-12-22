@@ -7,9 +7,8 @@ Erst die Grundregeln: **Logs ansehen** (`docker compose logs -f familienhub`, od
 - [Ich kann mich nicht anmelden](#ich-kann-mich-nicht-anmelden)
 - [Die App erreicht den Server nicht](#die-app-erreicht-den-server-nicht)
 - [Push kommt nicht an](#push-kommt-nicht-an)
-- [Plugin sagt "braucht 1.0.0-beta.3"](#plugin-sagt-braucht-100-beta3)
+- [Plugin braucht eine neuere Version](#plugin-braucht-eine-neuere-version)
 - [Verbindungstest: was die Meldungen heißen](#verbindungstest-was-die-meldungen-heißen)
-- [Der Server hing, bevor beta.3 kam](#der-server-hing-bevor-beta3-kam)
 - [Weiteres](#weiteres)
 
 ## Ich kann mich nicht anmelden
@@ -35,7 +34,7 @@ Erst die Grundregeln: **Logs ansehen** (`docker compose logs -f familienhub`, od
 
 ## Push kommt nicht an
 
-1. **Test senden:** *Mehr → Benachrichtigungen & Geräte → Test-Benachrichtigung senden*. Die App sagt, wie viele Kanäle erreicht wurden. Bei **0** hat die Person keinen aktiven Kanal.
+1. **Test senden:** *Mehr → Einstellungen → Benachrichtigungen & Geräte → Test-Benachrichtigung senden*. Die App sagt, wie viele Kanäle erreicht wurden. Bei **0** hat die Person keinen aktiven Kanal.
 2. **Welcher Kanal?** Die öffentliche APK hat nach Projekt-Doku keinen Firebase-Push; nehmt **ntfy** oder die Web-App. Siehe [Push-Benachrichtigungen](Push-Benachrichtigungen).
 3. **Ruhezeiten und Kategorien:** Außerhalb der Ruhezeiten und bei eingeschalteter Kategorie kommt Push; sonst steht die Mitteilung nur im Verlauf (*Mehr → Mitteilungen*). Prüft beides in den Benachrichtigungs-Einstellungen. Plugins senden in der Kategorie *Plugins*.
 4. **ntfy:** Hat die Person *Benachrichtigungen über ntfy* eingeschaltet **und** das Topic in der ntfy-App abonniert? Stimmt der Server in der ntfy-App mit `NTFY_PUBLIC_URL` bzw. `NTFY_URL` überein? Verbietet euer Server anonymes Senden, ist `NTFY_TOKEN` nötig. Auf iOS muss die App exakt die `base-url` des Servers verwenden.
@@ -44,9 +43,9 @@ Erst die Grundregeln: **Logs ansehen** (`docker compose logs -f familienhub`, od
 7. **Von Plugins:** höchstens 20 Push-Aufrufe pro Plugin und Stunde; darüber hinaus werden sie verworfen (manche Plugins versuchen es später erneut).
 8. Android: Akkuoptimierung der App ausschalten (allgemeiner Hinweis, nicht Teil der Projektdoku).
 
-## Plugin sagt "braucht 1.0.0-beta.3"
+## Plugin braucht eine neuere Version
 
-Die sieben offiziellen Plugins ([Store](Store-Plugins-und-Themes)) brauchen **Familienhub 1.0.0-beta.3 oder neuer**. Hubs auf beta.2 listen sie zwar, aber ein dort installiertes Plugin bleibt **inaktiv** und meldet, dass es eine neuere Version braucht (z. B. "needs Familienhub 1.0.0-beta.3 or newer"). Die Installation kann auch mit "Das Plugin braucht Familienhub … oder neuer" abgelehnt werden.
+Meldet ein Plugin "needs Familienhub … or newer" oder "Das Plugin braucht Familienhub … oder neuer", ist euer Hub zu alt. Es wird dann gar nicht erst installiert oder bleibt **inaktiv**.
 
 **Lösung:** Hub aktualisieren, siehe [Update auf eine neue Version](Update-auf-neue-Version). Danach wird das Plugin aktiv; sonst einmal neu installieren.
 
@@ -68,13 +67,6 @@ Der Test prüft die Werte, wie ihr sie gerade eingegeben habt (vor dem Speichern
 Ein **fehlgeschlagener Test direkt nach der Installation** macht die Installation nicht rückgängig: Korrigiert die Werte unter *Plugins & Zugänge*. Hängt ein Test länger als 15 Sekunden, gilt er als fehlgeschlagen.
 
 **Der Hub erreicht den Dienst nicht, obwohl ihr ihn erreicht?** `localhost` im Plugin bedeutet *den Hub-Container selbst*. Nehmt den Namen im gemeinsamen Docker-Netz oder die LAN-Adresse des Servers.
-
-## Der Server hing, bevor beta.3 kam
-
-In **1.0.0-beta.2 und früher** konnte der Server unter Last einfrieren, weil die Anmeldung die Ereignisschleife blockierte ([#36](https://github.com/Brottuetchen/familienhub/issues/36)). Das ist in **1.0.0-beta.3 behoben**.
-
-- Sofort helfen: `docker compose restart familienhub`.
-- Dauerhaft: auf beta.3 oder neuer aktualisieren ([Update](Update-auf-neue-Version)). Vorher ein Backup.
 
 ## Weiteres
 

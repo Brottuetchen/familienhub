@@ -42,12 +42,12 @@ grocy = "mein_grocy.plugin:GrocyPlugin"
 ```
 
 Paket ins Backend-Image installieren (`pip install mein-grocy`), Neustart. Das Plugin erscheint unter
-`GET /api/modules` und im Admin-Bereich (Einstellungen mit Verbindungstest folgt, Issue #33).
+`GET /api/modules` und im Admin-Bereich, dort auch mit Verbindungstest.
 
 ## Regeln
 
 - **Fähigkeiten** (`capabilities`) bestimmen, welche Bereiche die App zeigt: `tasks`, `calendar`, `shopping`,
-  `meal_source`, `meal_planning`, `books`, `weather`. Bei Aufgaben laufen alle aktiven Provider nebeneinander (`providers("tasks")`); der explizite Lookup prüft das persönliche Konto. Die alte „erstes aktives Plugin“-Auswahl bleibt für noch nicht umgestellte Bestandsbereiche kompatibel, ist aber kein Zielmuster für neue Integrationen.
+  `meal_source`, `meal_planning`, `books`, `weather`, `documents`, `media_requests`, `timetable`, `push_ntfy`. Bei Aufgaben laufen alle aktiven Provider nebeneinander (`providers("tasks")`); der explizite Lookup prüft das persönliche Konto. Die alte „erstes aktives Plugin“-Auswahl bleibt für noch nicht umgestellte Bestandsbereiche kompatibel, ist aber kein Zielmuster für neue Integrationen.
 - **Einstellungen** liest ein Plugin nur über `get_setting(KEY)`: Admin-Eintrag > Kern-Einstellung > Umgebung.
   Geheime Felder (`secret=True`) werden verschlüsselt gespeichert und nie zurückgegeben.
 - **Aktiv** ist ein Plugin, wenn alle Pflicht-Einstellungen gesetzt sind und es nicht in `PLUGINS_DISABLED` steht.

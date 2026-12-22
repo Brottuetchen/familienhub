@@ -8,7 +8,7 @@ Kinder sammeln Sterne und lösen sie gegen "30 Minuten Internet" ein. Genehmigt 
 | **AdGuard Home** | Gerät kommt auf die Liste "nicht erlaubte Clients" | einen AdGuard-Benutzer, IP oder ClientID des Geräts |
 | **Pi-hole v6** | je Gerät eine Pi-hole-*Gruppe*, die alles blockiert; Gruppe an = gesperrt | ein App-Passwort, eine Gruppe je Gerät |
 
-Voraussetzung: **Familienhub 1.0.0-beta.3 oder neuer**, und der [Kindermodus](Kindermodus-und-Belohnungen). Ausführlich (Englisch): [README des Plugins](https://github.com/Brottuetchen/familienhub-store/tree/main/plugins/screentime)
+Voraussetzung: **Familienhub 1.0.0 oder neuer**, und der [Kindermodus](Kindermodus-und-Belohnungen). Ausführlich (Englisch): [README des Plugins](https://github.com/Brottuetchen/familienhub-store/tree/main/plugins/screentime)
 
 ## Was es tut
 

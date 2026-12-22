@@ -295,7 +295,7 @@ Besides endpoints and capabilities, a plugin can hook into the hub. Every hook i
 | `schedule_minutes` + `async scheduled(db)` | Periodic job | by the scheduler, every `schedule_minutes` | 120 s | [Scheduled jobs](#scheduled-jobs) |
 | `reward_actions()` + `async run_reward_action(...)` | Action when a parent approves a reward (kids mode) | on approval | 20 s | [Reward actions](#reward-actions-kids-mode) |
 | `async test_settings(values) -> dict` | "Test connection" with values that are not saved yet | install and settings screens | 15 s | [Credentials and test](#credentials-and-connection-test) |
-| `personal_settings` + `async test_personal_settings(user, values) -> dict` | Settings per person, with an optional test | *More → My connections* | 15 s | [Personal settings](#personal-settings) |
+| `personal_settings` + `async test_personal_settings(user, values) -> dict` | Settings per person, with an optional test | *More → Settings → My connections* | 15 s | [Personal settings](#personal-settings) |
 | `pages` + `async page(user, page_id, path) -> (content_type, bytes) \| None` | A page (HTML, JS, images, media) the app opens in the browser | when a person opens the page or one of its files | 20 s | [Plugin pages](#plugin-pages) |
 | Calendar events from plugins | Plugin events in the family calendar | – | – | see [Calendar plugins](#calendar-plugins) |
 | Data sources: `shopping_connector`, `recipe_search` / `recipe`, `timetable`, `proxy_image` | Plugin data for shopping, recipes and timetable; images from internal servers | – | – | see [Data sources](#data-sources) |
@@ -359,7 +359,7 @@ result = await notify("grocy",
 
 `notify(plugin_id, *, user_ids=None, roles=None, title, body="", url=None, data=None)` is a thin wrapper around the hub's notification service. Quiet hours, the person's devices (FCM, Web Push, ntfy) and their notification settings apply, and the message is also kept in the person's history.
 
-- **Category:** all plugin notifications use the one category **`plugins`**. Each person can switch it off (or set quiet hours for it) under *More → Notification settings → Plugins*. The history shows the plugin as the source (`plugin:<id>`).
+- **Category:** all plugin notifications use the one category **`plugins`**. Each person can switch it off (or set quiet hours for it) under *More → Settings → Notifications & devices → Plugins*. The history shows the plugin as the source (`plugin:<id>`).
 - **Recipients:** people by `user_ids`, and/or everyone with one of the `roles` (`admin`, `partner`, `child`, `guest`, or `all`). Without recipients nothing is sent. At most 50 people per call.
 - **Limits:** title 100 characters, body 500, at most 10 `data` values of 200 characters. `data["route"]` may be an in-app path such as `/shopping`; keys the hub uses itself (`actions`, `action_token`, `notification_id` …) are ignored.
 - **Rate limit:** each plugin may send **20 notifications per hour** (one call counts once, whatever the number of recipients). Further calls are dropped and logged until the hour has passed, so a buggy plugin cannot flood a family.
@@ -450,7 +450,7 @@ Some plugins show **personal** data (a person's own media history, photos, liste
 
 A built-in plugin or a plugin in a custom image declares them as `Plugin(personal_settings=(Setting("RECAP_USER", "Benutzername"), …))`; `Setting` also takes `type=`, `default=` and `example=`. For a plugin installed from GitHub the manifest is the source of truth, as with `settings`.
 
-- **In the app:** *More → My connections* lists the *active* plugins that have personal settings (from child up, like the Nextcloud and Habitica accounts) and renders the form from the manifest with the same widgets as the install form. A secret is stored **encrypted** (like the admin's secrets) and is never sent back: the app only learns *saved, leave empty to keep it*.
+- **In the app:** *More → Settings → My connections* lists the *active* plugins that have personal settings (from child up, like the Nextcloud and Habitica accounts) and renders the form from the manifest with the same widgets as the install form. A secret is stored **encrypted** (like the admin's secrets) and is never sent back: the app only learns *saved, leave empty to keep it*.
 - **API:** `GET /api/plugins/personal-settings` lists the forms with the person's values, `GET|PUT /api/plugins/<id>/personal-settings` reads and saves one form. `PUT` takes `{"values": {KEY: value}}`: keys that are not sent stay as they are, a secret left empty keeps the stored value, any other empty value is cleared (the default applies again). Unknown keys and missing required values are refused (422).
 - **Test connection:** override `async test_personal_settings(self, user, values) -> {"ok", "level", "message"}` (same result as `test_settings`, 15 s timeout, exceptions caught). `values` maps each of your personal keys to the value as typed, **not yet saved**; a secret left empty arrives as the stored one. The app offers the button when the hook exists (`POST /api/plugins/<id>/personal-settings/test`).
 - **Reading a value in your plugin:** `from app.plugins.api import get_personal_setting`, then `get_personal_setting(user.id, "RECAP_TOKEN")`. It is **synchronous**, like `get_setting`, returns the decrypted value or the default, and `None` when nothing is set, the key is not declared or the plugin is not active. Pass `db=db` to reuse a hook's session. If two plugins declare the same key (a plugin `foo` may declare `FOO_BAR_X` while `foo_bar` exists), pass `plugin_id="foo"`.
@@ -692,4 +692,4 @@ To get a plugin into the official store, open a pull request to the store reposi
 - Keep `hosts` and `capabilities` in the manifest complete: admins decide on them.
 - A plugin can only extend the server. If it needs its own screens in the app, open an issue first: app screens are part of the main repository.
 
-A catalogue for one-click installation is on the [roadmap](roadmap.md) as an open idea (plugin and theme store).
+To offer your plugin for one-click installation, propose it for the [store](store.md#submitting-an-entry).

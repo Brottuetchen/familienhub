@@ -2,7 +2,7 @@
 
 import 'plugin_install.dart' show PluginSettingSpec;
 
-/// An active plugin with settings every person fills in for themselves (*More → My connections*).
+/// An active plugin with settings every person fills in for themselves (*More → Settings → My connections*).
 class PersonalPlugin {
   final String id;
   final String name;

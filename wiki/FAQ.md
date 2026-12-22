@@ -16,7 +16,7 @@ Zwei: Familienhub (Server und Web-App) und PostgreSQL. Das [Home-Assistant-Add-o
 Ja, aber zum **Sideloaden** (unsignierte IPA, alle 7 Tage neu signieren), oder ihr nutzt die **Web-App** auf dem Home-Bildschirm. Echte App-Store-Apps, TestFlight und iPhone-Widgets brauchen eine Apple-Entwicklerlizenz und sind noch nicht möglich ([#9](https://github.com/Brottuetchen/familienhub/issues/9)). Push auf dem iPhone: Web-App (ab iOS 16.4) oder ntfy. Siehe [Apps installieren](Apps-installieren).
 
 ### Gibt es eine App im Play Store?
-Nicht nach der Projekt-Doku: Die APK hängt am GitHub-Release ([Apps installieren](Apps-installieren)). Ein Google-Play-Konto steht als Ziel in der Finanzierung ([README](https://github.com/Brottuetchen/familienhub#unterst%C3%BCtzen)).
+Noch nicht. Die APK hängt am GitHub-Release ([Apps installieren](Apps-installieren)). Ein Google-Play-Konto steht als Ziel in der Finanzierung ([README](https://github.com/Brottuetchen/familienhub#unterst%C3%BCtzen)).
 
 ### Welche Sprachen gibt es?
 Deutsch und Englisch. Weitere sind willkommen, siehe [Mitmachen](Mitmachen).
@@ -42,17 +42,14 @@ Ja, genau dafür gibt es Plugins: Der Hub zeigt die Daten an und lässt sie, wo 
 ### Ist der Store sicher?
 Der offizielle Store listet nur geprüfte Einträge, jeweils an einen genauen Commit gebunden. Plugins laufen trotzdem **mit vollem Zugriff im Hub**; es gibt keine Sandbox. Installiert nur, was ihr versteht oder wem ihr traut. Details: [Store](Store-Plugins-und-Themes).
 
-### Die neuen Plugins sagen, sie bräuchten beta.3. Was nun?
-Hub auf 1.0.0-beta.3 oder neuer aktualisieren: [Update](Update-auf-neue-Version), [Fehlerbehebung](Fehlerbehebung#plugin-sagt-braucht-100-beta3).
-
 ### Sind die Plugins schon an echten Geräten getestet?
-Die offiziellen Plugins wurden bisher mit **simulierten Antworten** getestet; Ausnahmen stehen auf den jeweiligen Seiten (z. B. wurde die Abfahrten-Anzeige manuell gegen eine echte Instanz geprüft). Rechnet mit Abweichungen und meldet sie bitte.
+Immich, Rückblick und Adventskalender laufen im Alltag einer Familie. Die übrigen offiziellen Plugins wurden bisher mit **simulierten Antworten** getestet; Ausnahmen stehen auf den jeweiligen Seiten (z. B. wurde die Abfahrten-Anzeige manuell gegen eine echte Instanz geprüft). Rechnet mit Abweichungen und meldet sie bitte.
 
 ### Wie sicher ist die Bildschirmzeit-Sperre?
 Sie ist **kein Sicherheitsprodukt**; DNS-Sperren lassen sich umgehen. Details auf [Plugin: Bildschirmzeit](Plugin-Screentime).
 
 ### Kann ich Themes ändern?
-Ja: *Mehr → Aussehen*. Themes aus dem [Store](Store-Plugins-und-Themes) oder per GitHub-Link.
+Ja: *Mehr → Einstellungen → Darstellung*. Weitere Themes installiert ein Admin aus dem [Store](Store-Plugins-und-Themes) oder per GitHub-Link.
 
 ### Wo melde ich Fehler oder Wünsche?
 Als [Issue](https://github.com/Brottuetchen/familienhub/issues) (auch auf Deutsch) oder in der App unter *Mehr → Feedback senden*. Sicherheitslücken bitte **privat**, siehe [Mitmachen](Mitmachen).

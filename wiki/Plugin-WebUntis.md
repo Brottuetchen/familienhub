@@ -2,7 +2,7 @@
 
 Für Schulen, die **WebUntis** nutzen: Das Plugin füllt den [Stundenplan](Stundenplan) jedes Kindes automatisch und schickt eine Mitteilung bei **Ausfall** und **Vertretung**.
 
-Voraussetzung: **Familienhub 1.0.0-beta.3 oder neuer**. Ausführlich (Englisch): [README des Plugins](https://github.com/Brottuetchen/familienhub-store/tree/main/plugins/webuntis)
+Voraussetzung: **Familienhub 1.0.0 oder neuer**. Ausführlich (Englisch): [README des Plugins](https://github.com/Brottuetchen/familienhub-store/tree/main/plugins/webuntis)
 
 > **Status: noch nicht an einer echten Schule getestet.** Der Code ist gegen einen simulierten Server getestet (115 Tests) und gegen den Quelltext eines Open-Source-WebUntis-Clients abgeglichen. Schulen konfigurieren WebUntis unterschiedlich; passt die Antwort nicht, zeigt das Plugin nichts an, statt zu scheitern, und der Verbindungstest sagt, was es gesehen hat. Bitte meldet, was ihr findet.
 

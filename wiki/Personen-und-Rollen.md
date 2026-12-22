@@ -11,7 +11,7 @@ Admins können Konten auch direkt anlegen (Benutzername, E-Mail, Passwort, Rolle
 ### Regeln für den Benutzernamen
 
 - Nur **Kleinbuchstaben, Ziffern und `. _ -`**, ohne Leerzeichen, 2 bis 40 Zeichen (im Formular erklärt die App: *klein, ohne Leerzeichen*).
-- Großbuchstaben werden beim Anlegen automatisch zu Kleinbuchstaben (`Mia` wird `mia`). Ab 1.0.0-beta.3 nimmt das Formular sie an; frühere Versionen lehnten sie ab.
+- Großbuchstaben werden beim Anlegen automatisch zu Kleinbuchstaben (`Mia` wird `mia`).
 - Die **Anmeldung ist unabhängig von Groß- und Kleinschreibung**: `Mia` und `mia` melden dasselbe Konto an.
 - Beispiele: `mia`, `ben.mueller`, `oma-gerda`.
 

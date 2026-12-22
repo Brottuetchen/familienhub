@@ -49,7 +49,7 @@ Die ausführliche Doku ist auf Englisch; die Links unten führen dorthin.
 - **Sicherung und Wiederherstellung:** eine ZIP-Datei aus der App, optional nächtliche Sicherungen. [Sicherung](docs/getting-started.md#7-backup)
 - **Update-Hinweis:** Die Verwaltung zeigt, wenn es eine neuere Version gibt; abschaltbar. [Update](docs/getting-started.md#8-update)
 - **Anmeldung:** lokale Konten oder OIDC (Authentik, Keycloak …). Passkeys und 2FA sind nicht eingebaut; nutzt sie über euren Identitätsanbieter. [Sicherheit](docs/security.md)
-- **Mitteilungskanäle:** Firebase, Web Push und ntfy, mit Ruhezeiten und Kategorien. [Mitteilungen](docs/notifications.md)
+- **Mitteilungskanäle:** Firebase, Web Push und ntfy, mit Ruhezeiten und Kategorien. Mit der fertigen Android-App ntfy nehmen; Firebase braucht einen eigenen Build. [Mitteilungen](docs/notifications.md)
 
 ### Anpassbar
 

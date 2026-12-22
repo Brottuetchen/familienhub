@@ -49,7 +49,7 @@ Every item links to its documentation.
 - **Backup and restore:** one ZIP from the app, optional nightly backups. [Backup](docs/getting-started.md#7-backup)
 - **Update notice:** Administration shows when a newer release exists; you can switch it off. [Update](docs/getting-started.md#8-update)
 - **Sign-in:** local accounts or OIDC (Authentik, Keycloak ...). Passkeys and 2FA are not built in; use them through your identity provider. [Security](docs/security.md)
-- **Notification channels:** Firebase, Web Push and ntfy, with quiet hours and categories. [Notifications](docs/notifications.md)
+- **Notification channels:** Firebase, Web Push and ntfy, with quiet hours and categories. With the ready-made Android app use ntfy; Firebase needs your own build. [Notifications](docs/notifications.md)
 
 ### Make it yours
 

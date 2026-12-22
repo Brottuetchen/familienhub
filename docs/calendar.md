@@ -15,7 +15,7 @@ The hub shows the calendars and task lists of your CalDAV server (Nextcloud, Rad
 
 1. On the CalDAV server, create one calendar for the family (e.g. *Family*) and share it **with write access** with everyone. In Nextcloud: Calendar → ⋯ next to the calendar → *Share* → add the people, tick *can edit*. A shared task list works the same way (a calendar with tasks, in Nextcloud *New calendar with task list*).
 2. Admin: *Administration → Plugins & access → CalDAV* → **Name of the family calendar** (`CALDAV_FAMILY_CALENDAR`), e.g. `Family`. Several names are allowed, comma-separated. New events suggest this calendar first.
-3. Everyone adds their own account in the app: *More → CalDAV account* (server address, user name, app password). Each person sees their own calendars plus the shared ones.
+3. Everyone adds their own account in the app: *More → Settings → CalDAV account* (server address, user name, app password). Each person sees their own calendars plus the shared ones.
 
 Without a CalDAV server, the hub's own family calendar is used (*Administration → Sources per area*).
 

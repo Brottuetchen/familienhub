@@ -7,7 +7,7 @@ Macht euren eigenen [Tandoor-Recipes](https://tandoor.dev)-Server zur **Rezeptqu
 - **Planen:** Rezept auf einen Tag des Essensplans legen
 - **Zutaten auf die Einkaufsliste**
 
-Voraussetzung: **Familienhub 1.0.0-beta.3 oder neuer** (auf älteren Hubs lehnt die Installation ab). Ausführlich (Englisch): [README des Plugins](https://github.com/Brottuetchen/familienhub-store/tree/main/plugins/tandoor)
+Voraussetzung: **Familienhub 1.0.0 oder neuer**. Ausführlich (Englisch): [README des Plugins](https://github.com/Brottuetchen/familienhub-store/tree/main/plugins/tandoor)
 
 ## Einrichten
 

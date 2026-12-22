@@ -12,7 +12,7 @@ curl -fsSLO https://raw.githubusercontent.com/Brottuetchen/familienhub/main/dock
 docker compose up -d
 ```
 
-This pulls the prebuilt image and needs no configuration (Docker Compose v2.24 or newer). For anonymous pulls, the GitHub Container Registry package must be public. The secret key is generated on first start and kept in the `familienhub_data` volume; the database password defaults to a value that is only reachable inside the compose network. Optional settings (port, plugins, OIDC, a different database password) go into a `.env` file next to `docker-compose.yml`: copy [`.env.example`](https://github.com/Brottuetchen/familienhub/blob/main/.env.example) and edit it before the first start.
+This pulls the prebuilt image and needs no configuration (Docker Compose v2.24 or newer). The secret key is generated on first start and kept in the `familienhub_data` volume; the database password defaults to a value that is only reachable inside the compose network. Optional settings (port, plugins, OIDC, a different database password) go into a `.env` file next to `docker-compose.yml`: copy [`.env.example`](https://github.com/Brottuetchen/familienhub/blob/main/.env.example) and edit it before the first start.
 
 Open `http://<host>:8000` in a browser, or enter that address in the app. A new hub shows **Set up**:
 1. The first person to open the hub creates the admin account. No code is needed, and this works only while no admin exists. **If the hub is reachable from the internet before you have done this, set `SETUP_REQUIRE_CODE=true` in `.env` first:** the hub then logs a setup code (`docker compose logs familienhub | grep -i code`) that is valid only while no admin exists and changes on every restart and after ten wrong attempts. Alternative without a code: `docker compose exec familienhub python -m scripts.create_admin`.
@@ -51,7 +51,7 @@ Database migrations run automatically on start (Alembic).
 FAMILIENHUB_VERSION=1.1.0 docker compose up -d
 ```
 
-Pre-releases are not published as `:latest`. For a pre-release, set `FAMILIENHUB_VERSION` to that exact version, or download the `docker-compose.yml` attached to that GitHub release. Check that the image is publicly accessible and the relevant GitHub Actions build has finished.
+Pre-releases are not published as `:latest`. For a pre-release, set `FAMILIENHUB_VERSION` to that exact version, or download the `docker-compose.yml` attached to that GitHub release. 
 
 ## 3. Get the apps
 
@@ -75,6 +75,8 @@ APK and IPA are attached to each GitHub release: <https://github.com/Brottuetche
 ## 5. Notifications
 
 Firebase (Android app), Web Push (browser and home-screen web app) and ntfy (anyone with the ntfy app, e.g. iPhones). Set up one or more channels as described in [notifications](notifications.md).
+
+**Using the ready-made Android APK?** Choose ntfy. Firebase only delivers to an app that was built with the same Firebase project as the hub, so it is for people who build their own APK.
 
 - **Firebase:** mount the service account JSON readable by the container user (UID 10001):
 

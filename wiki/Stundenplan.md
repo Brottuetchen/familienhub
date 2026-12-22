@@ -27,7 +27,7 @@ Wechselt der Stundenplan eurer Schule alle zwei Wochen? *Menü → Einstellungen
 
 Unterricht (Art *Schule*) wird an Ferientagen ausgeblendet; Sport, Musik und Verein bleiben.
 
-1. Ein Admin legt unter *Verwaltung → Kalender-Abos* den Schulferien-Kalender (ICS) eures Bundeslands an.
+1. Ein Admin legt unter *Verwaltung → Plugins & Zugänge → Kalender-Abos* den Schulferien-Kalender (ICS) eures Bundeslands an.
 2. Ein Elternteil wählt unter *Stundenplan → Menü → Einstellungen* diesen Kalender als **Ferienkalender**. Die Wahl gilt für alle Kinder.
 
 Ohne Ferienkalender oder wenn das Abo nicht erreichbar ist, wird der Unterricht einfach angezeigt.

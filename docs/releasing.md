@@ -65,7 +65,7 @@ Important: the iOS IPA is **unsigned** and must be signed by the installer's App
 
 ## Repository secrets for the Android app
 
-Under *Settings → Secrets and variables → Actions*. All are optional.
+Under *Settings → Secrets and variables → Actions*. The keystore secrets are required for a public release (see above), Firebase is optional.
 
 | Secret | Purpose |
 |---|---|
@@ -73,7 +73,7 @@ Under *Settings → Secrets and variables → Actions*. All are optional.
 | `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` | Its passwords and alias |
 | `GOOGLE_SERVICES_JSON` | Content of `google-services.json` from your Firebase project, for push in the Android app |
 
-- **Without a keystore** the APK is signed with a throwaway debug key. It installs fine, but the next release cannot update it; people would have to uninstall first. Keep the same keystore for all releases. If you lose it, nobody can update.
+- **Without a keystore** the release workflow stops, because an APK signed with a throwaway debug key could not be updated by the next release. Keep the same keystore for all releases. If you lose it, nobody can update.
 - **Without Firebase** the app works, and notifications go through ntfy or Web Push. Firebase push only works with a hub that has the service account of *the same* Firebase project (`FCM_SERVICE_ACCOUNT_FILE`), so for a public APK, ntfy is the channel that works for everyone.
 
 ## iOS

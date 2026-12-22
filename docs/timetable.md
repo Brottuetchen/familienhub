@@ -33,7 +33,7 @@ Lessons (kind *School*) are hidden on school-holiday days. Sports, music and clu
 
 The holidays come from one of your **calendar subscriptions** (ICS):
 
-1. An admin adds the school-holiday calendar of your state or school under *Administration → Calendar subscriptions* (for example the public ICS feed of your state's school holidays).
+1. An admin adds the school-holiday calendar of your state or school under *Administration → Plugins & access → Calendar subscriptions* (for example the public ICS feed of your state's school holidays).
 2. A parent opens *Timetable → Menu → Settings* and chooses that subscription as the **Holiday calendar**. Every event in it counts as a holiday period (all-day events end on the day before their end date, as in any calendar).
 
 Without a chosen calendar, or if the subscription cannot be reached, lessons are simply shown. The choice applies to all children.
