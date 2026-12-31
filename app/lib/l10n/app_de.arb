@@ -2012,5 +2012,9 @@
     "placeholders": {
       "date": {}
     }
-  }
+  },
+  "demoBanner": "Demo mit erfundener Familie. Nichts wird gespeichert.",
+  "demoRestart": "Neu starten",
+  "demoInstall": "Selbst installieren",
+  "demoNotAvailable": "Das geht in der Demo nicht, dafür braucht es einen eigenen Hub."
 }

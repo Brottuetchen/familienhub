@@ -44,11 +44,11 @@ Status: December 2026. Familienhub 1.1.0 is the current stable release and runs 
 - Home Assistant add-on with sidebar panel as an experimental repository ([familienhub-ha-addon](https://github.com/Brottuetchen/familienhub-ha-addon), part of [#23](https://github.com/Brottuetchen/familienhub/issues/23))
 - The hub serves under a path prefix (`X-Ingress-Path` or `ROOT_PATH`), which is what Home Assistant ingress needs ([#28](https://github.com/Brottuetchen/familienhub/issues/28), [Home Assistant](home-assistant.md))
 - Documentation website: <https://brottuetchen.github.io/familienhub/> ([#26](https://github.com/Brottuetchen/familienhub/issues/26))
+- [Demo in the browser](https://brottuetchen.github.io/familienhub/demo/) with a made-up family, without a server ([#22](https://github.com/Brottuetchen/familienhub/issues/22))
 
 ## In progress / next
 
 - **Kiosk mode** for a wall tablet: first as the web app with its own account ([#5](https://github.com/Brottuetchen/familienhub/issues/5))
-- **Public demo instance**, planned on the Oracle Cloud free tier ([#22](https://github.com/Brottuetchen/familienhub/issues/22))
 - **One-click install** beyond the add-on: Unraid, TrueNAS, Proxmox ([#23](https://github.com/Brottuetchen/familienhub/issues/23))
 - **iOS widgets and TestFlight**, which need the Apple Developer licence and are the funding goal ([#9](https://github.com/Brottuetchen/familienhub/issues/9))
 

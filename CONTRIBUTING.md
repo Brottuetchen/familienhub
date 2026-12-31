@@ -50,6 +50,7 @@ PYTHONPATH=. pytest -q
 cd app && flutter pub get
 flutter analyze && flutter test
 flutter run -d chrome          # web app against a local backend
+flutter run -d chrome -t lib/main_demo.dart   # the demo family, no backend needed
 ```
 
 `docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build` builds and runs everything from source (see [getting started](docs/getting-started.md)).

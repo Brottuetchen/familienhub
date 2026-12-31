@@ -21,6 +21,13 @@ import 'widgets/common.dart';
 import 'widgets/hub_background.dart';
 
 Future<void> main() async {
+  await prepareApp();
+  ErrorReporter.install(); // unerwartete Fehler ins Protokoll der Verwaltung (nur angemeldet)
+  runApp(const ProviderScope(child: FamilienhubApp()));
+}
+
+/// Start-up shared with the browser demo (main_demo.dart).
+Future<void> prepareApp() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initializeDateFormatting();
   await loadAppLanguage();
@@ -30,8 +37,6 @@ Future<void> main() async {
       yield LicenseEntryWithLineBreaks([family], await rootBundle.loadString('assets/fonts/$family/OFL.txt'));
     }
   });
-  ErrorReporter.install(); // unerwartete Fehler ins Protokoll der Verwaltung (nur angemeldet)
-  runApp(const ProviderScope(child: FamilienhubApp()));
 }
 
 class FamilienhubApp extends ConsumerWidget {

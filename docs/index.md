@@ -8,6 +8,8 @@ One app for what is on today: tasks, shopping, meals, events and reminders. It r
 <img src="screenshots/en/today-light.png" width="23%" alt="Today"> <img src="screenshots/en/today-dark.png" width="23%" alt="Today, dark"> <img src="screenshots/en/calendar-light.png" width="23%" alt="Calendar"> <img src="screenshots/en/calendar-dark.png" width="23%" alt="Calendar, dark">
 </p>
 
+**[Try the demo](https://brottuetchen.github.io/familienhub/demo/?lang=en):** it runs in your browser with a made-up family, nothing to install.
+
 ## Start here
 
 - **[Getting started](getting-started.md):** install the server, run the setup wizard, get the apps.
