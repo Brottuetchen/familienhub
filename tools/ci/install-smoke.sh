@@ -59,4 +59,10 @@ api GET /api/today >/dev/null
 api GET /api/modules >/dev/null
 docker compose exec -T familienhub python -m scripts.reset_password mia | grep -Eq '[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}'
 if docker compose logs familienhub | grep -E 'Traceback|CRITICAL'; then echo "Errors in the log"; exit 1; fi
+echo "== Web app files"
+unreadable=$(docker compose exec -T familienhub find /app/public ! -readable 2>/dev/null || true)
+[ -z "$unreadable" ] || { echo "The hub cannot read:"; echo "$unreadable" | head; exit 1; }
+font=$(docker compose exec -T familienhub find /app/public/assets/fonts/fallback/notocoloremoji -name '*.woff2' -print -quit)
+[ -n "$font" ] || { echo "The emoji font is missing"; exit 1; }
+curl -fsS -o /dev/null "$URL${font#/app/public}"
 echo "== OK"

@@ -9,7 +9,7 @@ on:
     paths-ignore: ["docs/**", "**/*.md"]
   # Pull requests that touch the image only build it (amd64, not pushed), so a broken build shows up before main
   pull_request:
-    paths: ["docker-compose.yml", "tools/ci/install-smoke.sh", "backend/scripts/**", "backend/alembic/**", "backend/Dockerfile", "backend/requirements.txt", "app/pubspec.yaml", "app/pubspec.lock", ".github/workflows/docker.yml"]
+    paths: ["docker-compose.yml", "tools/ci/install-smoke.sh", "backend/scripts/**", "backend/alembic/**", "backend/Dockerfile", "backend/requirements.txt", "app/pubspec.yaml", "app/pubspec.lock", "app/tool/local_fonts.sh", "app/web/**", ".github/workflows/docker.yml"]
   workflow_dispatch:
 permissions:
   contents: read
