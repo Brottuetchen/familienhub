@@ -74,7 +74,8 @@ void clearStartQuery() {
   final uri = Uri.base;
   if (uri.query.isEmpty) return;
   final rest = uri.hasFragment ? '${uri.path}#${uri.fragment}' : uri.path;
-  web.window.history.replaceState(null, '', rest);
+  // Keep the entry's state: Flutter stores its own there and needs it for the browser's back button.
+  web.window.history.replaceState(web.window.history.state, '', rest);
 }
 
 /// Server address of the web app: the page's base URL, which includes the Home Assistant ingress prefix.
