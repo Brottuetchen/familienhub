@@ -1,8 +1,12 @@
 # Changelog
 
-All notable changes per release. Versions follow the Git tags (`v1.1.0` → image `ghcr.io/brottuetchen/familienhub:1.1.0`).
+All notable changes per release. Versions follow the Git tags (`v1.1.1` → image `ghcr.io/brottuetchen/familienhub:1.1.1`).
 
 ## [Unreleased]
+
+## [1.1.1]
+
+The web app no longer loads fonts from Google. Three more corrections, and a demo to try the app before installing it.
 
 ### Added
 - **Demo in the browser.** <https://brottuetchen.github.io/familienhub/demo/> shows the app with a made-up family: tick off tasks, plan meals, approve stars. It runs entirely in the visitor's browser, needs no server and starts fresh on every visit.
@@ -12,6 +16,12 @@ All notable changes per release. Versions follow the Git tags (`v1.1.0` → imag
 - Creating a named list for someone else, or handing one over, worked but showed an error.
 - The profile said "managed by Authentik" even on hubs without an identity provider.
 - Web app: after opening it from a notification or an OIDC sign-in, the browser's back button did nothing. It goes back one screen again.
+
+### Upgrading
+1. Download a backup in Administration first.
+2. `docker compose pull && docker compose up -d` (that follows `:latest`), or pin this release: `FAMILIENHUB_VERSION=1.1.1 docker compose pull && FAMILIENHUB_VERSION=1.1.1 docker compose up -d`
+3. No database changes since 1.1.0 and no new settings.
+4. The web app updates with the server image. The Android APK and iOS IPA of this release are optional: 1.1.0 keeps working.
 
 ## [1.1.0]
 
