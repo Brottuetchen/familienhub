@@ -8,6 +8,9 @@ All notable changes per release. Versions follow the Git tags (`v1.1.0` → imag
 - **Demo in the browser.** <https://brottuetchen.github.io/familienhub/demo/> shows the app with a made-up family: tick off tasks, plan meals, approve stars. It runs entirely in the visitor's browser, needs no server and starts fresh on every visit.
 
 ### Fixed
+- Web app: showing an emoji (or Chinese, Arabic and other scripts) loaded a font from Google. The hub now brings these fonts along (about 21 MB more in the image).
+- Creating a named list for someone else, or handing one over, worked but showed an error.
+- The profile said "managed by Authentik" even on hubs without an identity provider.
 - Web app: after opening it from a notification or an OIDC sign-in, the browser's back button did nothing. It goes back one screen again.
 
 ## [1.1.0]

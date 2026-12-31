@@ -1,5 +1,4 @@
 /// Made-up family of the browser demo. Nothing here is real household data.
-/// No emojis: Flutter would load a font for them from Google.
 library;
 
 import '../l10n/l10n.dart';
@@ -320,7 +319,7 @@ class DemoData {
 
   late final List<Json> notifications = [
     notification('stars', '/stars', _t('Belohnung gewünscht', 'Reward requested'),
-        _t('Mia: Länger aufbleiben (10 Sterne)', 'Mia: Stay up late (10 stars)'), const Duration(minutes: 25)),
+        _t('Mia: Länger aufbleiben (10 ⭐)', 'Mia: Stay up late (10 ⭐)'), const Duration(minutes: 25)),
     notification('task_assigned', '/tasks?view=for_me', _t('Neue Aufgabe für dich', 'New task for you'),
         _t('Sam: Geschenk für Oma besorgen', 'Sam: Buy a present for Grandma'), const Duration(hours: 3)),
     notification('house', '/today', _t('Waschmaschine', 'Washing machine'), _t('Das Programm ist fertig.', 'The programme has finished.'),

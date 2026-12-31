@@ -318,6 +318,10 @@ final tasksProvider = StateNotifierProvider.family<CachedRead<SourceResult<Task>
     (j) => SourceResult.fromJson(j as Map<String, dynamic>, Task.fromJson),
     (api) => api.tasks(view)));
 
+/// What the server offers (e.g. sign-in through an identity provider).
+final serverInfoProvider = FutureProvider.autoDispose<HealthInfo>(
+    (ref) => ref.watch(apiClientProvider).health());
+
 final peopleProvider = FutureProvider.autoDispose<List<Person>>(
     (ref) => ref.watch(apiClientProvider).people());
 

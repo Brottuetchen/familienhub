@@ -201,7 +201,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.alternate_email),
             title: Text(l10n.signIn),
-            subtitle: Text(l10n.managedByAuthentik(user.username)),
+            subtitle: Text(ref.watch(serverInfoProvider).valueOrNull?.oidc == true
+                ? l10n.managedByAuthentik(user.username)
+                : user.username),
           ),
         ],
       ),

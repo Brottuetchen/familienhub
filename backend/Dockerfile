@@ -25,7 +25,8 @@ COPY app/pubspec.yaml app/pubspec.lock ./
 RUN flutter pub get
 COPY app/ ./
 # --no-web-resources-cdn: CanvasKit vom eigenen Server statt von gstatic.com
-RUN flutter build web --release --no-web-resources-cdn --dart-define=FH_VERSION=${FH_VERSION}
+RUN flutter build web --release --no-web-resources-cdn --dart-define=FH_VERSION=${FH_VERSION} \
+    && tool/local_fonts.sh build/web
 
 # 2) Backend
 FROM python:3.12-slim

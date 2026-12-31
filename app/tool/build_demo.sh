@@ -11,6 +11,7 @@ flutter pub get
 # --no-web-resources-cdn: CanvasKit from the same site instead of gstatic.com
 flutter build web --release --target lib/main_demo.dart --base-href "$base" --no-web-resources-cdn \
   --dart-define=FH_VERSION="$version-demo"
+tool/local_fonts.sh build/web
 # The demo is a page, not an installed app: no push worker, no web app manifest
 rm build/web/push-sw.js build/web/manifest.json
 find build/web/canvaskit -name '*.symbols' -delete # debug data, 10 MB

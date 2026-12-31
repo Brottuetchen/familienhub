@@ -184,3 +184,37 @@ def test_named_shopping_item_stays_off_the_main_list(client, auth, session):
     assert overview.status_code == 200, overview.text
     row = next(i for i in overview.json()["items"] if i["name"] == "Packliste")
     assert [i["summary"] for i in row["items"]] == ["Sonnencreme"]
+
+
+def test_list_for_someone_else_still_answers_with_the_list(client, auth, session):
+    """It is hidden from its creator afterwards, but the app must not get ``null`` for a change that worked."""
+    kim, pat = _person(session, "kim"), _person(session, "pat")
+    login = {}
+    for person in (kim, pat):
+        person.hashed_password = get_password_hash("secret123")
+    session.commit()
+    for person in (kim, pat):
+        token = client.post("/api/auth/login", json={"username": person.username, "password": "secret123"}).json()["access_token"]
+        login[person.username] = {"Authorization": f"Bearer {token}"}
+
+    created = client.post("/api/lists", headers=login["kim"],
+                          json={"kind": "tasks", "name": "For Pat", "assignee_id": pat.id})
+    assert created.status_code == 201, created.text
+    assert {k: created.json()[k] for k in ("name", "assignee_id", "mine", "items")} == {
+        "name": "For Pat", "assignee_id": pat.id, "mine": False, "items": []}
+
+    own = client.post("/api/lists", headers=login["kim"], json={"kind": "shopping", "name": "Handed over"}).json()
+    client.post(f"/api/lists/{own['id']}/items", headers=login["kim"], json={"summary": "Secret"})
+    handed = client.patch(f"/api/lists/{own['id']}", headers=login["kim"], json={"assignee_id": pat.id})
+    assert handed.status_code == 200, handed.text
+    assert (handed.json()["mine"], handed.json()["items"]) == (False, [])  # private now, no items for kim
+
+    template = client.post("/api/templates", headers=login["kim"], json={"name": "T", "items": [{"name": "A", "note": ""}]}).json()
+    applied = client.post(f"/api/templates/{template['id']}/apply/list", headers=login["kim"],
+                          json={"name": "From template", "kind": "shopping", "assignee_id": pat.id})
+    assert (applied.status_code, applied.json()["mine"]) == (201, False)
+
+    names = {k: {i["name"] for kind in ("tasks", "shopping")
+                 for i in client.get(f"/api/lists?kind={kind}", headers=login[k]).json()["items"]} for k in login}
+    assert {"For Pat", "Handed over", "From template"} <= names["pat"]
+    assert not {"For Pat", "Handed over", "From template"} & names["kim"]

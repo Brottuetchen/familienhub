@@ -54,6 +54,19 @@ void main() {
     expect(avatar.color, '#10B981');
   });
 
+  for (final (oidc, text) in [(false, 'alex'), (true, 'alex · über Authentik verwaltet')]) {
+    testWidgets('sign-in line with OIDC $oidc', (tester) async {
+      await setScreenSize(tester, const Size(420, 1200));
+      final b = FakeBackend();
+      addDefaults(b);
+      b.json('GET', '/api/auth/me', _me());
+      b.json('GET', '/api/health', {'status': 'online', 'features': {'oidc': oidc}});
+      await tester.pumpWidget(appWith(b.api(), const ProfileScreen()));
+      await tester.pumpAndSettle();
+      expect(find.text(text), findsOneWidget);
+    });
+  }
+
   testWidgets('Foto hochladen, anzeigen und wieder entfernen', (tester) async {
     await setScreenSize(tester, const Size(420, 1200));
     final b = FakeBackend();
