@@ -219,10 +219,10 @@ class ApplyListIn(BaseModel):
 def apply_as_list(template_id: int, data: ApplyListIn, user: User = Depends(get_current_user),
                   db: Session = Depends(get_db)):
     """Creates a separate list. Does not add to the main shopping or task list."""
-    from app.routers.lists import _out, _partner, add_from_template
+    from app.routers.lists import _partner, add_from_template, changed_out
 
     if data.kind == "tasks":
         _partner(user)
     items = _chosen(_get(db, template_id), ApplyIn(item_ids=data.item_ids))
     row = add_from_template(db, user, data.kind, data.name, data.assignee_id, items)
-    return _out(db, row, user, with_items=True)
+    return changed_out(db, row, user)

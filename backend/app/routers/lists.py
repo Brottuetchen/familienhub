@@ -99,6 +99,13 @@ def _out(db: Session, row: NamedList, user: User, with_items: bool = False) -> O
     return body
 
 
+def changed_out(db: Session, row: NamedList, user: User) -> dict:
+    """Answer to creating or changing a list. It may belong to someone else now and be hidden from ``user``;
+    the app still needs to know that it worked, so it gets the list without items."""
+    return _out(db, row, user, with_items=True) or {
+        "id": row.id, "kind": row.kind, "name": row.name, "assignee_id": row.assignee_id, "mine": False, "items": []}
+
+
 def _owner(user: User, row: NamedList) -> bool:
     if user.is_admin or (user.role or "") == ROLE_ADMIN:
         return True
@@ -152,7 +159,7 @@ def create_list(data: ListIn, user: User = Depends(get_current_user), db: Sessio
     db.commit()
     db.refresh(row)
     _touch(row.kind)
-    return _out(db, row, user, with_items=True)
+    return changed_out(db, row, user)
 
 
 @router.get("/{list_id}")
@@ -173,7 +180,7 @@ def patch_list(list_id: int, data: ListPatch, user: User = Depends(get_current_u
         _apply_list_assignee(db, row, _person(db, data.assignee_id))
     db.commit()
     _touch(row.kind)
-    return _out(db, row, user, with_items=True)
+    return changed_out(db, row, user)
 
 
 @router.delete("/{list_id}", status_code=204)
