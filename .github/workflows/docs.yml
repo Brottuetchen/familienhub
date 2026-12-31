@@ -1,3 +1,4 @@
+# Documentation website and browser demo (GitHub Pages)
 name: docs
 
 on:
@@ -6,12 +7,20 @@ on:
       - "docs/**"
       - "mkdocs.yml"
       - ".github/workflows/docs.yml"
+      - "app/lib/**"
+      - "app/web/**"
+      - "app/pubspec.*"
+      - "app/tool/build_demo.sh"
   push:
     branches: [main]
     paths:
       - "docs/**"
       - "mkdocs.yml"
       - ".github/workflows/docs.yml"
+      - "app/lib/**"
+      - "app/web/**"
+      - "app/pubspec.*"
+      - "app/tool/build_demo.sh"
   workflow_dispatch:
 
 permissions:
@@ -33,6 +42,13 @@ jobs:
           cache-dependency-path: docs/requirements.txt
       - run: pip install -r docs/requirements.txt
       - run: mkdocs build --strict
+      # The browser demo lives next to the docs: https://brottuetchen.github.io/familienhub/demo/
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.47.7"
+          channel: stable
+          cache: true
+      - run: app/tool/build_demo.sh site/demo
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:

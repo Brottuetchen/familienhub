@@ -1255,5 +1255,9 @@
   "enterCode": "Enter code",
   "inviteStep1Release": "1. Get the app: Android at {url} (APK file) – iPhone: open {server} in Safari and choose “Add to Home Screen”.",
   "codeExpired": "expired",
-  "codeValidUntil": "valid until {date}"
+  "codeValidUntil": "valid until {date}",
+  "demoBanner": "Demo with a made-up family. Nothing is saved.",
+  "demoRestart": "Start over",
+  "demoInstall": "Install your own",
+  "demoNotAvailable": "Not part of the demo: this needs a hub of your own."
 }
