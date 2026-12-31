@@ -18,4 +18,6 @@ echo "$fonts" | sed "s#.*#url = \"https://fonts.gstatic.com/s/&\"\noutput = \"$t
 found=$(find "$target" -mindepth 2 -type f -size +0 | wc -l)
 [ "$found" -eq "$count" ] || { echo "local_fonts.sh: $found of $count fonts downloaded" >&2; exit 1; }
 cp "$tool/noto-fonts-license.txt" "$target/LICENSE.txt"
+# curl creates directories that only their owner can open, and the hub does not run as root
+chmod -R a+rX "$target"
 echo "local fonts: $count files"
