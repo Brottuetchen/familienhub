@@ -64,7 +64,6 @@ Every item links to its documentation.
 - **Android:** app with widgets, quick actions and an offline queue. [Get the apps](docs/getting-started.md#3-get-the-apps)
 - **Web app (PWA):** install it from the browser; Web Push works there too. [Notifications](docs/notifications.md)
 - **iOS:** app for sideloading from the release; push through ntfy. TestFlight and widgets need an Apple licence, see [#9](https://github.com/Brottuetchen/familienhub/issues/9). [iPhone notes](docs/notifications.md#iphone)
-- **Kiosk mode:** a wall tablet with clock, weather and large cards, without a menu. [Kiosk mode](docs/kiosk.md)
 - **Languages:** German and English.
 
 <details>

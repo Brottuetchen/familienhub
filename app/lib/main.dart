@@ -9,12 +9,10 @@ import 'package:intl/date_symbol_data_local.dart';
 
 import 'core/theme/app_theme.dart';
 import 'l10n/l10n.dart';
-import 'providers/kiosk_provider.dart';
 import 'providers/providers.dart';
 import 'providers/theme_provider.dart';
 import 'screens/auth/login_screen.dart';
 import 'screens/auth/server_setup_screen.dart';
-import 'screens/kiosk/kiosk_screen.dart';
 import 'screens/main_shell.dart';
 import 'services/error_reporter.dart';
 import 'screens/setup/setup_wizard_screen.dart';
@@ -152,7 +150,6 @@ class _AuthGateState extends ConsumerState<AuthGate> {
   @override
   Widget build(BuildContext context) {
     final session = ref.watch(sessionProvider);
-    final kiosk = ref.watch(kioskProvider.select((k) => (loaded: k.loaded, active: k.active)));
     if (_exchanging) {
       return const Scaffold(body: Center(child: HubLoader()));
     }
@@ -161,9 +158,7 @@ class _AuthGateState extends ConsumerState<AuthGate> {
         const Scaffold(body: Center(child: HubLoader())),
       SessionPhase.needsServer => const ServerSetupScreen(),
       SessionPhase.loggedOut => LoginScreen(message: session.error),
-      SessionPhase.loggedIn when session.onboarding => const SetupWizardScreen(),
-      SessionPhase.loggedIn when !kiosk.loaded => const Scaffold(body: Center(child: HubLoader())),
-      SessionPhase.loggedIn => kiosk.active ? const KioskScreen() : const MainShell(),
+      SessionPhase.loggedIn => session.onboarding ? const SetupWizardScreen() : const MainShell(),
     };
   }
 }

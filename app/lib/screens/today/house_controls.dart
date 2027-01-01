@@ -16,11 +16,7 @@ import '../../l10n/l10n.dart';
 class HouseCard extends ConsumerStatefulWidget {
   final bool online;
   final SourceResult<TodayHouseState> states;
-
-  /// So oft liest die Karte im Vordergrund den echten Zustand nach (Änderungen von außen).
-  final Duration pollEvery;
-  const HouseCard({super.key, required this.online, this.states = const SourceResult(status: SourceStatus.notConfigured),
-    this.pollEvery = const Duration(seconds: 5)});
+  const HouseCard({super.key, required this.online, this.states = const SourceResult(status: SourceStatus.notConfigured)});
 
   @override
   ConsumerState<HouseCard> createState() => _HouseCardState();
@@ -40,6 +36,9 @@ class _Expectation {
 }
 
 class _HouseCardState extends ConsumerState<HouseCard> with WidgetsBindingObserver {
+  /// So oft liest die Karte im Vordergrund den echten Zustand nach (Änderungen von außen).
+  static const pollEvery = Duration(seconds: 5);
+
   /// So lange zeigt eine Kachel den erwarteten Zustand, bevor sie auf den echten zurückfällt (wie HA).
   static const confirmWithin = Duration(seconds: 4);
 
@@ -67,7 +66,7 @@ class _HouseCardState extends ConsumerState<HouseCard> with WidgetsBindingObserv
     _actionChanges = ref.read(apiClientProvider).houseActionChanges.listen((_) {
       if (mounted) setState(() {});
     });
-    _poll = Timer.periodic(widget.pollEvery, (_) => _quietRefresh());
+    _poll = Timer.periodic(pollEvery, (_) => _quietRefresh());
     if (widget.online) _load();
   }
 
