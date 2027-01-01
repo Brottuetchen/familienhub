@@ -1,5 +1,5 @@
 import 'dart:typed_data';
-import 'dart:ui' show PointerDeviceKind;
+import 'dart:ui' show ImageFilter, PointerDeviceKind;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -137,8 +137,7 @@ class _PluginCardSlidesState extends State<_PluginCardSlides> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SizedBox(
-          height: 180,
+        _PictureFrame(
           // Flutter only lets touch and trackpad drag by default; on a PC the other pictures were out of reach.
           child: ScrollConfiguration(
             behavior: ScrollConfiguration.of(context).copyWith(dragDevices: PointerDeviceKind.values.toSet()),
@@ -188,6 +187,19 @@ class _PluginCardSlidesState extends State<_PluginCardSlides> {
   }
 }
 
+/// The place for a picture: a square as wide as the card, on wide cards at most 360 high. The same for every
+/// picture, so the card keeps its height while swiping.
+class _PictureFrame extends StatelessWidget {
+  final Widget child;
+  const _PictureFrame({required this.child});
+
+  @override
+  Widget build(BuildContext context) => ConstrainedBox(
+        constraints: const BoxConstraints(maxHeight: 360, minWidth: double.infinity),
+        child: AspectRatio(aspectRatio: 1, child: child),
+      );
+}
+
 class _PluginCardImage extends ConsumerStatefulWidget {
   final String path;
   final String label;
@@ -213,18 +225,35 @@ class _PluginCardImageState extends ConsumerState<_PluginCardImage> {
       builder: (context, snap) {
         final bytes = snap.data;
         if (bytes == null) return const SizedBox.shrink(); // loading, offline or not an image: no picture
-        return ClipRRect(
-          borderRadius: BorderRadius.circular(8),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxHeight: 180),
-            child: Image.memory(
-              bytes,
-              key: const Key('plugin-card-image'),
-              width: double.infinity,
-              fit: BoxFit.cover,
-              gaplessPlayback: true,
-              semanticLabel: widget.label,
-              errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+        // The whole picture, never cropped. What is left of the frame shows the same picture, blurred.
+        return _PictureFrame(
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                ImageFiltered(
+                  imageFilter: ImageFilter.blur(sigmaX: 16, sigmaY: 16, tileMode: TileMode.clamp),
+                  child: Image.memory(
+                    bytes,
+                    cacheWidth: 48, // blurred anyway, so decode it small
+                    fit: BoxFit.cover,
+                    color: Colors.black38,
+                    colorBlendMode: BlendMode.darken,
+                    gaplessPlayback: true,
+                    excludeFromSemantics: true,
+                    errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                  ),
+                ),
+                Image.memory(
+                  bytes,
+                  key: const Key('plugin-card-image'),
+                  fit: BoxFit.contain,
+                  gaplessPlayback: true,
+                  semanticLabel: widget.label,
+                  errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                ),
+              ],
             ),
           ),
         );

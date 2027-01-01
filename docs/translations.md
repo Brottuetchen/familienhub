@@ -5,15 +5,13 @@ The app's UI texts are ARB files in `app/lib/l10n/`. English (`app_en.arb`) is t
 This page is the checklist for the repository owner. The Weblate project needs the owner's account, so it cannot be created from the repository. The steps follow the Weblate documentation as of January 2027 ([GitHub access](https://docs.weblate.org/en/latest/admin/code-hosting.html#code-hosting-github-repositories), [component settings](https://docs.weblate.org/en/latest/admin/projects.html), [ARB files](https://docs.weblate.org/en/latest/formats/arb.html)).
 
 ## 1. Create the project
-On <https://hosted.weblate.org>: *Add → Add new translation project*.
+On <https://hosted.weblate.org>: *Add → Add new translation project → Ask for Libre hosting*. This is the free plan for public projects under a free licence; the trial next to it is for commercial projects.
 
 | Setting | Value |
 |---|---|
 | Project name | `Familienhub` (URL slug `familienhub`) |
 | Project website | `https://github.com/Brottuetchen/familienhub` |
 | Translation instructions | `https://github.com/Brottuetchen/familienhub/blob/main/CONTRIBUTING.md#translations` |
-
-A new project starts as a trial. Public projects under a free licence get the [Libre plan](https://weblate.org/en/try/) for free; request it once the component below works.
 
 ## 2. Connect GitHub
 Use *Connect GitHub account* in Weblate and install the **Hosted Weblate** app for the repository `familienhub` only. The app reads the repository, pushes its own branch, opens pull requests and reports merged changes back. No webhook, no collaborator and no token are needed.
@@ -48,7 +46,7 @@ Use *Connect GitHub account* in Weblate and install the **Hosted Weblate** app f
 
 ## 5. After creating the project
 - Replace the placeholder in [CONTRIBUTING](https://github.com/Brottuetchen/familienhub/blob/main/CONTRIBUTING.md#translations) and in the READMEs' "Help translate" line with `https://hosted.weblate.org/engage/familienhub/`, optionally with the status badge.
-- Request the Libre plan in the project's billing page.
+- Check in the project's billing page that the Libre plan is active.
 - Close [#25](https://github.com/Brottuetchen/familienhub/issues/25) and announce it in Discussions.
 - Do not store a Weblate token or any other secret in the repository.
 
