@@ -80,3 +80,62 @@ void clearStartQuery() {
 
 /// Server address of the web app: the page's base URL, which includes the Home Assistant ingress prefix.
 String? pageBaseUrl() => serverBaseFromPage(web.document.baseURI);
+
+/// Browsers offer the Screen Wake Lock only on secure pages (HTTPS or localhost).
+bool get wakeLockSupported => web.window.navigator.has('wakeLock');
+
+web.WakeLockSentinel? _wakeLock;
+bool _keepOn = false;
+bool _watchingVisibility = false;
+
+/// The browser gives the lock back whenever the page is hidden, so it is requested again when it returns.
+Future<void> keepScreenOn(bool on) async {
+  _keepOn = on;
+  if (!wakeLockSupported) return;
+  if (!on) {
+    final lock = _wakeLock;
+    _wakeLock = null;
+    if (lock != null) await lock.release().toDart;
+    return;
+  }
+  if (!_watchingVisibility) {
+    _watchingVisibility = true;
+    web.document.addEventListener(
+      'visibilitychange',
+      ((web.Event _) {
+        if (_keepOn) _requestWakeLock().ignore();
+      }).toJS,
+    );
+  }
+  await _requestWakeLock();
+}
+
+Future<void> _requestWakeLock() async {
+  if (web.document.visibilityState != 'visible') return;
+  final current = _wakeLock;
+  if (current != null && !current.released) return;
+  try {
+    final lock = await web.window.navigator.wakeLock.request('screen').toDart;
+    if (_keepOn) {
+      _wakeLock = lock;
+    } else {
+      await lock.release().toDart; // left the kiosk in the meantime
+    }
+  } catch (_) {
+    // refused, e.g. battery saver: the device's own display setting applies
+  }
+}
+
+void setFullscreen(bool on) {
+  final active = web.document.fullscreenElement != null;
+  if (on == active || (on && isStandalone())) return;
+  try {
+    if (on) {
+      web.document.documentElement?.requestFullscreen().toDart.ignore();
+    } else {
+      web.document.exitFullscreen().toDart.ignore();
+    }
+  } catch (_) {
+    // not offered (iPhone): the page stays as it is
+  }
+}

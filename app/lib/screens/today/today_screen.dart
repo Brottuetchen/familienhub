@@ -15,6 +15,7 @@ import '../timetable/timetable_screen.dart';
 import '../stars/stars_screen.dart';
 import 'house_controls.dart';
 import 'plugin_card.dart';
+import 'today_lines.dart';
 import 'today_widgets.dart';
 import '../../l10n/l10n.dart';
 
@@ -168,7 +169,7 @@ class TodayScreen extends ConsumerWidget {
                   : Column(
                       children: [
                         for (final e in data.events)
-                          _Line(
+                          TodayLine(
                             leading: e.allDay || e.start == null
                                 ? l10n.allDayLower
                                 : '${dayLabel(e.start!) == 'Heute' ? '' : '${dayLabel(e.start!)} '}${timeLabel(e.start!)}',
@@ -200,7 +201,7 @@ class TodayScreen extends ConsumerWidget {
           children: [
             if (data.meals.isEmpty) Text(l10n.nothingPlannedToday, style: muted),
             for (final m in data.meals)
-              _Line(
+              TodayLine(
                 leading: m.source == 'cookidoo' ? 'Cookidoo' : l10n.today,
                 leadingColor: m.source == 'cookidoo' ? AppColors.cookidoo : null,
                 text: m.title,
@@ -226,12 +227,7 @@ class TodayScreen extends ConsumerWidget {
           icon: Icons.cake_outlined,
           title: l10n.birthdays,
           onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const BirthdaysScreen())),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              for (final b in data.birthdays) _Line(leading: '', text: b.whenText, wide: true),
-            ],
-          ),
+          child: BirthdayLines(data.birthdays),
         ),
       if (data.timetable.isNotEmpty)
         'timetable': SectionCard(
@@ -239,19 +235,7 @@ class TodayScreen extends ConsumerWidget {
           icon: Icons.calendar_view_week_outlined,
           title: l10n.timetable,
           onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const TimetableScreen())),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              for (final c in data.timetable)
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 4),
-                  child: Text.rich(TextSpan(children: [
-                    TextSpan(text: '${c.name}: ', style: const TextStyle(fontWeight: FontWeight.w600)),
-                    TextSpan(text: c.summary),
-                  ])),
-                ),
-            ],
-          ),
+          child: TimetableLines(data.timetable),
         ),
       if (data.reminders.isNotEmpty)
         'reminders': SectionCard(
@@ -259,50 +243,9 @@ class TodayScreen extends ConsumerWidget {
           icon: Icons.notifications_active_outlined,
           title: l10n.reminders,
           onTap: () => go(AppTab.more),
-          child: Column(
-            children: [
-              for (final r in data.reminders) _Line(leading: r.due == null ? '' : timeLabel(r.due!), text: r.title),
-            ],
-          ),
+          child: ReminderLines(data.reminders),
         ),
     };
-  }
-}
-
-class _Line extends StatelessWidget {
-  final String leading;
-  final Color? leadingColor;
-  final String text;
-  final bool wide; // no leading column: the text takes the whole line
-  final bool stacked; // label above the text, for a half-width card
-  const _Line({required this.leading, required this.text, this.leadingColor, this.wide = false, this.stacked = false});
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final label = Text(
-      leading,
-      style: theme.textTheme.bodySmall?.copyWith(
-        color: leadingColor ?? theme.colorScheme.onSurfaceVariant,
-      ),
-    );
-    if (stacked) {
-      return Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [label, Text(text)]),
-      );
-    }
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (!wide)
-          SizedBox(width: 92, child: label),
-          Expanded(child: Text(text)),
-        ],
-      ),
-    );
   }
 }
 

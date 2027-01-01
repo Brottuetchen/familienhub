@@ -383,9 +383,9 @@ Future<bool> runAction(BuildContext context, Future<void> Function() action) asy
 /// Deutsche Tagesüberschrift: „Heute“, „Morgen“, „Mittwoch, 15. Oktober“.
 String dayLabel(DateTime day, {DateTime? now}) {
   final n = now ?? DateTime.now();
-  final today = DateTime(n.year, n.month, n.day);
-  final d = DateTime(day.year, day.month, day.day);
-  final diff = d.difference(today).inDays;
+  // Counted in UTC: the day the clocks go forward has only 23 hours
+  final d = DateTime.utc(day.year, day.month, day.day);
+  final diff = d.difference(DateTime.utc(n.year, n.month, n.day)).inDays;
   if (diff == 0) return l10n.today;
   if (diff == 1) return l10n.tomorrow;
   if (diff == -1) return l10n.yesterday;

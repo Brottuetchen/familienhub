@@ -38,6 +38,7 @@ Status: December 2026. Familienhub 1.1.1 is the current stable release and runs 
 
 **Apps**
 - Android app with widgets and quick actions, web app (PWA), iOS app for sideloading, offline queue
+- Kiosk mode for a wall tablet, see [kiosk mode](kiosk.md) ([#5](https://github.com/Brottuetchen/familienhub/issues/5))
 - Bottom navigation labels stay on one line with wide theme fonts ([#29](https://github.com/Brottuetchen/familienhub/issues/29))
 
 **Ecosystem**
@@ -48,7 +49,6 @@ Status: December 2026. Familienhub 1.1.1 is the current stable release and runs 
 
 ## In progress / next
 
-- **Kiosk mode** for a wall tablet: first as the web app with its own account ([#5](https://github.com/Brottuetchen/familienhub/issues/5))
 - **One-click install** beyond the add-on: Unraid, TrueNAS, Proxmox ([#23](https://github.com/Brottuetchen/familienhub/issues/23))
 - **iOS widgets and TestFlight**, which need the Apple Developer licence and are the funding goal ([#9](https://github.com/Brottuetchen/familienhub/issues/9))
 
