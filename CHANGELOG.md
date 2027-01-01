@@ -4,6 +4,9 @@ All notable changes per release. Versions follow the Git tags (`v1.1.1` → imag
 
 ## [Unreleased]
 
+### Added
+- `AI-DECLARATION.md`: how AI was used to build the project.
+
 ## [1.1.1]
 
 The web app no longer loads fonts from Google. Three more corrections, and a demo to try the app before installing it.
