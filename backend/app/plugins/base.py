@@ -65,6 +65,14 @@ class Page:
     icon: str = "extension"  # one of ``hooks.CARD_ICONS``
 
 
+@dataclass(frozen=True)
+class Live:
+    """Where the hub fetches the moving picture of a card (``Plugin.card_live``). Address and headers stay in the hub."""
+
+    url: str  # answers with multipart/x-mixed-replace (motion JPEG)
+    headers: Dict[str, str] = field(default_factory=dict)
+
+
 @dataclass
 class Plugin:
     """Basisklasse. Unterklassen setzen die Felder und überschreiben bei Bedarf Methoden."""
@@ -172,6 +180,15 @@ class Plugin:
     async def today_cards(self, user, db) -> List[Dict[str, Any]]:
         """Cards for the person's "Today" screen; the shape is described in ``app.plugins.hooks``."""
         return []
+
+    async def card_switch(self, user, card_id: str, on: bool, db) -> Dict[str, Any]:
+        """Someone moved the switch of a card. Returns ``{"ok": bool, "message": str}``. Called only if the card shows
+        a switch to this person right now."""
+        return {"ok": False, "message": "Unknown switch"}
+
+    async def card_live(self, user, card_id: str) -> Optional[Live]:
+        """Where the moving picture of a card with ``"live": True`` comes from; the hub passes it on."""
+        return None
 
     async def scheduled(self, db) -> None:
         """Periodic job, every ``schedule_minutes`` minutes (at least 5) while the plugin is active."""

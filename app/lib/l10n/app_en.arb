@@ -1797,6 +1797,8 @@
   "catStars": "Stars and rewards",
   "catPlugins": "Plugins",
   "pluginCardEmpty": "No details",
+  "livePictureLost": "No picture, connecting again …",
+  "cardSwitchOff": "Turn off",
   "pluginCardOpenLink": "Opens {host}",
   "@pluginCardOpenLink": {
     "placeholders": {

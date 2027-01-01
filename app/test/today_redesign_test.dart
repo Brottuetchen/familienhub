@@ -152,21 +152,6 @@ void main() {
     expect(find.text('Müll rausbringen'), findsOneWidget);
   });
 
-  testWidgets('Filter „Familie“ zeigt die offenen Familienaufgaben', (tester) async {
-    await setScreenSize(tester, const Size(420, 1800));
-    final b = _backend();
-    await tester.pumpWidget(_app(b));
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(find.byKey(const Key('today-filter-family'))); // Leiste scrollt waagerecht
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('today-filter-family')));
-    await tester.pumpAndSettle();
-    expect(b.sent('GET', '/api/tasks').last.url.queryParameters['view'], 'family');
-    expect(find.text('Fenster putzen'), findsOneWidget);
-    expect(find.text('Schon erledigt'), findsNothing);
-    expect(find.text('Müll rausbringen'), findsNothing);
-  });
-
   testWidgets('Einkauf: abhaken und hinzufügen', (tester) async {
     await setScreenSize(tester, const Size(420, 1800));
     final b = _backend();

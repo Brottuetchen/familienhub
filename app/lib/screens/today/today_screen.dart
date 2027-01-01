@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/constants/colors.dart';
 import '../../core/theme/hub_style.dart';
-import '../../models/task.dart';
 import '../../models/today.dart';
 import '../../models/today_layout.dart';
 import '../../providers/providers.dart';
@@ -16,6 +15,7 @@ import '../stars/stars_screen.dart';
 import 'house_controls.dart';
 import 'plugin_card.dart';
 import 'today_lines.dart';
+import 'today_refresh.dart';
 import 'today_widgets.dart';
 import '../../l10n/l10n.dart';
 
@@ -30,7 +30,7 @@ class TodayScreen extends ConsumerWidget {
     Future<void> refresh() => ref.read(todayProvider.notifier).refresh();
 
     return Scaffold(
-      body: SafeArea(
+      body: TodayAutoRefresh(child: SafeArea(
         bottom: false,
         child: HubRefresh(
           onRefresh: refresh,
@@ -62,7 +62,7 @@ class TodayScreen extends ConsumerWidget {
               ];
               Widget body;
               if (isWide(context)) {
-                body = _TwoColumns(children: _accented([for (final (w, _) in shown) w]));
+                body = _columns([for (final (w, _) in shown) w]);
               } else if (halves.isNotEmpty) {
                 body = _bento(shown);
               } else {
@@ -83,19 +83,40 @@ class TodayScreen extends ConsumerWidget {
                       padding: const EdgeInsets.fromLTRB(20, 0, 20, 4),
                       child: Align(alignment: Alignment.centerLeft, child: WeatherLine(weather: weather)),
                     ),
-                  if (modules.has('tasks')) const TaskFilterBar(),
                   Padding(padding: const EdgeInsets.all(16), child: body),
                 ],
               );
             },
           ),
         ),
-      ),
+      )),
     );
   }
 
   static List<Widget> _accented(List<Widget> cards) =>
       [for (final (i, c) in cards.indexed) SectionAccentScope(index: i, child: c)];
+
+  /// Two columns; a card that wants the full width ([PluginCardData.wide]) stands across both.
+  static Widget _columns(List<Widget> cards) {
+    final rows = <Widget>[];
+    var pair = <Widget>[];
+    void close() {
+      if (pair.isNotEmpty) rows.add(_TwoColumns(children: pair));
+      pair = [];
+    }
+
+    for (final (i, card) in cards.indexed) {
+      final shown = SectionAccentScope(index: i, child: card);
+      if (card is PluginCard && card.card.wide) {
+        close();
+        rows.add(Padding(padding: const EdgeInsets.only(bottom: 12), child: shown));
+      } else {
+        pair.add(shown);
+      }
+    }
+    close();
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: rows);
+  }
 
   /// Tile layout (Clean Cards): full-width cards; two neighbouring half cards sit side by side.
   static Widget _bento(List<(Widget, bool)> cards) {
@@ -130,13 +151,8 @@ class TodayScreen extends ConsumerWidget {
     final modules = ref.watch(appModulesProvider);
     final muted = TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant);
     void go(AppTab tab) => ref.read(tabProvider.notifier).state = tab;
-    final filter = ref.watch(todayTaskFilterProvider);
-    final filtered = filter == null ? null : ref.watch(tasksProvider(filter)).valueOrNull?.data;
     // Erledigte Aufgaben (auch abgehakte Habitica-Dailies) gehören nicht auf „Heute“
-    final tasks = (filter == null ? data.tasks.items : (filtered?.items ?? const <Task>[]))
-        .where((t) => !t.done)
-        .toList();
-    final tasksOk = filter == null ? data.tasks.isOk : (filtered?.isOk ?? true);
+    final tasks = data.tasks.items.where((t) => !t.done).toList();
     final nextEvent = data.events.isEmpty ? null : data.events.first;
     // A hidden area costs no request either
     final stars = modules.shows('stars') ? ref.watch(starsProvider).valueOrNull?.data : null;
@@ -185,9 +201,9 @@ class TodayScreen extends ConsumerWidget {
           title: l10n.tabTasks,
           onTap: () => go(AppTab.tasks),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            if (!tasksOk) Text(l10n.tasksUnavailable, style: muted),
-            if (filter == null && data.tasks.error != null) Text(data.tasks.error!, style: muted),
-            if (tasksOk && tasks.isEmpty) Text(filter == null ? l10n.nothingDue : l10n.noOpenTasks, style: muted),
+            if (!data.tasks.isOk) Text(l10n.tasksUnavailable, style: muted),
+            if (data.tasks.error != null) Text(data.tasks.error!, style: muted),
+            if (data.tasks.isOk && tasks.isEmpty) Text(l10n.nothingDue, style: muted),
             if (tasks.isNotEmpty) TaskChecklist(tasks: tasks, online: online),
           ]),
         ),

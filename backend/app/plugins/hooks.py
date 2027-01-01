@@ -25,6 +25,7 @@ SCHEDULED_TIMEOUT = 120.0
 REWARD_ACTION_TIMEOUT = 20.0
 TEST_SETTINGS_TIMEOUT = 15.0
 PAGE_TIMEOUT = 20.0
+CARD_SWITCH_TIMEOUT = 15.0
 
 # --- "Today" cards ---
 
@@ -44,6 +45,7 @@ MAX_TITLE, MAX_LINE, MAX_BADGE, MAX_LINK, MAX_IMAGE = 60, 160, 16, 500, 300
 CARD_ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,40}$")
 PLUGIN_ID_RE = re.compile(r"^[a-z][a-z0-9_]{1,30}$")
 PLUGIN_CARD_PREFIX = "plugin:"
+MIN_REFRESH, MAX_REFRESH = 5, 3600  # seconds
 
 
 def _clean(value: Any, limit: int) -> Optional[str]:
@@ -107,6 +109,26 @@ def _card_page(plugin: Plugin, raw: Dict[str, Any], has_link: bool) -> Optional[
     return {"id": page_id, "path": path} if page_id in pages and path is not None else None
 
 
+def _card_extras(plugin: Plugin, raw: Dict[str, Any]) -> Dict[str, Any]:
+    """What only some cards have: a switch, a moving picture, the full width, a refresh of their own."""
+    out: Dict[str, Any] = {}
+    switch = raw.get("switch")
+    if isinstance(switch, dict) and isinstance(switch.get("on"), bool) and overrides(plugin, "card_switch"):
+        out["switch"] = {"on": switch["on"], "confirm_off": _clean(switch.get("confirm_off"), MAX_LINE)}
+    if raw.get("live") is True and overrides(plugin, "card_live"):
+        out["live"] = True
+    if raw.get("wide") is True:
+        out["wide"] = True
+    refresh = raw.get("refresh")
+    if isinstance(refresh, int) and not isinstance(refresh, bool) and refresh > 0:
+        out["refresh"] = max(MIN_REFRESH, min(refresh, MAX_REFRESH))
+    return out
+
+
+def overrides(plugin: Plugin, hook: str) -> bool:
+    return getattr(type(plugin), hook) is not getattr(Plugin, hook)
+
+
 def sanitize_card(plugin: Plugin, raw: Any) -> Optional[Dict[str, Any]]:
     """The card as the app gets it, or None if it is unusable (no id or nothing to show). Invalid optional
     fields are dropped, the card stays."""
@@ -141,6 +163,7 @@ def sanitize_card(plugin: Plugin, raw: Any) -> Optional[Dict[str, Any]]:
         "badge": _clean(raw.get("badge"), MAX_BADGE),
         "slides": _slides(plugin.id, raw.get("slides")),
         **({"page": page} if page else {}),
+        **_card_extras(plugin, raw),
     }
 
 
@@ -172,6 +195,16 @@ async def _today_cards_of(plugin: Plugin, user, db) -> List[Dict[str, Any]]:
     if took > timing.SLOW_SECONDS:  # "Today" waits for the slowest card, like it does for its own sources
         logger.warning("Plugin %s: today_cards took %.0f ms", plugin.id, took * 1000)
     return sanitize_cards(plugin, raw)
+
+
+async def cards_of(plugin: Plugin, user, db) -> List[Dict[str, Any]]:
+    """The cards of one active plugin for this person."""
+    return await _today_cards_of(plugin, user, db) if overrides(plugin, "today_cards") else []
+
+
+async def run_card_switch(plugin: Plugin, user, card_id: str, on: bool, db) -> Dict[str, Any]:
+    raw = await call_safely(plugin, "card_switch", lambda: plugin.card_switch(user, card_id, on, db), CARD_SWITCH_TIMEOUT)
+    return sanitize_result(raw, "Schalten fehlgeschlagen")
 
 
 async def collect_today_cards(user, db) -> List[Dict[str, Any]]:

@@ -36,6 +36,22 @@ class PluginCardData {
   /// Two or more pictures are shown as one swipeable card instead of [image].
   final List<PluginCardSlide> slides;
 
+  /// A switch in the title, null without one. [confirmOff] is asked before it goes off.
+  final bool? switchOn;
+  final String? confirmOff;
+
+  /// A moving picture instead of [image].
+  final bool live;
+
+  /// Across both columns on a wide screen.
+  final bool wide;
+
+  /// The plugin's cards are read again this often while "Today" is open.
+  final Duration? refresh;
+
+  /// Id within the plugin, the last part of [key].
+  String get id => key.split(':').last;
+
   const PluginCardData({
     required this.key,
     required this.title,
@@ -48,6 +64,11 @@ class PluginCardData {
     this.badge,
     this.page,
     this.slides = const [],
+    this.switchOn,
+    this.confirmOff,
+    this.live = false,
+    this.wide = false,
+    this.refresh,
   });
 
   factory PluginCardData.fromJson(Map<String, dynamic> json) {
@@ -55,6 +76,8 @@ class PluginCardData {
     final rawLines = json['lines'];
     final rawSlides = json['slides'];
     final page = json['page'];
+    final toggle = json['switch'];
+    final refresh = json['refresh'];
     return PluginCardData(
       key: text(json['key']) ?? '',
       plugin: text(json['plugin']) ?? '',
@@ -77,6 +100,11 @@ class PluginCardData {
               PluginCardSlide(s['image'] as String,
                   caption: text(s['caption']), secondary: text(s['secondary']), link: text(s['link'])),
       ],
+      switchOn: toggle is Map && toggle['on'] is bool ? toggle['on'] as bool : null,
+      confirmOff: toggle is Map ? text(toggle['confirm_off']) : null,
+      live: json['live'] == true,
+      wide: json['wide'] == true,
+      refresh: refresh is int && refresh > 0 ? Duration(seconds: refresh) : null,
     );
   }
 
