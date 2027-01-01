@@ -9,6 +9,7 @@ All notable changes per release. Versions follow the Git tags (`v1.1.1` → imag
 - `AI-DECLARATION.md`: how AI was used to build the project.
 
 ### Fixed
+- On a PC the pictures of a swipeable card (such as "On this day" from Immich) could not be pulled with the mouse, so only the first one was visible.
 - The weather was fetched but never shown. It now stands below the greeting on "Today" (*Administration → Plugins & access → Weather* sets the place).
 - On the day the clocks go forward, "tomorrow" was called "today".
 - Some dates in the English app were written the German way ("3. Jan").
