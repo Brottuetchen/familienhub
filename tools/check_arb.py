@@ -16,7 +16,8 @@ import sys
 import tempfile
 from pathlib import Path
 
-TEMPLATE = "app_de.arb"
+TEMPLATE = "app_en.arb"
+COMPLETE = ("de",)  # kept complete by the maintainers; other languages may have gaps
 
 
 def _load(path: Path, errors: list[str]):
@@ -96,6 +97,8 @@ def check(arb_dir: Path) -> tuple[list[str], str]:
                     f"{path.name}: {k!r} placeholders {sorted(_used(data[k], names))} "
                     f"!= template {sorted(_used(template[k], names))}"
                 )
+        if code in COMPLETE:
+            errors += [f"{path.name}: {k!r} is missing (this language is kept complete)" for k in sorted(tkeys - keys)]
         summary.append(f"{code}: {len(keys & tkeys)}/{len(tkeys)} translated")
     return errors, ", ".join(summary)
 
@@ -107,16 +110,17 @@ def self_test() -> int:
                 (Path(d) / name).write_text(text, encoding="utf-8")
             return check(Path(d))[0]
 
-    base = '{"@@locale":"de","languageName":"Deutsch","hi":"Hallo {name}","@hi":{"placeholders":{"name":{}}},"bye":"Tschüss"}'
+    base = '{"@@locale":"en","languageName":"English","hi":"Hello {name}","@hi":{"placeholders":{"name":{}}},"bye":"Bye"}'
     cases = [
-        ("ok", {"app_de.arb": base, "app_en.arb": '{"@@locale":"en","languageName":"English","hi":"Hi {name}"}'}, 0),
-        ("partial ok", {"app_de.arb": base, "app_fr.arb": '{"languageName":"Fr","bye":"Salut"}'}, 0),
-        ("duplicate", {"app_de.arb": '{"a":"1","a":"1"}'}, 1),
-        ("bad json", {"app_de.arb": '{"a":'}, 1),
-        ("extra key", {"app_de.arb": base, "app_en.arb": '{"languageName":"E","zzz":"x"}'}, 1),
-        ("placeholder", {"app_de.arb": base, "app_en.arb": '{"languageName":"E","hi":"Hi"}'}, 1),
-        ("no languageName", {"app_de.arb": base, "app_en.arb": '{"bye":"x"}'}, 1),
-        ("locale", {"app_de.arb": base, "app_en.arb": '{"@@locale":"fr","languageName":"F"}'}, 1),
+        ("ok", {"app_en.arb": base, "app_de.arb": '{"@@locale":"de","languageName":"Deutsch","hi":"Hallo {name}","bye":"Tschüss"}'}, 0),
+        ("partial ok", {"app_en.arb": base, "app_fr.arb": '{"languageName":"Fr","bye":"Salut"}'}, 0),
+        ("German incomplete", {"app_en.arb": base, "app_de.arb": '{"languageName":"Deutsch","bye":"Tschüss"}'}, 1),
+        ("duplicate", {"app_en.arb": '{"a":"1","a":"1"}'}, 1),
+        ("bad json", {"app_en.arb": '{"a":'}, 1),
+        ("extra key", {"app_en.arb": base, "app_fr.arb": '{"languageName":"F","zzz":"x"}'}, 1),
+        ("placeholder", {"app_en.arb": base, "app_fr.arb": '{"languageName":"F","hi":"Salut"}'}, 1),
+        ("no languageName", {"app_en.arb": base, "app_fr.arb": '{"bye":"x"}'}, 1),
+        ("locale", {"app_en.arb": base, "app_fr.arb": '{"@@locale":"es","languageName":"F"}'}, 1),
     ]
     bad = 0
     for name, files, want in cases:

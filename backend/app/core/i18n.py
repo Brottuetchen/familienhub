@@ -670,10 +670,15 @@ def parse_accept_language(header: Optional[str]) -> Optional[str]:
     return best[1]
 
 
+def known_or_english(header: Optional[str]) -> Optional[str]:
+    """Like ``parse_accept_language``, but a reader whose language the server lacks (e.g. French) gets English."""
+    return parse_accept_language(header) or ("en" if re.match(r"\s*[A-Za-z]{2}", header or "") else None)
+
+
 def request_language(request) -> str:
     """The app's own setting (``X-App-Language``) wins over the browser's ``Accept-Language``."""
-    return (parse_accept_language(request.headers.get("x-app-language"))
-            or parse_accept_language(request.headers.get("accept-language")) or DEFAULT)
+    return (known_or_english(request.headers.get("x-app-language"))
+            or known_or_english(request.headers.get("accept-language")) or DEFAULT)
 
 
 # Responses whose generic text fields ("name", "description", "label", "help") come from plugin and

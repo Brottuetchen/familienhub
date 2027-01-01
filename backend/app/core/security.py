@@ -249,9 +249,9 @@ def get_current_user(
 
 def _remember_language(request: Request, user: User, db: Session) -> None:
     """The app sends its language with every request; push texts (#24) use the last one seen."""
-    from app.core.i18n import parse_accept_language
+    from app.core.i18n import known_or_english
 
-    lang = parse_accept_language(request.headers.get("x-app-language") or request.headers.get("accept-language"))
+    lang = known_or_english(request.headers.get("x-app-language") or request.headers.get("accept-language"))
     if lang and lang != getattr(user, "language", None):
         user.language = lang
         try:

@@ -1,6 +1,6 @@
 # Working rules (contributors and coding agents)
 
-- **Language:** code, comments, commits, pull requests and docs in **English** (since 2026-10-18). Older German comments are translated when a file is touched anyway, with no mass-translation PRs. UI texts are localised in `app/lib/l10n/app_<lang>.arb` (German is the template). The German design notes in `docs/internal/` stay as they are.
+- **Language:** code, comments, commits, pull requests and docs in **English** (since 2026-10-18). Older German comments are translated when a file is touched anyway, with no mass-translation PRs. UI texts are localised in `app/lib/l10n/app_<lang>.arb` (English is the template, German is kept complete). The German design notes in `docs/internal/` stay as they are.
 - **No secrets in the repo:** no tokens, passwords, `google-services.json`, Firebase service account JSON, VAPID private keys or `.env`.
   - Examples belong in `.env.example` with placeholders.
 - **No household data in code:** no real IPs, domains or names as defaults. Everything comes from configuration.
