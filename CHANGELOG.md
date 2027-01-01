@@ -1,14 +1,18 @@
 # Changelog
 
-All notable changes per release. Versions follow the Git tags (`v1.1.1` → image `ghcr.io/brottuetchen/familienhub:1.1.1`).
+All notable changes per release. Versions follow the Git tags (`v1.2.0` → image `ghcr.io/brottuetchen/familienhub:1.2.0`).
 
 ## [Unreleased]
 
+## [1.2.0]
+
+Plugin cards with a switch and a moving picture, photos that open large inside the app, and a menu at the bottom on upright tablets.
+
 ### Added
-- `AI-DECLARATION.md`: how AI was used to build the project.
 - **Plugin cards that do something.** A card on "Today" can have a switch and show a camera as a moving picture. See [Plugins](docs/plugins.md#cards-that-do-something).
 - On a tablet that hangs or stands upright the menu is at the bottom, like on a phone.
 - "Today" refreshes itself every five minutes while it stays open.
+- `AI-DECLARATION.md`: how AI was used to build the project.
 
 ### Changed
 - Tapping a photo on a card (such as "On this day" from Immich) shows it large in the app instead of sending you to the photo server, where you would have to sign in. The way there is a small button.
@@ -23,6 +27,12 @@ All notable changes per release. Versions follow the Git tags (`v1.1.1` → imag
 
 ### Under the hood
 - Ready for more languages: English is the template for translations, missing texts appear in English instead of German, dates follow the language, and the server answers in English if it does not know a language. See [translations](docs/translations.md).
+
+### Upgrading
+1. Download a backup in Administration first.
+2. `docker compose pull && docker compose up -d` (that follows `:latest`), or pin this release: `FAMILIENHUB_VERSION=1.2.0 docker compose pull && FAMILIENHUB_VERSION=1.2.0 docker compose up -d`
+3. No database changes since 1.1.1 and no new settings.
+4. The web app updates with the server image. Install the Android APK or iOS IPA of this release as well if you want the new cards and the photo view on your phone; 1.1.1 keeps working without them.
 
 ## [1.1.1]
 
