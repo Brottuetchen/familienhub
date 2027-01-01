@@ -948,6 +948,7 @@
   "catStars": "Sterne und Belohnungen",
   "catPlugins": "Plugins",
   "pluginCardEmpty": "Keine Angaben",
+  "photoUnavailable": "Foto nicht verfügbar",
   "livePictureLost": "Kein Bild, verbinde neu …",
   "cardSwitchOff": "Ausschalten",
   "pluginCardOpenLink": "Öffnet {host}",

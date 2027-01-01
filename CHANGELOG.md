@@ -12,6 +12,7 @@ All notable changes per release. Versions follow the Git tags (`v1.1.1` → imag
 - "Today" refreshes itself every five minutes while it stays open.
 
 ### Changed
+- Tapping a photo on a card (such as "On this day" from Immich) shows it large in the app instead of sending you to the photo server, where you would have to sign in. The way there is a small button.
 - "Today" has no task filter (*Today, Mine, For me, Family*) any more. All tasks with these views are under *Tasks*, as before.
 
 ### Fixed

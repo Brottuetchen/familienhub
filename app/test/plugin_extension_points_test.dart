@@ -237,19 +237,28 @@ void main() {
     expect(find.text('vor 1 Jahr'), findsOneWidget);
     expect(find.text('24.10.2025'), findsOneWidget);
 
-    await tester.tap(find.byKey(const Key('plugin-card-image')).first);
-    expect(opened.single.toString(), 'https://photos.example.org/photos/1');
-
+    // Swiping in the card
     await tester.drag(find.byKey(const Key('plugin-card-slides')), const Offset(-400, 0));
     await tester.pumpAndSettle();
     expect(find.text('vor 3 Jahren'), findsOneWidget);
     expect(find.text('vor 1 Jahr'), findsNothing);
 
-    await tester.drag(find.byKey(const Key('plugin-card-slides')), const Offset(-400, 0));
-    await tester.pumpAndSettle();
-    expect(find.text('vor 5 Jahren'), findsOneWidget);
+    // A tap shows that photo large, without leaving the app
     await tester.tap(find.byKey(const Key('plugin-card-image')).last);
-    expect(opened, hasLength(1)); // not https: nothing opens
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('photo-viewer')), findsOneWidget);
+    expect(find.byKey(const Key('photo-large')), findsOneWidget);
+    expect(find.textContaining('vor 3 Jahren · '), findsOneWidget);
+    expect(opened, isEmpty);
+    await tester.tap(find.byKey(const Key('photo-open')));
+    expect(opened.single.toString(), 'https://photos.example.org/photos/2');
+    await tester.drag(find.byKey(const Key('photo-large')), const Offset(-500, 0));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('vor 5 Jahren'), findsOneWidget);
+    expect(find.byKey(const Key('photo-open')), findsNothing); // not https: no way out
+    await tester.tap(find.byKey(const Key('photo-close')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('photo-viewer')), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
