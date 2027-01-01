@@ -1,5 +1,6 @@
 // Plugin extension points in the app: Today cards, the layout editor, reward actions, the connection test.
 import 'dart:convert';
+import 'dart:ui' show PointerDeviceKind;
 
 import 'package:familienhub/core/theme/app_theme.dart';
 import 'package:familienhub/models/account.dart';
@@ -250,6 +251,25 @@ void main() {
     await tester.tap(find.byKey(const Key('plugin-card-image')).last);
     expect(opened, hasLength(1)); // not https: nothing opens
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the pictures can also be pulled with the mouse', (tester) async {
+    final b = FakeBackend();
+    for (final n in [1, 2]) {
+      b.on('GET', '/api/plugins/demo/img/$n.png', (_) => http.Response.bytes(_png, 200, headers: {'content-type': 'image/png'}));
+    }
+    final card = _card({
+      'slides': [
+        {'image': '/api/plugins/demo/img/1.png', 'caption': 'vor 1 Jahr'},
+        {'image': '/api/plugins/demo/img/2.png', 'caption': 'vor 3 Jahren'},
+      ],
+    });
+    await tester.pumpWidget(_cardApp(b, PluginCard(card: card)));
+    await tester.pump();
+    await tester.pump();
+    await tester.drag(find.byKey(const Key('plugin-card-slides')), const Offset(-400, 0), kind: PointerDeviceKind.mouse);
+    await tester.pumpAndSettle();
+    expect(find.text('vor 3 Jahren'), findsOneWidget);
   });
 
   testWidgets('a single slide is shown as a normal picture', (tester) async {

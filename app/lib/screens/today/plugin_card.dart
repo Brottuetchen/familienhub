@@ -1,4 +1,5 @@
 import 'dart:typed_data';
+import 'dart:ui' show PointerDeviceKind;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -138,19 +139,23 @@ class _PluginCardSlidesState extends State<_PluginCardSlides> {
       children: [
         SizedBox(
           height: 180,
-          child: PageView.builder(
-            key: const Key('plugin-card-slides'),
-            controller: _controller,
-            itemCount: slides.length,
-            onPageChanged: (i) => setState(() => _page = i),
-            itemBuilder: (context, i) {
-              final link = _httpsUri(slides[i].link);
-              final picture = _PluginCardImage(path: slides[i].image, label: slides[i].caption ?? widget.label);
-              return Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 2),
-                child: link == null ? picture : GestureDetector(onTap: () => widget.open(link), child: picture),
-              );
-            },
+          // Flutter only lets touch and trackpad drag by default; on a PC the other pictures were out of reach.
+          child: ScrollConfiguration(
+            behavior: ScrollConfiguration.of(context).copyWith(dragDevices: PointerDeviceKind.values.toSet()),
+            child: PageView.builder(
+              key: const Key('plugin-card-slides'),
+              controller: _controller,
+              itemCount: slides.length,
+              onPageChanged: (i) => setState(() => _page = i),
+              itemBuilder: (context, i) {
+                final link = _httpsUri(slides[i].link);
+                final picture = _PluginCardImage(path: slides[i].image, label: slides[i].caption ?? widget.label);
+                return Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 2),
+                  child: link == null ? picture : GestureDetector(onTap: () => widget.open(link), child: picture),
+                );
+              },
+            ),
           ),
         ),
         const SizedBox(height: 6),

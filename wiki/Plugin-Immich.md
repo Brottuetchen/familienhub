@@ -6,7 +6,7 @@ Voraussetzung: **Familienhub 1.0.0 oder neuer**. Ausführliche Beschreibung (Eng
 
 ## Was es tut
 
-- Eine Karte pro Foto (bis zur eingestellten Anzahl, Standard 3), mit Hinweis, wie viele Jahre es her ist, ggf. der Beschreibung aus Immich und dem Datum. Antippen öffnet das Foto in Immich, aber nur, wenn eure Immich-Adresse mit `https://` beginnt.
+- **Eine** Karte "An diesem Tag" mit bis zu 3 Fotos (einstellbar) zum Wischen. Unter jedem Foto steht, wie viele Jahre es her ist, dazu das Datum und ggf. die Beschreibung aus Immich. Antippen öffnet das Foto in Immich, aber nur, wenn eure Immich-Adresse mit `https://` beginnt.
 - Quelle sind Immichs eigene "An diesem Tag"-Erinnerungen. Favoriten werden bevorzugt, verschiedene Jahre vor einem zweiten Foto desselben Jahres.
 - Keine Karte, wenn es nichts gibt oder Immich nicht antwortet. Der Heute-Bildschirm zeigt deswegen nie einen Fehler.
 - Nur Fotos, keine Videos. Das Ergebnis wird für den Tag zwischengespeichert.
@@ -33,7 +33,7 @@ Das Plugin handelt als **Besitzer des Schlüssels**: Es sieht dessen Bibliothek 
 | `IMMICH_API_KEY` | ja | Der API-Schlüssel (verschlüsselt gespeichert) |
 | `IMMICH_ALBUM_IDS` | nein | Komma-getrennte Album-IDs (letzter Teil der Album-Adresse `/albums/<id>`). Leer = ganze Bibliothek |
 | `IMMICH_INCLUDE_ARCHIVED` | nein | auch archivierte Fotos (Standard aus) |
-| `IMMICH_MAX_PHOTOS` | nein | 1 bis 5 Karten pro Tag, Standard 3 |
+| `IMMICH_MAX_PHOTOS` | nein | 1 bis 5 Fotos pro Tag, Standard 3 |
 
 ## Verbindungstest: typische Meldungen
 
@@ -50,7 +50,7 @@ Fotos bleiben in Immich. Der Hub reicht nur **Vorschaubilder** der heute ausgew�
 
 - "Heute" ist das Datum des Hub-Servers; der 29. Februar passt nur in Schaltjahren.
 - Mit Album-Filter oder archivierten Fotos sucht das Plugin nach Datum (mehr Anfragen, bis 15 Jahre zurück).
-- Jedes Foto ist eine eigene Karte; im Heute-Editor lassen sie sich ausblenden oder verschieben.
+- Zeigt dein Hub noch eine Karte pro Foto, ist Plugin-Version 1.0.0 installiert: im Store auf 1.1.0 aktualisieren.
 - Antwortet Immich nicht innerhalb von etwa 3,5 Sekunden, gibt es bis zum nächsten Versuch (nach zwei Minuten) keine Karte.
 - **Nur gegen simulierte Antworten getestet, nicht gegen einen echten Immich-Server.** Immichs API ändert sich zwischen Versionen; das Plugin folgt der dokumentierten API von Immich 1.1xx/2.x. Bitte Abweichungen melden.
 
