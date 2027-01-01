@@ -11,6 +11,9 @@ All notable changes per release. Versions follow the Git tags (`v1.1.1` → imag
 - On a tablet that hangs or stands upright the menu is at the bottom, like on a phone.
 - "Today" refreshes itself every five minutes while it stays open.
 
+### Changed
+- "Today" has no task filter (*Today, Mine, For me, Family*) any more. All tasks with these views are under *Tasks*, as before.
+
 ### Fixed
 - Photos on a card (such as "On this day" from Immich) were cut to a flat strip, often without the faces. The whole photo is shown now.
 - On a PC the pictures of a swipeable card (such as "On this day" from Immich) could not be pulled with the mouse, so only the first one was visible.

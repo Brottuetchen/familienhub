@@ -18,9 +18,6 @@ import '../tasks/habitica_tasks.dart';
 import '../tasks/tasks_screen.dart' show taskDueLabel;
 import '../../l10n/l10n.dart';
 
-/// Filter der Aufgaben auf „Heute“: null = fällig/zugewiesen (wie bisher), sonst eine Ansicht.
-final todayTaskFilterProvider = StateProvider<TaskView?>((ref) => null);
-
 Color _personColor(BuildContext context, int id) {
   final style = HubStyle.of(context);
   final scheme = Theme.of(context).colorScheme;
@@ -171,81 +168,6 @@ class TodayHeader extends ConsumerWidget {
                   ],
                 ),
               ),
-            ),
-        ],
-      ),
-    );
-  }
-}
-
-/// Pillen-Auswahl im Stil des Themes (Verlauf bei Glas, Rahmen bei Neo-Brutalism).
-class StylePill extends StatelessWidget {
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-  const StylePill({super.key, required this.label, required this.selected, required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    final style = HubStyle.of(context);
-    final scheme = Theme.of(context).colorScheme;
-    final heavy = style.borderWidth >= 2;
-    final fill = selected
-        ? (style.bandHeader && style.accents.isNotEmpty ? style.accents.first : scheme.primary)
-        : (style.glass ? Colors.white.withValues(alpha: 0.06) : style.surface);
-    final textColor = selected
-        ? (ThemeData.estimateBrightnessForColor(fill) == Brightness.dark ? Colors.white : Colors.black)
-        : scheme.onSurface;
-    return Padding(
-      padding: const EdgeInsets.only(right: 8),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(40),
-        onTap: onTap,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 180),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          decoration: BoxDecoration(
-            color: selected && style.glass ? null : fill,
-            gradient: selected && style.glass ? LinearGradient(colors: [scheme.primary, scheme.secondary]) : null,
-            borderRadius: BorderRadius.circular(40),
-            border: Border.all(
-              color: heavy ? style.border : (selected ? Colors.transparent : style.border.withValues(alpha: 0.6)),
-              width: heavy ? 2 : 1,
-            ),
-            boxShadow: heavy && selected ? [BoxShadow(color: style.border, offset: const Offset(2, 2))] : null,
-          ),
-          child:
-              Text(label, style: TextStyle(color: textColor, fontWeight: selected ? FontWeight.w700 : FontWeight.w500)),
-        ),
-      ),
-    );
-  }
-}
-
-class TaskFilterBar extends ConsumerWidget {
-  const TaskFilterBar({super.key});
-
-  static List<(TaskView?, String)> get options => [
-    (null, l10n.today),
-    (TaskView.mine, l10n.mine),
-    (TaskView.forMe, l10n.forMe),
-    (TaskView.family, l10n.family)
-  ];
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final current = ref.watch(todayTaskFilterProvider);
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-      child: Row(
-        children: [
-          for (final (view, label) in options)
-            StylePill(
-              key: Key('today-filter-${view?.apiName ?? 'today'}'),
-              label: label,
-              selected: current == view,
-              onTap: () => ref.read(todayTaskFilterProvider.notifier).state = view,
             ),
         ],
       ),
