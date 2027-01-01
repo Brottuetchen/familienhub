@@ -7,6 +7,9 @@ All notable changes per release. Versions follow the Git tags (`v1.1.1` → imag
 ### Added
 - `AI-DECLARATION.md`: how AI was used to build the project.
 
+### Fixed
+- The weather was fetched but never shown. It now stands below the greeting on "Today" (*Administration → Plugins & access → Weather* sets the place).
+
 ## [1.1.1]
 
 The web app no longer loads fonts from Google. Three more corrections, and a demo to try the app before installing it.

@@ -1259,5 +1259,14 @@
   "demoBanner": "Demo with a made-up family. Nothing is saved.",
   "demoRestart": "Start over",
   "demoInstall": "Install your own",
-  "demoNotAvailable": "Not part of the demo: this needs a hub of your own."
+  "demoNotAvailable": "Not part of the demo: this needs a hub of your own.",
+  "weatherClear": "Clear",
+  "weatherPartlyCloudy": "Partly cloudy",
+  "weatherCloudy": "Cloudy",
+  "weatherFog": "Fog",
+  "weatherDrizzle": "Drizzle",
+  "weatherRain": "Rain",
+  "weatherSleet": "Freezing rain",
+  "weatherSnow": "Snow",
+  "weatherThunderstorm": "Thunderstorm"
 }

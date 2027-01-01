@@ -283,7 +283,7 @@ class DemoBackend extends http.BaseClient {
           if (r['completed'] != true && r['due_at'] is DateTime && demoDay(r['due_at'] as DateTime, 0) == today)
             {'id': r['id'], 'title': r['title'], 'due': _utc(r['due_at'])},
       ],
-      'weather': null,
+      'weather': const {'temperature': 18.4, 'code': 2}, // °C and WMO code, the app names the rest
       'house': _ok(data.houseStates),
       'birthdays': [for (final b in _birthdays()) if ((b['days_until'] as int) <= 30) b],
       'timetable': {
