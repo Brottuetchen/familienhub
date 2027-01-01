@@ -333,7 +333,7 @@ class GrocyPlugin(Plugin):
 | `title` | required, at most 60 characters |
 | `icon` | a Material icon name from the allow-list below; anything else becomes `extension` |
 | `lines` | at most 6 lines; each `{"text": str, "secondary": str \| None}` (a plain string works as `text`), at most 160 characters each |
-| `image` | optional. A hub-relative path that **must start with `/api/plugins/<your plugin id>/`**, no `..`, no `//`, no encoded dots or slashes, at most 300 characters. It is served by your own router, which already requires a login, and the app loads it with the person's login. Anything else is dropped (the card stays) |
+| `image` | optional. A hub-relative path that **must start with `/api/plugins/<your plugin id>/`**, no `..`, no `//`, no encoded dots or slashes, at most 300 characters. It is served by your own router, which already requires a login, and the app loads it with the person's login. Anything else is dropped (the card stays). The app shows the whole picture in a square frame (at most 360 high), never cropped |
 | `link` | optional, an `https://` address (opens outside the app), at most 500 characters; other schemes are dropped |
 | `page` | optional: the page of your plugin ([plugin pages](#plugin-pages)) that a tap opens inside the app, `"<page id>"` or `{"id": "<page id>", "path": "open/22"}`. Without `page` and `link` the card opens your page if you have exactly one; `False` switches that off. Hubs before 1.1.0 ignore it |
 | `badge` | optional, at most 16 characters |

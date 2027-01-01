@@ -267,6 +267,8 @@ void main() {
     await tester.pumpWidget(_cardApp(b, PluginCard(card: card)));
     await tester.pump();
     await tester.pump();
+    // The whole picture is visible: nothing is cropped
+    expect(tester.widget<Image>(find.byKey(const Key('plugin-card-image')).first).fit, BoxFit.contain);
     await tester.drag(find.byKey(const Key('plugin-card-slides')), const Offset(-400, 0), kind: PointerDeviceKind.mouse);
     await tester.pumpAndSettle();
     expect(find.text('vor 3 Jahren'), findsOneWidget);
@@ -284,6 +286,7 @@ void main() {
     await tester.pump();
     expect(find.byKey(const Key('plugin-card-slides')), findsNothing);
     expect(find.byKey(const Key('plugin-card-image')), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   for (final scale in [1.0, 2.0]) {
