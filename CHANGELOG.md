@@ -5,10 +5,12 @@ All notable changes per release. Versions follow the Git tags (`v1.1.1` → imag
 ## [Unreleased]
 
 ### Added
+- **Kiosk mode for a wall tablet.** *More → Settings → Kiosk mode* shows clock, weather and the cards of "Today" in large, without a menu. It refreshes itself, keeps the screen on and opens again after a restart. Press and hold the clock to leave, with a PIN if you like. With its own guest account nobody changes tasks by accident. See [kiosk mode](docs/kiosk.md).
 - `AI-DECLARATION.md`: how AI was used to build the project.
 
 ### Fixed
 - The weather was fetched but never shown. It now stands below the greeting on "Today" (*Administration → Plugins & access → Weather* sets the place).
+- On the day the clocks go forward, "tomorrow" was called "today".
 
 ## [1.1.1]
 

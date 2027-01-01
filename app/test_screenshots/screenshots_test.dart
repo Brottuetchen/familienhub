@@ -7,6 +7,7 @@ import 'package:familienhub/core/theme/app_theme.dart';
 import 'package:familienhub/l10n/l10n.dart';
 import 'package:familienhub/models/themes.dart';
 import 'package:familienhub/providers/providers.dart';
+import 'package:familienhub/screens/kiosk/kiosk_screen.dart';
 import 'package:familienhub/screens/main_shell.dart';
 import 'package:familienhub/services/session_store.dart';
 import 'package:familienhub/screens/more/appearance_screen.dart';
@@ -15,6 +16,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../test/helpers.dart';
@@ -195,5 +197,22 @@ void main() {
         await expectLater(find.byType(MaterialApp), matchesGoldenFile('../../docs/screenshots/$lang/$name.png'));
       });
     }
+
+    testWidgets('$lang/kiosk', (tester) async {
+      setAppLanguage(lang);
+      tester.view.physicalSize = const Size(1920, 1200); // 10 inch tablet, 1280 × 800 at 1.5×
+      tester.view.devicePixelRatio = 1.5;
+      addTearDown(tester.view.reset);
+      final now = DateTime.now();
+      final b = _demo(lang);
+      final today = jsonDecode(b.routes['GET /api/today']!(http.Request('GET', Uri())).body) as Map<String, dynamic>;
+      b.json('GET', '/api/today', {...today, 'weather': {'temperature': 14.2, 'code': 2}});
+      await tester.pumpWidget(_app(b, AppTheme.fromSpec(_theme('clean-cards')),
+          KioskScreen(now: () => DateTime(now.year, now.month, now.day, 7, 30))));
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(seconds: 5)); // the hint at the bottom is gone
+      await tester.pumpAndSettle();
+      await expectLater(find.byType(MaterialApp), matchesGoldenFile('../../docs/screenshots/$lang/kiosk.png'));
+    });
   }
 }

@@ -19,3 +19,11 @@ void clearStartQuery() {}
 
 /// Server address of the web app incl. a sub-path prefix, e.g. `https://hub.example.org` (web only).
 String? pageBaseUrl() => null;
+
+/// Can the page keep the screen on (Screen Wake Lock)?
+bool get wakeLockSupported => false;
+
+Future<void> keepScreenOn(bool on) async {}
+
+/// Full screen of the page; the browser only allows it during a tap or key press.
+void setFullscreen(bool on) {}

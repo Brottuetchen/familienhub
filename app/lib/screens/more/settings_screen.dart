@@ -5,6 +5,7 @@ import '../../l10n/l10n.dart';
 import '../../providers/providers.dart';
 import '../../services/app_info.dart' show appVersion;
 import '../../widgets/common.dart';
+import '../kiosk/kiosk_settings_screen.dart';
 import 'api_tokens_screen.dart';
 import 'appearance_screen.dart';
 import 'caldav_account_screen.dart';
@@ -71,6 +72,13 @@ class SettingsScreen extends ConsumerWidget {
             title: Text(l10n.appearance),
             subtitle: Text(l10n.appearanceHint),
             onTap: () => open(const AppearanceScreen()),
+          ),
+          ListTile(
+            key: const Key('settings-kiosk'),
+            leading: const Icon(Icons.tablet_android),
+            title: Text(l10n.kioskMode),
+            subtitle: Text(l10n.kioskModeHint),
+            onTap: () => open(const KioskSettingsScreen()),
           ),
           SectionHeader(l10n.settingsGroupAccounts),
           if (canAct && (modules.has('tasks') || modules.has('calendar')))

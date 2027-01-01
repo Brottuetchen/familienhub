@@ -6,18 +6,24 @@ import 'demo/demo_backend.dart';
 import 'demo/demo_frame.dart';
 import 'l10n/l10n.dart';
 import 'main.dart';
+import 'providers/kiosk_provider.dart';
 import 'providers/providers.dart';
 import 'services/api_client.dart';
 import 'services/session_store.dart';
 import 'services/web_platform.dart' as webp;
 
 /// Entry point of the browser demo: the real app on top of an in-memory server with a made-up family.
-/// Built by tool/build_demo.sh and published next to the docs. `?lang=de` or `?lang=en` picks the language.
+/// Built by tool/build_demo.sh and published next to the docs. `?lang=de` or `?lang=en` picks the language,
+/// `?kiosk=1` starts with the wall tablet view.
 Future<void> main() async {
-  final lang = webp.startQuery()['lang'];
+  final query = webp.startQuery();
+  final lang = query['lang'];
   // Settings, caches and the queue stay in memory: the demo leaves nothing behind in the visitor's browser.
   // ignore: invalid_use_of_visible_for_testing_member
-  SharedPreferences.setMockInitialValues({if (appLanguages.containsKey(lang)) languagePrefKey: lang!});
+  SharedPreferences.setMockInitialValues({
+    if (appLanguages.containsKey(lang)) languagePrefKey: lang!,
+    if (query['kiosk'] == '1') KioskNotifier.activeKey: true,
+  });
   await prepareApp();
   runApp(const DemoApp());
 }
