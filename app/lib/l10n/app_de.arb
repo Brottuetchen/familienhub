@@ -2016,5 +2016,14 @@
   "demoBanner": "Demo mit erfundener Familie. Nichts wird gespeichert.",
   "demoRestart": "Neu starten",
   "demoInstall": "Selbst installieren",
-  "demoNotAvailable": "Das geht in der Demo nicht, dafür braucht es einen eigenen Hub."
+  "demoNotAvailable": "Das geht in der Demo nicht, dafür braucht es einen eigenen Hub.",
+  "weatherClear": "Klar",
+  "weatherPartlyCloudy": "Teils bewölkt",
+  "weatherCloudy": "Bewölkt",
+  "weatherFog": "Nebel",
+  "weatherDrizzle": "Nieselregen",
+  "weatherRain": "Regen",
+  "weatherSleet": "Gefrierender Regen",
+  "weatherSnow": "Schnee",
+  "weatherThunderstorm": "Gewitter"
 }

@@ -8,6 +8,7 @@ import '../../models/today.dart';
 import '../../models/today_layout.dart';
 import '../../providers/providers.dart';
 import '../../widgets/common.dart';
+import '../../widgets/weather.dart';
 import '../main_shell.dart';
 import '../more/birthdays_screen.dart';
 import '../timetable/timetable_screen.dart';
@@ -75,6 +76,12 @@ class TodayScreen extends ConsumerWidget {
                     unread: result.data.notificationsUnread,
                     status: ReadStatusIcon(result: result),
                   ),
+                  if (result.data.weather case final weather?)
+                    Padding(
+                      key: const Key('today-weather'),
+                      padding: const EdgeInsets.fromLTRB(20, 0, 20, 4),
+                      child: Align(alignment: Alignment.centerLeft, child: WeatherLine(weather: weather)),
+                    ),
                   if (modules.has('tasks')) const TaskFilterBar(),
                   Padding(padding: const EdgeInsets.all(16), child: body),
                 ],

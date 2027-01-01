@@ -4,6 +4,7 @@ import 'common.dart';
 import 'plugin_card.dart';
 import 'task.dart';
 import 'timetable.dart';
+import 'weather.dart';
 import '../l10n/l10n.dart';
 
 class TodayMeal {
@@ -75,7 +76,7 @@ class TodayData {
   final List<TodayMeal> meals;
   final int shoppingOpen;
   final List<TodayReminder> reminders;
-  final Map<String, dynamic>? weather;
+  final CurrentWeather? weather;
   final int notificationsUnread;
   final SourceResult<TodayHouseState> house;
   final List<Birthday> birthdays;
@@ -111,9 +112,7 @@ class TodayData {
       meals: maps(json['meals']).map(TodayMeal.fromJson).toList(),
       shoppingOpen: parseInt(json['shopping_open']) ?? 0,
       reminders: maps(json['reminders']).map(TodayReminder.fromJson).toList(),
-      weather: json['weather'] is Map<String, dynamic>
-          ? json['weather'] as Map<String, dynamic>
-          : null,
+      weather: CurrentWeather.fromJson(json['weather']),
       notificationsUnread: parseInt(json['notifications_unread']) ?? 0,
       birthdays: maps(json['birthdays']).map(Birthday.fromJson).toList(),
       house: house is Map<String, dynamic>
