@@ -36,6 +36,7 @@ import 'api_exceptions.dart';
 import '../l10n/l10n.dart';
 import 'app_info.dart';
 import 'cache.dart';
+import 'motion_jpeg.dart';
 import 'session_store.dart';
 
 part 'api_today.dart';
@@ -394,6 +395,16 @@ class ApiClientBase {
     if (sessionEpoch != null && sessionEpoch != _epoch) throw UnauthorizedException();
     final streamed = await _http.send(request).timeout(timeout ?? this.timeout);
     return http.Response.fromStream(streamed);
+  }
+
+  /// A GET whose answer does not end by itself (a moving picture). [abort] closes the connection.
+  Future<http.StreamedResponse> _open(String path, Future<void> abort) async {
+    final epoch = _epoch;
+    final request = http.AbortableRequest('GET', await _uri(path), abortTrigger: abort);
+    final token = await store.accessToken();
+    if (token != null) request.headers['Authorization'] = 'Bearer $token';
+    if (epoch != _epoch) throw UnauthorizedException();
+    return _http.send(request).timeout(timeout);
   }
 
   /// http wandelt SocketException (Android) und Fetch-Fehler (Web) in ClientException um.

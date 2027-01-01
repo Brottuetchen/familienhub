@@ -21,11 +21,18 @@ import 'tasks/tasks_screen.dart';
 import 'today/today_screen.dart';
 import '../l10n/l10n.dart';
 
-/// Breite, ab der die Seitenleiste statt der unteren Leiste erscheint (Fold aufgeklappt, Tablet).
+/// From this width on there are two columns (Fold aufgeklappt, Tablet).
 const wideLayoutBreakpoint = 600.0;
 
 bool isWide(BuildContext context) =>
     MediaQuery.sizeOf(context).width >= wideLayoutBreakpoint;
+
+/// The menu stands at the side on a wide screen, but not on a tablet that is held or hung upright: there it is at
+/// the bottom, like on a phone. An almost square screen (an unfolded phone, a window) keeps it at the side.
+bool menuAtSide(BuildContext context) {
+  final size = MediaQuery.sizeOf(context);
+  return size.width >= wideLayoutBreakpoint && size.height < size.width * 1.2;
+}
 
 class MainShell extends ConsumerStatefulWidget {
   /// In Tests aus, damit kein Firebase angefasst wird.
@@ -134,7 +141,7 @@ class _MainShellState extends ConsumerState<MainShell> {
     final index = destinations.indexWhere((d) => d.$1 == tab);
     void select(int i) => ref.read(tabProvider.notifier).state = destinations[i].$1;
 
-    if (isWide(context)) {
+    if (menuAtSide(context)) {
       return Scaffold(
         body: SafeArea(
           child: Row(

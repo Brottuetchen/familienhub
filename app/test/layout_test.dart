@@ -7,8 +7,8 @@ import 'helpers.dart';
 void main() {
   setUp(setUpTestEnv);
 
-  Future<void> pumpShell(WidgetTester tester, double width) async {
-    await setScreenSize(tester, Size(width, 900));
+  Future<void> pumpShell(WidgetTester tester, double width, {double height = 900}) async {
+    await setScreenSize(tester, Size(width, height));
     final backend = FakeBackend();
     addDefaults(backend);
     await tester.pumpWidget(appWith(backend.api(), const MainShell(startPush: false)));
@@ -16,7 +16,7 @@ void main() {
   }
 
   testWidgets('uses navigation rail at 700dp', (tester) async {
-    await pumpShell(tester, 700);
+    await pumpShell(tester, 700, height: 700);
     expect(find.byType(NavigationRail), findsOneWidget);
     expect(find.byType(NavigationBar), findsNothing);
     final rail = tester.widget<NavigationRail>(find.byType(NavigationRail));

@@ -16,6 +16,7 @@ import '../stars/stars_screen.dart';
 import 'house_controls.dart';
 import 'plugin_card.dart';
 import 'today_lines.dart';
+import 'today_refresh.dart';
 import 'today_widgets.dart';
 import '../../l10n/l10n.dart';
 
@@ -30,7 +31,7 @@ class TodayScreen extends ConsumerWidget {
     Future<void> refresh() => ref.read(todayProvider.notifier).refresh();
 
     return Scaffold(
-      body: SafeArea(
+      body: TodayAutoRefresh(child: SafeArea(
         bottom: false,
         child: HubRefresh(
           onRefresh: refresh,
@@ -62,7 +63,7 @@ class TodayScreen extends ConsumerWidget {
               ];
               Widget body;
               if (isWide(context)) {
-                body = _TwoColumns(children: _accented([for (final (w, _) in shown) w]));
+                body = _columns([for (final (w, _) in shown) w]);
               } else if (halves.isNotEmpty) {
                 body = _bento(shown);
               } else {
@@ -90,12 +91,34 @@ class TodayScreen extends ConsumerWidget {
             },
           ),
         ),
-      ),
+      )),
     );
   }
 
   static List<Widget> _accented(List<Widget> cards) =>
       [for (final (i, c) in cards.indexed) SectionAccentScope(index: i, child: c)];
+
+  /// Two columns; a card that wants the full width ([PluginCardData.wide]) stands across both.
+  static Widget _columns(List<Widget> cards) {
+    final rows = <Widget>[];
+    var pair = <Widget>[];
+    void close() {
+      if (pair.isNotEmpty) rows.add(_TwoColumns(children: pair));
+      pair = [];
+    }
+
+    for (final (i, card) in cards.indexed) {
+      final shown = SectionAccentScope(index: i, child: card);
+      if (card is PluginCard && card.card.wide) {
+        close();
+        rows.add(Padding(padding: const EdgeInsets.only(bottom: 12), child: shown));
+      } else {
+        pair.add(shown);
+      }
+    }
+    close();
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: rows);
+  }
 
   /// Tile layout (Clean Cards): full-width cards; two neighbouring half cards sit side by side.
   static Widget _bento(List<(Widget, bool)> cards) {

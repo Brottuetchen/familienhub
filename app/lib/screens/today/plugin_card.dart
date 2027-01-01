@@ -10,6 +10,7 @@ import '../../models/plugin_card.dart';
 import '../../providers/providers.dart';
 import '../../widgets/common.dart';
 import '../more/plugin_pages.dart';
+import 'live_picture.dart';
 
 /// A card an installed plugin adds to "Today": title, icon, a few lines, an optional picture and badge, and an
 /// optional target: a page of the plugin (inside the app) or a link (outside). The server has already validated and shortened all of it.
@@ -44,7 +45,9 @@ class PluginCard extends ConsumerWidget {
       onTap: page != null
           ? () => openPluginPage(context, ref, card.plugin, page.id, path: page.path)
           : (link == null ? null : () => _open(link)),
-      trailing: card.badge == null
+      trailing: card.switchOn != null
+          ? _CardSwitch(card: card)
+          : card.badge == null
           ? (page != null
               ? Icon(Icons.chevron_right, size: 20, color: theme.colorScheme.onSurfaceVariant)
               : (link == null ? null : Icon(Icons.open_in_new, size: 18, color: theme.colorScheme.onSurfaceVariant)))
@@ -68,12 +71,17 @@ class PluginCard extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (slides.isNotEmpty)
+          if (card.live)
+            Padding(
+              padding: EdgeInsets.only(bottom: card.lines.isEmpty ? 0 : 8),
+              child: LivePicture(plugin: card.plugin, card: card.id, label: card.title),
+            )
+          else if (slides.isNotEmpty)
             Padding(
               padding: EdgeInsets.only(bottom: card.lines.isEmpty ? 0 : 8),
               child: _PluginCardSlides(slides: slides, label: card.title, open: _open),
             ),
-          if (image != null)
+          if (image != null && !card.live)
             Padding(
               padding: EdgeInsets.only(bottom: card.lines.isEmpty ? 0 : 8),
               child: _PluginCardImage(path: image, label: card.title),
@@ -89,7 +97,7 @@ class PluginCard extends ConsumerWidget {
                 ],
               ),
             ),
-          if (card.lines.isEmpty && image == null && slides.isEmpty) Text(l10n.pluginCardEmpty, style: muted),
+          if (card.lines.isEmpty && image == null && slides.isEmpty && !card.live) Text(l10n.pluginCardEmpty, style: muted),
           if (link != null)
             Padding(
               padding: const EdgeInsets.only(top: 6),
@@ -99,6 +107,61 @@ class PluginCard extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// The switch in a card's title. It shows the wanted position at once and the plugin's answer afterwards.
+class _CardSwitch extends ConsumerStatefulWidget {
+  final PluginCardData card;
+  const _CardSwitch({required this.card});
+
+  @override
+  ConsumerState<_CardSwitch> createState() => _CardSwitchState();
+}
+
+class _CardSwitchState extends ConsumerState<_CardSwitch> {
+  bool? _wanted; // on its way
+
+  Future<void> _move(bool on) async {
+    final card = widget.card;
+    if (!on && card.confirmOff != null) {
+      final sure = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: Text(card.title),
+          content: Text(card.confirmOff!),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(context, false), child: Text(l10n.cancel)),
+            FilledButton(
+              key: const Key('card-switch-off'),
+              onPressed: () => Navigator.pop(context, true),
+              child: Text(l10n.cardSwitchOff),
+            ),
+          ],
+        ),
+      );
+      if (sure != true || !mounted) return;
+    }
+    setState(() => _wanted = on);
+    try {
+      final cards = await ref.read(apiClientProvider).switchPluginCard(card.plugin, card.id, on);
+      if (mounted) ref.read(todayProvider.notifier).patch((t) => t.withPluginCards(card.plugin, cards));
+    } catch (e) {
+      if (mounted) showError(context, e);
+    } finally {
+      if (mounted) setState(() => _wanted = null);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+        label: widget.card.title,
+        child: Switch(
+          key: Key('card-switch-${widget.card.key}'),
+          materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          value: _wanted ?? widget.card.switchOn!,
+          onChanged: _wanted == null ? _move : null,
+        ),
+      );
 }
 
 Uri? _httpsUri(String? value) {

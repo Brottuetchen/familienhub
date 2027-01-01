@@ -122,4 +122,17 @@ class TodayData {
       pluginCards: PluginCardData.listFromJson(json['plugin_cards']),
     );
   }
+
+  /// The same day with the cards of one plugin read anew; they stay where its first card was.
+  TodayData withPluginCards(String plugin, List<PluginCardData> cards) {
+    final at = pluginCards.indexWhere((c) => c.plugin == plugin);
+    final others = [for (final c in pluginCards) if (c.plugin != plugin) c];
+    final before = at < 0 ? others.length : pluginCards.take(at).length;
+    return TodayData(
+      date: date, events: events, tasks: tasks, meals: meals, shoppingOpen: shoppingOpen, reminders: reminders,
+      weather: weather, notificationsUnread: notificationsUnread, house: house, birthdays: birthdays,
+      timetable: timetable,
+      pluginCards: [...others.take(before), ...cards, ...others.skip(before)],
+    );
+  }
 }

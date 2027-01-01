@@ -80,6 +80,14 @@ class CachedRead<T> extends StateNotifier<AsyncValue<ApiResult<T>>> {
     }
   }
 
+  /// Puts something that was read on its own into the shown data; its age and status stay.
+  void patch(T Function(T data) change) {
+    final shown = state.valueOrNull;
+    if (!mounted || shown == null) return;
+    state = AsyncData(ApiResult(change(shown.data), fromCache: shown.fromCache, cachedAt: shown.cachedAt,
+        refreshing: shown.refreshing, offline: shown.offline, refreshError: shown.refreshError));
+  }
+
   void _error(Object error, StackTrace stack) {
     if (!mounted) return;
     final previous = state.valueOrNull;

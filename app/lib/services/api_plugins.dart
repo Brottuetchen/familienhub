@@ -25,4 +25,46 @@ mixin PluginUserApi on ApiClientBase {
     final base = await store.baseUrl() ?? '';
     return Uri.parse('$base${json['url']}');
   }
+
+  static String _cardPath(String plugin, [String? card]) =>
+      '/api/plugin-cards/${Uri.encodeComponent(plugin)}${card == null ? '' : '/${Uri.encodeComponent(card)}'}';
+
+  /// The Today cards of one plugin as they are now.
+  Future<List<PluginCardData>> pluginCards(String plugin) async =>
+      PluginCardData.listFromJson((await _send('GET', _cardPath(plugin)) as Map<String, dynamic>)['items']);
+
+  /// Moves the switch of a card. Returns the plugin's cards afterwards.
+  Future<List<PluginCardData>> switchPluginCard(String plugin, String card, bool on) async =>
+      PluginCardData.listFromJson((await _send('POST', '${_cardPath(plugin, card)}/switch', body: {'on': on})
+          as Map<String, dynamic>)['items']);
+
+  /// The pictures of a card's camera, one JPEG after the other, until the listener leaves. It ends or fails when the
+  /// connection does; connecting again is up to the listener.
+  Stream<Uint8List> pluginCardLive(String plugin, String card) {
+    final left = Completer<void>();
+    StreamSubscription<Uint8List>? frames;
+    late final StreamController<Uint8List> out;
+    Future<void> connect() async {
+      try {
+        final res = await _open('${_cardPath(plugin, card)}/live', left.future);
+        if (res.statusCode == 401) await _send('GET', _cardPath(plugin)); // renews the session for the next attempt
+        if (res.statusCode != 200) throw ApiException(res.statusCode, '');
+        if (left.isCompleted) return;
+        frames = jpegFrames(res.stream).listen(out.add, onError: out.addError, onDone: out.close);
+      } catch (e, s) {
+        if (left.isCompleted) return;
+        out.addError(e, s);
+        await out.close();
+      }
+    }
+
+    out = StreamController(
+      onListen: connect,
+      onCancel: () {
+        left.complete(); // closes the connection even if no picture comes any more
+        frames?.cancel().ignore();
+      },
+    );
+    return out.stream;
+  }
 }

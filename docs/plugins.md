@@ -297,6 +297,8 @@ Besides endpoints and capabilities, a plugin can hook into the hub. Every hook i
 | `async test_settings(values) -> dict` | "Test connection" with values that are not saved yet | install and settings screens | 15 s | [Credentials and test](#credentials-and-connection-test) |
 | `personal_settings` + `async test_personal_settings(user, values) -> dict` | Settings per person, with an optional test | *More → Settings → My connections* | 15 s | [Personal settings](#personal-settings) |
 | `pages` + `async page(user, page_id, path) -> (content_type, bytes) \| None` | A page (HTML, JS, images, media) the app opens in the browser | when a person opens the page or one of its files | 20 s | [Plugin pages](#plugin-pages) |
+| `async card_switch(user, card_id, on, db) -> dict` | The switch in a Today card | when a person moves it | 15 s | [Cards that do something](#cards-that-do-something) |
+| `async card_live(user, card_id) -> Live \| None` | The moving picture of a Today card | when the card is shown | 20 s | [Cards that do something](#cards-that-do-something) |
 | Calendar events from plugins | Plugin events in the family calendar | – | – | see [Calendar plugins](#calendar-plugins) |
 | Data sources: `shopping_connector`, `recipe_search` / `recipe`, `timetable`, `proxy_image` | Plugin data for shopping, recipes and timetable; images from internal servers | – | – | see [Data sources](#data-sources) |
 
@@ -338,10 +340,43 @@ class GrocyPlugin(Plugin):
 | `page` | optional: the page of your plugin ([plugin pages](#plugin-pages)) that a tap opens inside the app, `"<page id>"` or `{"id": "<page id>", "path": "open/22"}`. Without `page` and `link` the card opens your page if you have exactly one; `False` switches that off. Hubs before 1.1.0 ignore it |
 | `badge` | optional, at most 16 characters |
 | `slides` | optional, for several pictures in **one** card (e.g. photos of the day): a list of at most 10 `{"image": str, "caption": str, "secondary": str, "link": str}`. `image` follows the rules of `image` above (slides without a valid one are dropped), `caption`/`secondary` at most 160 characters, `link` like `link`. With two or more slides the app shows one swipeable card with dots instead of `image`; tapping a picture opens its own link. Also set `image` to the first picture so older hubs still show one |
+| `switch` | optional: `{"on": bool, "confirm_off": str \| None}`, a switch in the card's title. `confirm_off` is asked before it goes off. Needs `card_switch`, see [below](#cards-that-do-something) |
+| `live` | optional, `True` shows a moving picture instead of `image`. Needs `card_live` |
+| `wide` | optional, `True` puts the card across both columns on a wide screen |
+| `refresh` | optional, seconds (5 to 3600): while "Today" is open the app reads this plugin's cards again this often. Everything else on "Today" is read again every 5 minutes |
 
 At most 5 cards per plugin. Allowed icons: `extension info event schedule check_circle shopping_cart restaurant home school sports_soccer local_shipping cloud wb_sunny notifications favorite star book movie music_note directions_car directions_bus pets build eco water_drop bolt lock payments medication cake child_care fitness_center local_laundry_service delete_outline wifi thermostat photo celebration sync warning` (list in `backend/app/plugins/hooks.py`, `CARD_ICONS`).
 
 The hub puts the validated cards into `GET /api/today` as `plugin_cards` (each with `key`, `plugin`, `plugin_name` and the fields above). In the customisable Today layout every card has the id `plugin:<plugin id>:<card id>`. The layout accepts these ids only for active plugins; a card of a plugin that is switched off disappears from the stored layout. New cards appear at the end, visible, until the person hides, moves or resizes them like any other card. The card is shown with its title (and *From the plugin …*) in the layout editor.
+
+### Cards that do something
+
+A card can carry a switch and show a camera. The app knows nothing about your server: it asks the hub, the hub asks the plugin.
+
+```python
+from app.plugins import Live, Plugin
+
+
+class DoorPlugin(Plugin):
+    async def today_cards(self, user, db):
+        on = await self._is_on()
+        card = {"id": "door", "title": "Door camera", "live": on, "wide": on, "refresh": 10,
+                "lines": [] if on else ["Off"]}
+        if user.is_admin or user.role == "partner":     # who may not switch gets no switch
+            card["switch"] = {"on": on, "confirm_off": "Switch the camera off?"}
+        return [card]
+
+    async def card_switch(self, user, card_id, on, db):
+        return {"ok": await self._turn(on), "message": "The camera does not answer"}   # message: only shown if not ok
+
+    async def card_live(self, user, card_id):
+        return Live("http://camera.internal/mjpeg", {"Authorization": "Basic …"})
+```
+
+- **Rights:** before the hub calls `card_switch` or `card_live` it asks `today_cards` again. A person whose card shows no switch (or no picture) right now gets a 404. So decide there who may do what.
+- **After switching** the hub answers with the plugin's new cards, so return the new state from `today_cards` right away.
+- **Picture:** the address must answer with motion JPEG (`multipart/x-mixed-replace`), which many cameras, [go2rtc](https://github.com/AlexxIT/go2rtc) (`/api/stream.mjpeg`) and Home Assistant (`/api/camera_proxy_stream/<entity>`) offer. Redirects are not followed. The hub passes the pictures on; address and headers never reach the app.
+- **While it runs:** the app connects only while the card can be seen, and again after a break. It writes *LIVE* on the picture only while new pictures arrive. The hub ends each connection after 30 minutes and allows 20 at once.
 
 ### Push notifications from plugins
 
