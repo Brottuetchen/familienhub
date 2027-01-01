@@ -193,6 +193,12 @@ void main() {
     await tester.pump(LivePicture.retryAfter);
     await tester.pump();
     expect(live.cameras, hasLength(3));
+    // a sleeping camera gets more time for its first picture
+    await tester.pump(LivePicture.stale * 2);
+    expect(live.cameras, hasLength(3));
+    await tester.pump(LivePicture.firstPicture);
+    await tester.pump(LivePicture.retryAfter);
+    expect(live.cameras, hasLength(4));
   });
 
   testWidgets('the camera rests below another page and in the background', (tester) async {

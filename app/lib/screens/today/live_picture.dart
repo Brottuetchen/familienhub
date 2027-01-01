@@ -18,8 +18,10 @@ class LivePicture extends ConsumerStatefulWidget {
   final String label;
   const LivePicture({super.key, required this.plugin, required this.card, required this.label});
 
-  /// Without a new picture for this long the connection counts as broken.
+  /// Without a new picture for this long the connection counts as broken. The first one may take longer: a camera
+  /// that was asleep starts its stream only now.
   static const stale = Duration(seconds: 6);
+  static const firstPicture = Duration(seconds: 20);
   static const retryAfter = Duration(seconds: 3);
 
   @override
@@ -75,7 +77,7 @@ class _LivePictureState extends ConsumerState<LivePicture> with WidgetsBindingOb
   }
 
   void _start() {
-    _watch();
+    _watch(LivePicture.firstPicture);
     _frames = ref.read(apiClientProvider).pluginCardLive(widget.plugin, widget.card).listen(
           _arrived,
           onError: (Object _) => _broken(),
@@ -94,9 +96,9 @@ class _LivePictureState extends ConsumerState<LivePicture> with WidgetsBindingOb
     _live = false;
   }
 
-  void _watch() {
+  void _watch(Duration patience) {
     _watchdog?.cancel();
-    _watchdog = Timer(LivePicture.stale, _broken);
+    _watchdog = Timer(patience, _broken);
   }
 
   void _broken() {
@@ -110,7 +112,7 @@ class _LivePictureState extends ConsumerState<LivePicture> with WidgetsBindingOb
   }
 
   void _arrived(Uint8List jpeg) {
-    _watch();
+    _watch(LivePicture.stale);
     _next = jpeg;
     if (!_decoding) _decode().ignore();
   }
