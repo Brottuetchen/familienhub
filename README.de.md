@@ -156,6 +156,8 @@ Die Quelle jedes Bereichs wählt der Admin im Einrichtungs-Assistenten oder unte
 
 Familienhub **1.1.1** ist das aktuelle stabile Release und wird seit Oktober 2026 täglich vom ersten Haushalt genutzt. Rechnet mit Ecken und Kanten; Issues und Ideen sind willkommen. Was sich geändert hat: [Changelog](CHANGELOG.md) (englisch).
 
+Der größte Teil des Codes ist mit KI-Unterstützung (Claude Code) entstanden; was gebaut wird, entscheidet der Betreiber des Projekts, der die App selbst täglich nutzt. Einzelheiten: [KI-Erklärung](AI-DECLARATION.md) (englisch).
+
 ## Unterstützen
 
 Familienhub ist kostenlos und entsteht in der Freizeit. Für echte native Apps braucht das Projekt eine Apple-Entwicklerlizenz (99 €/Jahr, für TestFlight, den App Store und Widgets auf dem iPhone, siehe [#9](https://github.com/Brottuetchen/familienhub/issues/9)) und einmalig ein Google-Play-Entwicklerkonto (rund 25 €). Daraus ergibt sich ein Jahresziel von **150 €**. Wenn der Hub eurer Familie hilft, freuen wir uns über jede Unterstützung.

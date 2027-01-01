@@ -156,6 +156,8 @@ Admins choose the source of each area in the setup wizard or under *Administrati
 
 Familienhub **1.1.1** is the current stable release. It has been used daily by its first household since October 2026. Expect rough edges; issues and ideas are welcome. What changed: [changelog](CHANGELOG.md).
 
+Most of the code was written with AI assistance (Claude Code); the maintainer decides what gets built and uses it every day. Details: [AI declaration](AI-DECLARATION.md).
+
 ## Support
 
 Familienhub is free and built in spare time. To ship real native apps, the project needs an Apple Developer licence (99 €/year, for TestFlight, the App Store and iPhone widgets, see [#9](https://github.com/Brottuetchen/familienhub/issues/9)) and a one-time Google Play developer account (about 25 €). That makes an annual goal of **150 €**. If the hub helps your family, every bit of support helps.
