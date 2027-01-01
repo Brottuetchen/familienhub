@@ -1,8 +1,25 @@
 {
   "@@locale": "en",
   "languageName": "English",
+  "@languageName": {
+    "description": "Name of this language in its own language, shown in the language picker"
+  },
   "pendingRejected": "{count, plural, =1{1 change rejected} other{{count} changes rejected}}",
+  "@pendingRejected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pendingWaiting": "{count, plural, =1{1 change waiting for network} other{{count} changes waiting for network}}",
+  "@pendingWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "oidcUnknownUser": "Your Authentik account is not enabled in Familienhub. The email address must match a hub account.",
   "oidcDisabled": "Your Familienhub account is disabled.",
   "oidcCancelled": "Sign-in cancelled.",
@@ -22,6 +39,11 @@
   "install": "Install",
   "themeRemoveQuestion": "Remove theme?",
   "themeRemoveHint": "Nobody will be able to choose “{name}” afterwards.",
+  "@themeRemoveHint": {
+    "placeholders": {
+      "name": {}
+    }
+  },
   "remove": "Remove",
   "appearance": "Appearance",
   "fromGithub": "From GitHub",
@@ -40,6 +62,11 @@
   "moreProfileHint": "Profile, picture and colour",
   "notifications": "Notifications",
   "unreadCount": "{unread} new",
+  "@unreadCount": {
+    "placeholders": {
+      "unread": {}
+    }
+  },
   "notificationsHistory": "History of all notifications",
   "reminders": "Reminders",
   "documents": "Documents",
@@ -65,17 +92,66 @@
   "logout": "Sign out",
   "logoutQuestion": "Sign out?",
   "logoutPendingWarning": "{count} offline changes have not been sent yet and will be lost when you sign out.",
+  "@logoutPendingWarning": {
+    "placeholders": {
+      "count": {}
+    }
+  },
   "loading": "Loading",
   "patternDayMonthTime": "MM/dd HH:mm",
+  "@patternDayMonthTime": {
+    "description": "Date pattern (Unicode/ICU letters, not text): day, month and time. Use the order and separators of your language."
+  },
   "asOf": ", as of {at}",
+  "@asOf": {
+    "placeholders": {
+      "at": {}
+    }
+  },
   "offlineStatus": "Offline{stand}",
+  "@offlineStatus": {
+    "placeholders": {
+      "stand": {}
+    }
+  },
   "refreshFailed": "Refresh failed{stand} – {error}",
+  "@refreshFailed": {
+    "placeholders": {
+      "stand": {},
+      "error": {}
+    }
+  },
   "refreshing": "Refreshing{stand}",
+  "@refreshing": {
+    "placeholders": {
+      "stand": {}
+    }
+  },
   "upToDate": "Up to date{stand}",
+  "@upToDate": {
+    "placeholders": {
+      "stand": {}
+    }
+  },
   "sourceNotConfigured": "{source} is not set up yet",
+  "@sourceNotConfigured": {
+    "placeholders": {
+      "source": {}
+    }
+  },
   "sourceUnavailable": "{source} is currently unreachable",
+  "@sourceUnavailable": {
+    "placeholders": {
+      "source": {}
+    }
+  },
   "retry": "Try again",
   "unexpectedError": "Unexpected error: {error}",
+  "@unexpectedError": {
+    "placeholders": {
+      "error": {}
+    }
+  },
   "savedOffline": "Saved offline – will be sent once the hub is reachable",
   "today": "Today",
   "tomorrow": "Tomorrow",
@@ -84,12 +160,27 @@
   "notSentYet": "Not sent yet",
   "pendingExplain": "Will be sent automatically once the hub is reachable. These changes are lost when you sign out.",
   "rejectedReason": "Rejected: {conflict}",
+  "@rejectedReason": {
+    "placeholders": {
+      "conflict": {}
+    }
+  },
   "savedAt": "saved {time}",
+  "@savedAt": {
+    "placeholders": {
+      "time": {}
+    }
+  },
   "hide": "Hide",
   "discard": "Discard",
   "sendNow": "Send now",
   "pleaseSignInAgain": "Please sign in again",
   "listNotShared": "The list “{listName}” is not shared with you",
+  "@listNotShared": {
+    "placeholders": {
+      "listName": {}
+    }
+  },
   "nextcloudFirst": "Please add your account under More → Settings → CalDAV account first",
   "noConnectionNotSaved": "No connection to the server – change not saved",
   "nativeStateStale": "Change confirmed, but the native state could not be refreshed. Please reload; do not repeat.",
@@ -131,23 +222,73 @@
   "done": "Done",
   "delete": "Delete",
   "doneCount": "Completed ({count})",
+  "@doneCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
   "completeTitle": "Complete “{title}”",
+  "@completeTitle": {
+    "placeholders": {
+      "title": {}
+    }
+  },
   "waitingForNetwork": "Waiting for network",
   "noOpenTasks": "No open tasks",
   "nothingAssignedToYou": "Nobody has assigned you anything",
   "youAssignedNothing": "You haven't assigned anything to anyone",
   "noFamilyTasks": "No family tasks",
   "fromName": "from {name}",
+  "@fromName": {
+    "placeholders": {
+      "name": {}
+    }
+  },
   "forName": "for {name}",
+  "@forName": {
+    "placeholders": {
+      "name": {}
+    }
+  },
   "deleteTaskQuestion": "Delete task?",
   "deletedPermanently": "“{title}” will be deleted permanently.",
+  "@deletedPermanently": {
+    "placeholders": {
+      "title": {}
+    }
+  },
   "close": "Close",
   "editTask": "Edit task",
   "dueLabel": "Due: {due}",
+  "@dueLabel": {
+    "placeholders": {
+      "due": {}
+    }
+  },
   "forLabel": "For: {name}",
+  "@forLabel": {
+    "placeholders": {
+      "name": {}
+    }
+  },
   "fromLabel": "From: {name}",
+  "@fromLabel": {
+    "placeholders": {
+      "name": {}
+    }
+  },
   "listLabel": "List: {listName}",
+  "@listLabel": {
+    "placeholders": {
+      "listName": {}
+    }
+  },
   "rotationLabel": "Rotation: {people}",
+  "@rotationLabel": {
+    "placeholders": {
+      "people": {}
+    }
+  },
   "rotationExplain": "After completion the next occurrence moves to the next person.",
   "rotationNeedsPerson": "Please choose at least one person for the rotation",
   "me": "Me",
@@ -173,7 +314,17 @@
   "apiKeyChangeOnly": "API key (enter only to change)",
   "checkSaveAccount": "Check and save your account",
   "serverLabel": "Server: {url}",
+  "@serverLabel": {
+    "placeholders": {
+      "url": {}
+    }
+  },
   "accountLabel": "Account: {account}",
+  "@accountLabel": {
+    "placeholders": {
+      "account": {}
+    }
+  },
   "nativeWritesEnabled": "Native write actions enabled",
   "readModeHint": "Read mode: the operator must enable the verified single-writer handover.",
   "unclearResult": "Unclear result: check in the source system. No automatic retry or rollback.",
@@ -185,6 +336,11 @@
   "reopen": "Reopen",
   "complete": "Complete",
   "reopenTitle": "Reopen “{title}”",
+  "@reopenTitle": {
+    "placeholders": {
+      "title": {}
+    }
+  },
   "nativeTasksUnreadable": "Native tasks could not be read",
   "nativeTaskNotFound": "Native task not found after refresh.",
   "deleteNativeQuestion": "Delete native task permanently?",
@@ -245,7 +401,21 @@
   "reloadFromHabitica": "Reload from Habitica",
   "deleteInHabitica": "Delete task in Habitica",
   "shoppingOpenCount": "{count, plural, =0{Shopping list is empty} =1{1 item open} other{{count} items open}}",
+  "@shoppingOpenCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "eventsCountLabel": "{count, plural, =1{event} other{events}}",
+  "@eventsCountLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "goodMorning": "Good morning",
   "hello": "Hello",
   "goodEvening": "Good evening",
@@ -257,9 +427,19 @@
   "nothingPlannedToday": "Nothing planned for today",
   "shoppingList": "Shopping list",
   "unreadNotifications": "{unread} new notifications",
+  "@unreadNotifications": {
+    "placeholders": {
+      "unread": {}
+    }
+  },
   "mine": "Mine",
   "forMe": "For me",
   "moreCount": "+ {count} more",
+  "@moreCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
   "addEllipsis": "Add…",
   "houseControlsUnavailable": "House controls unavailable. Please refresh.",
   "house": "House",
@@ -270,39 +450,98 @@
   "script": "Script",
   "brightness": "Brightness",
   "brightnessOf": "{name}: brightness {value} of 255",
+  "@brightnessOf": {
+    "placeholders": {
+      "name": {},
+      "value": {}
+    }
+  },
   "item": "Item",
   "noPlanIngredients": "No ingredients from the weekly plan",
   "nothingOnList": "Nothing on the list",
   "removedTitle": "“{title}” removed",
+  "@removedTitle": {
+    "placeholders": {
+      "title": {}
+    }
+  },
   "add": "Add",
   "ownDish": "Own dish",
   "recipeFromCookidoo": "Recipe from Cookidoo",
   "mealOn": "Meal on {day}",
+  "@mealOn": {
+    "placeholders": {
+      "day": {}
+    }
+  },
   "dish": "Dish",
   "deleteEntryQuestion": "Delete entry?",
   "removeFromPlanHint": "Remove “{title}” from the plan.",
+  "@removeFromPlanHint": {
+    "placeholders": {
+      "title": {}
+    }
+  },
   "ingredientsOnCookidooList": "{n} ingredients on the Cookidoo shopping list",
+  "@ingredientsOnCookidooList": {
+    "placeholders": {
+      "n": {}
+    }
+  },
   "ingredientsNext7Days": "Add the week’s ingredients to the shopping list",
   "previousWeek": "Previous week",
   "thisWeekRange": "This week · {range}",
+  "@thisWeekRange": {
+    "placeholders": {
+      "range": {}
+    }
+  },
   "weekNumberRange": "Week {week} · {range}",
+  "@weekNumberRange": {
+    "placeholders": {
+      "week": {},
+      "range": {}
+    }
+  },
   "nextWeek": "Next week",
   "minutesShort": "{minutes} min",
+  "@minutesShort": {
+    "placeholders": {
+      "minutes": {}
+    }
+  },
   "openInCookidoo": "Open in Cookidoo",
   "recipeActions": "Recipe actions",
   "ingredientsToList": "Add ingredients to the shopping list",
   "removeFromPlan": "Remove from plan",
   "addMeal": "Add meal",
   "recipeFor": "Recipe for {day}",
+  "@recipeFor": {
+    "placeholders": {
+      "day": {}
+    }
+  },
   "searchCookidoo": "Search recipe in Cookidoo",
   "min3Letters": "Enter at least 3 letters",
   "nothingFound": "Nothing found",
   "event": "Event",
   "noEvents30": "No events in the next 30 days",
   "durationMinutes": "{minutes} min",
+  "@durationMinutes": {
+    "placeholders": {
+      "minutes": {}
+    }
+  },
   "newEvent": "New event",
   "allDay": "All day",
   "testSentCount": "{count, plural, =1{Test sent to 1 device} other{Test sent to {count} devices}}",
+  "@testSentCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "firebaseNotSetUp": "Firebase not set up",
   "seerrUnavailable": "Seerr currently unreachable",
   "paperlessUser": "Paperless user",
@@ -339,6 +578,11 @@
   "whatFor": "What for?",
   "egVoiceAssistant": "e.g. voice assistant",
   "keyFor": "Key for “{name}”",
+  "@keyFor": {
+    "placeholders": {
+      "name": {}
+    }
+  },
   "tokenShownOnce": "Shown only now. Enter it in the assistant’s Familienhub connection.",
   "tokenNotReturned": "The access was created but the key did not arrive. Please revoke it and create a new one.",
   "copy": "Copy",
@@ -347,6 +591,11 @@
   "assistantAccessExplain": "With an access key, a voice assistant can for example read and create your tasks, shopping and events – always only as you. You can revoke it at any time.",
   "noAccessYet": "No access created yet",
   "lastUsed": "last used {time}",
+  "@lastUsed": {
+    "placeholders": {
+      "time": {}
+    }
+  },
   "neverUsed": "never used",
   "revoke": "Revoke",
   "imageUnreadable": "Image could not be read",
@@ -354,12 +603,23 @@
   "rotate": "Rotate",
   "cropHint": "Pinch to zoom, drag with one finger",
   "requestedKindTitle": "{kind} “{title}” requested",
+  "@requestedKindTitle": {
+    "placeholders": {
+      "kind": {},
+      "title": {}
+    }
+  },
   "titleOrAuthor": "Title or author",
   "min3Chars": "At least 3 characters",
   "searchWithEnter": "Press Enter to search",
   "clear": "Clear",
   "search": "Search",
   "nothingFoundAs": "Nothing found as {kind}",
+  "@nothingFoundAs": {
+    "placeholders": {
+      "kind": {}
+    }
+  },
   "alreadyRequested": "Already requested",
   "request": "Request",
   "myRequests": "My requests",
@@ -373,6 +633,11 @@
   "appPassword": "App password",
   "savedReenterToChange": "Saved. Enter again to change.",
   "reminderCreatedOn": "Reminder created for {date}",
+  "@reminderCreatedOn": {
+    "placeholders": {
+      "date": {}
+    }
+  },
   "reminderExists": "Reminder already exists",
   "disconnectPaperless": "Disconnect Paperless",
   "paperlessNotSetUp": "Paperless is not set up",
@@ -380,10 +645,20 @@
   "clearSearch": "Clear search",
   "newest": "Newest",
   "hitsCount": "{count} results",
+  "@hitsCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
   "noDocuments": "No documents",
   "deadlines": "Deadlines",
   "remind": "Remind",
   "connectedAs": "Connected as {name}",
+  "@connectedAs": {
+    "placeholders": {
+      "name": {}
+    }
+  },
   "paperlessTokenInvalid": "Your Paperless access is no longer valid",
   "connectPaperless": "Connect Paperless",
   "paperlessExplain": "The hub only shows what you can see in Paperless yourself. For that you need your own API token:\n1. Open Paperless in the browser\n2. Top right, click your name → “My Profile”\n3. Generate or copy the “API token” and paste it here",
@@ -398,10 +673,23 @@
   "area": "Area",
   "yourFeedback": "Your feedback",
   "feedbackIncludes": "App version ({appVersion}) and platform ({appPlatform}) are included.",
+  "@feedbackIncludes": {
+    "placeholders": {
+      "appVersion": {},
+      "appPlatform": {}
+    }
+  },
   "toFamilyAdmins": "To the family administrators",
   "toDevelopers": "To the developers (GitHub)",
   "githubIssueHint": "Opens a pre-filled GitHub issue; submit it with your own GitHub account.",
   "requestedKindTitleStatus": "{kind} “{title}” requested · {status}",
+  "@requestedKindTitleStatus": {
+    "placeholders": {
+      "kind": {},
+      "title": {},
+      "status": {}
+    }
+  },
   "all": "All",
   "movies": "Movies",
   "shows": "Shows",
@@ -415,13 +703,33 @@
   "notificationSettings": "Notification settings",
   "enablePushHere": "Enable notifications on this device",
   "pushOffHere": "Push on this device is off: {reason}.",
+  "@pushOffHere": {
+    "placeholders": {
+      "reason": {}
+    }
+  },
   "quietHours": "Quiet hours",
   "quietHoursOff": "Quiet hours off",
   "fromTime": "From {time}",
+  "@fromTime": {
+    "placeholders": {
+      "time": {}
+    }
+  },
   "untilTime": "Until {time}",
+  "@untilTime": {
+    "placeholders": {
+      "time": {}
+    }
+  },
   "devices": "Devices",
   "noDevices": "No device registered yet",
   "lastSeen": "last seen {time}",
+  "@lastSeen": {
+    "placeholders": {
+      "time": {}
+    }
+  },
   "sendTestNotification": "Send test notification",
   "noDeviceReached": "No device reached. Is push set up and not muted?",
   "noNotifications": "No notifications yet",
@@ -445,6 +753,11 @@
   "colour": "Colour",
   "profileSaved": "Profile saved",
   "managedByAuthentik": "{username} · managed via Authentik",
+  "@managedByAuthentik": {
+    "placeholders": {
+      "username": {}
+    }
+  },
   "createReminder": "Create reminder",
   "noOpenReminders": "No open reminders",
   "firstHome": "Whoever gets home first",
@@ -478,10 +791,22 @@
   "listPrivate": "Private",
   "taskListsExplain": "Only you see private lists. Everyone can write in family lists.",
   "problemsCount": "{count, plural, =0{All good} =1{1 problem} other{{count} problems}}",
+  "@problemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "feedback": "Feedback",
   "noFeedback": "No feedback yet",
   "reportOnGithub": "Report on GitHub",
   "maxDevices": "At most {max} – deselect another device first",
+  "@maxDevices": {
+    "placeholders": {
+      "max": {}
+    }
+  },
   "houseCardSaved": "House card saved",
   "haNotSetUp": "Home Assistant is not set up yet (Plugins & access)",
   "haUnavailable": "Home Assistant currently unreachable",
@@ -500,6 +825,11 @@
   "familyRoles": "Family & roles",
   "familyRolesHint": "People, roles, connections",
   "activeCount": "{count} active",
+  "@activeCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
   "houseAdminHint": "Choose devices for the house card",
   "pluginsHint": "Enable, disable, credentials",
   "serviceKeysHint": "Home Assistant & co. notify via the hub",
@@ -508,17 +838,55 @@
   "feedbackAdminHint": "Family feedback, forward to GitHub",
   "logHint": "Recent warnings and errors",
   "healthLine": "{message} · {ms} ms",
+  "@healthLine": {
+    "placeholders": {
+      "message": {},
+      "ms": {}
+    }
+  },
   "serverVersion": "Server {version}",
+  "@serverVersion": {
+    "placeholders": {
+      "version": {}
+    }
+  },
   "pushAndroidDevices": "Push Android: {count} devices",
+  "@pushAndroidDevices": {
+    "placeholders": {
+      "count": {}
+    }
+  },
   "pushAndroidOff": "Push Android: not set up",
   "webPushDevices": "Web push: {count}",
+  "@webPushDevices": {
+    "placeholders": {
+      "count": {}
+    }
+  },
   "createWithoutInvite": "Create without invite (with initial password)",
   "invitePerson": "Invite person",
   "familyRolesExplain": "Sign-in and passwords are handled by the identity provider (e.g. Authentik). Here you decide what someone may do in the hub.",
   "neverSignedIn": "never signed in",
   "lastSignIn": "last {date}",
+  "@lastSignIn": {
+    "placeholders": {
+      "date": {}
+    }
+  },
   "nameYou": "{name} (you)",
+  "@nameYou": {
+    "placeholders": {
+      "name": {}
+    }
+  },
   "userLine": "{username} · {last} · {count} devices",
+  "@userLine": {
+    "placeholders": {
+      "username": {},
+      "last": {},
+      "count": {}
+    }
+  },
   "createPerson": "Create person",
   "usernameHint": "lowercase, no spaces",
   "usernameInvalid": "Only letters, digits and . _ - (2–40 characters)",
@@ -544,6 +912,12 @@
   "enterServerAddress": "Please enter the server address",
   "serverNotRunning": "Server does not report as running",
   "noHubAt": "No Familienhub reachable at {url} ({error})",
+  "@noHubAt": {
+    "placeholders": {
+      "url": {},
+      "error": {}
+    }
+  },
   "whichServer": "Which server should the app connect to?",
   "serverAddress": "Server address",
   "enterSetupCode": "Enter the setup code from the server log",
@@ -575,17 +949,64 @@
   "setupComplete": "Setup complete",
   "noServicesYet": "No services connected yet – events, reminders and meal plan work anyway.",
   "connectedList": "Connected: {services}.",
+  "@connectedList": {
+    "placeholders": {
+      "services": {}
+    }
+  },
   "setupDoneHint": "Everything can be changed later under More → Administration. Push notifications need a Firebase project (see the operations guide).",
   "validUntil": " (valid until {date})",
+  "@validUntil": {
+    "placeholders": {
+      "date": {}
+    }
+  },
   "inviteHello": "Hi {name}, you are invited to our Familienhub!",
+  "@inviteHello": {
+    "placeholders": {
+      "name": {}
+    }
+  },
   "inviteStep1": "1. Get the app: Android at {server}/downloads/ – iPhone: open {server} in Safari and choose “Add to Home Screen”.",
+  "@inviteStep1": {
+    "placeholders": {
+      "server": {}
+    }
+  },
   "inviteStep2": "2. Server address in the app: {server}",
+  "@inviteStep2": {
+    "placeholders": {
+      "server": {}
+    }
+  },
   "inviteStep3Oidc": "3. Tap “Sign in with Authentik” and sign in with {email}.",
+  "@inviteStep3Oidc": {
+    "placeholders": {
+      "email": {}
+    }
+  },
   "inviteStep3OidcCode": "   Without an Authentik account: “Redeem invite” with the code {code}{until}.",
+  "@inviteStep3OidcCode": {
+    "placeholders": {
+      "code": {},
+      "until": {}
+    }
+  },
   "inviteStep3Code": "3. Tap “Redeem invite”, enter the code {code}{until} and set your own password.",
+  "@inviteStep3Code": {
+    "placeholders": {
+      "code": {},
+      "until": {}
+    }
+  },
   "inviteEmailHint": "With Authentik: the same address as there",
   "invite": "Invite",
   "inviteFor": "Invite for {name}",
+  "@inviteFor": {
+    "placeholders": {
+      "name": {}
+    }
+  },
   "inviteCopied": "Invite copied – now send it e.g. via messenger",
   "copyText": "Copy text",
   "inviteCodeOnce": "The code is shown only now. Lost it? Generate a new one in the family list.",
@@ -603,38 +1024,103 @@
   "noServer": "No server set up",
   "sessionRenewed": "Session renewed; action not repeated. Refresh the state.",
   "serverError": "Server error ({status})",
+  "@serverError": {
+    "placeholders": {
+      "status": {}
+    }
+  },
   "houseActionRunning": "This house action is already running.",
   "createdTitle": "“{title}” created",
+  "@createdTitle": {
+    "placeholders": {
+      "title": {}
+    }
+  },
   "completedTitle": "“{title}” completed",
+  "@completedTitle": {
+    "placeholders": {
+      "title": {}
+    }
+  },
   "noTaskAccount": "No own task account chosen",
   "actionRunningUnclear": "Action running or result unclear. Check the source system; do not repeat.",
   "actionRunning": "Action running. Check the source system; do not repeat.",
   "addedToList": "“{item}” onto the shopping list",
+  "@addedToList": {
+    "placeholders": {
+      "item": {}
+    }
+  },
   "deletedTitle": "“{title}” deleted",
+  "@deletedTitle": {
+    "placeholders": {
+      "title": {}
+    }
+  },
   "ingredientsAdded": "{count} ingredients added",
+  "@ingredientsAdded": {
+    "placeholders": {
+      "count": {}
+    }
+  },
   "requested": "Requested",
   "creatingInBackground": "Being created in the background",
   "noEvents": "No events",
   "nothingDueShort": "Nothing due",
   "widgetListEmpty": "🛒 List empty",
   "widgetOpenCount": "🛒 {count} open",
+  "@widgetOpenCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
   "widgetTomorrow": "tomorrow",
   "asOfTime": "As of {time}",
+  "@asOfTime": {
+    "placeholders": {
+      "time": {}
+    }
+  },
   "shoppingCount": "Shopping · {count}",
+  "@shoppingCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
   "andMore": "\n… and {count} more",
+  "@andMore": {
+    "placeholders": {
+      "count": {}
+    }
+  },
   "in1HourShort": "In 1 hr",
   "iosPushHint": "On the iPhone, notifications come via ntfy (see below, if set up) or via the web app: open the hub in Safari, “Add to Home Screen” and allow notifications there.",
   "firebaseMissing": "Firebase is not set up in this app version",
   "androidNotificationsOff": "Notifications are turned off in the Android settings",
   "pushSetupFailed": "Push could not be set up: {error}",
+  "@pushSetupFailed": {
+    "placeholders": {
+      "error": {}
+    }
+  },
   "browserNoNotifications": "This browser does not support notifications",
   "iosAddToHomeFirst": "On the iPhone, first “Add to Home Screen” and open it from there",
   "notificationsBlocked": "Notifications are blocked for this site",
   "webPushNotOnServer": "Web push is not set up on the server",
   "notificationsNotAllowed": "Notifications not allowed",
   "webPushFailed": "Web push failed: {error}",
+  "@webPushFailed": {
+    "placeholders": {
+      "error": {}
+    }
+  },
   "webAppHome": "Web app (home screen)",
   "familienhubApp": "Familienhub app ({platform})",
+  "@familienhubApp": {
+    "placeholders": {
+      "platform": {}
+    }
+  },
   "widgetAndroid": "Widget (Android device)",
   "fromRecipes": "From recipes",
   "freeItems": "Other items",
@@ -643,6 +1129,11 @@
   "ntfyTitle": "Notifications via ntfy",
   "ntfySubtitle": "For iPhones and anyone without the Familienhub app: real push notifications via the ntfy app",
   "ntfySteps": "1. Install the ntfy app (App Store / Play Store)\n2. Add the server {server} in the app\n3. Subscribe to this topic – it is secret, do not share it:",
+  "@ntfySteps": {
+    "placeholders": {
+      "server": {}
+    }
+  },
   "ntfyCopyTopic": "Copy topic",
   "ntfyOpen": "Open in ntfy",
   "ntfyNewTopic": "New topic",
@@ -650,6 +1141,11 @@
   "ntfyNewTopicHint": "The old topic will no longer receive anything. You need to subscribe to the new one in the ntfy app.",
   "deleteEvent": "Delete event",
   "deleteEventQuestion": "Delete “{title}” from the family calendar?",
+  "@deleteEventQuestion": {
+    "placeholders": {
+      "title": {}
+    }
+  },
   "sourcesTitle": "Where does your data live?",
   "sourcesHint": "The hub stores tasks, shopping and events itself. Connected services replace or add to that. Set up a service first to choose it.",
   "sourcesAdmin": "Sources per area",
@@ -674,15 +1170,58 @@
   "recipeLink": "Link (optional)",
   "planOnDay": "Plan for a day",
   "plannedOn": "Planned for {day}",
+  "@plannedOn": {
+    "placeholders": {
+      "day": {}
+    }
+  },
   "ingredientsToListCount": "{count, plural, =0{No ingredients added} =1{1 ingredient on the shopping list} other{{count} ingredients on the shopping list}}",
+  "@ingredientsToListCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "deleteRecipeQuestion": "Delete recipe?",
   "deleteRecipeHint": "“{title}” will be deleted from the recipe book.",
+  "@deleteRecipeHint": {
+    "placeholders": {
+      "title": {}
+    }
+  },
   "servingsMinutes": "{servings} servings · {minutes} min",
+  "@servingsMinutes": {
+    "placeholders": {
+      "servings": {},
+      "minutes": {}
+    }
+  },
   "servingsOnly": "{servings} servings",
+  "@servingsOnly": {
+    "placeholders": {
+      "servings": {}
+    }
+  },
   "openLink": "Open link",
   "recipeFromSource": "Recipe from {name}",
+  "@recipeFromSource": {
+    "placeholders": {
+      "name": {}
+    }
+  },
   "searchInSource": "Search recipe in {name}",
+  "@searchInSource": {
+    "placeholders": {
+      "name": {}
+    }
+  },
   "openInSource": "Open in {name}",
+  "@openInSource": {
+    "placeholders": {
+      "name": {}
+    }
+  },
   "discover": "Discover",
   "shelfPopular": "Popular",
   "shelfNew": "New & popular",
@@ -701,7 +1240,19 @@
   "icsUrlHint": "Often found as “Subscribe”, “iCal” or “Export”",
   "icsCheck": "Check",
   "icsFound": "{count, plural, =0{Reachable, but no events in the next 90 days} =1{1 event in the next 90 days} other{{count} events in the next 90 days}}",
+  "@icsFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "icsRemoveQuestion": "Unsubscribe from “{name}”?",
+  "@icsRemoveQuestion": {
+    "placeholders": {
+      "name": {}
+    }
+  },
   "stepAreas": "Areas",
   "areasQuestion": "Where should your data live? The hub stores everything itself – connected services replace or add to that. You can change this any time later.",
   "inTheHub": "In the hub",
@@ -710,6 +1261,11 @@
   "forYourChoice": "Set up for your choice",
   "moreServices": "More services (optional)",
   "notSetUpStaysInHub": "{services} not set up yet – the hub is used until then.",
+  "@notSetUpStaysInHub": {
+    "placeholders": {
+      "services": {}
+    }
+  },
   "unusedNotSwitchedOff": "Unused services could not be switched off. You can do that under Administration → Plugins & access.",
   "viewList": "List",
   "viewWeek": "Week",
@@ -718,7 +1274,18 @@
   "previousMonth": "Previous month",
   "nextMonth": "Next month",
   "untilDate": "until {date}",
+  "@untilDate": {
+    "placeholders": {
+      "date": {}
+    }
+  },
   "weekRange": "Week {week} · {range}",
+  "@weekRange": {
+    "placeholders": {
+      "week": {},
+      "range": {}
+    }
+  },
   "calendarTarget": "Calendar",
   "startLabel": "Start",
   "endLabel": "End",
@@ -729,16 +1296,41 @@
   "partOfSeries": "Part of a series",
   "seriesTimesHint": "Please change the times of a series in the calendar itself. Title, place and notes apply to the whole series.",
   "deleteSeriesQuestion": "Delete “{title}”? This deletes the whole series.",
+  "@deleteSeriesQuestion": {
+    "placeholders": {
+      "title": {}
+    }
+  },
   "deleteEventPlain": "Delete “{title}”?",
+  "@deleteEventPlain": {
+    "placeholders": {
+      "title": {}
+    }
+  },
   "taskPlace": "Task place",
   "taskPlaceHint": "Tasks that others give you land here. By default the place follows your connected accounts.",
   "taskPlaceAuto": "Automatic ({place})",
+  "@taskPlaceAuto": {
+    "placeholders": {
+      "place": {}
+    }
+  },
   "taskPlaceNextcloud": "Nextcloud",
   "taskPlaceHabitica": "Habitica",
   "taskPlaceHub": "Family hub",
   "taskPlaceSaved": "Task place saved",
   "taskLandsWhereTheyWork": "The task lands where {name} receives it.",
+  "@taskLandsWhereTheyWork": {
+    "placeholders": {
+      "name": {}
+    }
+  },
   "taskAssignedVia": "stored in {place}",
+  "@taskAssignedVia": {
+    "placeholders": {
+      "place": {}
+    }
+  },
   "taskStatusUnknown": "Status unknown",
   "taskPriority": "Priority",
   "taskOptionsIn": "Options in {place}",
@@ -751,7 +1343,18 @@
   "pluginLinkHint": "Paste the link to the plugin's GitHub repository. The hub reads the plugin's description (familienhub-plugin.json) and shows you what it needs before anything is installed.",
   "pluginCheck": "Check",
   "pluginBy": "by {author}",
+  "@pluginBy": {
+    "placeholders": {
+      "author": {}
+    }
+  },
   "pluginVersionCommit": "Version {version} · commit {sha}",
+  "@pluginVersionCommit": {
+    "placeholders": {
+      "version": {},
+      "sha": {}
+    }
+  },
   "pluginRepository": "Repository",
   "pluginHosts": "Connects to",
   "pluginNoHosts": "Not stated",
@@ -760,26 +1363,62 @@
   "pluginWarningBody": "A plugin runs inside the hub with full access: to all data, all stored credentials and the network the hub is in. Only install plugins from sources you know and trust.",
   "pluginTrust": "I know the source and trust it",
   "pluginUpdateFrom": "Update from version {oldVersion} to {newVersion}",
+  "@pluginUpdateFrom": {
+    "placeholders": {
+      "oldVersion": {},
+      "newVersion": {}
+    }
+  },
   "pluginSameCommit": "This exact version is already installed. You can install it again, which repairs missing files.",
   "pluginInstallOff": "The operator has switched off installing from GitHub.",
   "pluginSettingsHeading": "Settings for {name}",
+  "@pluginSettingsHeading": {
+    "placeholders": {
+      "name": {}
+    }
+  },
   "pluginExample": "e.g. {example}",
+  "@pluginExample": {
+    "placeholders": {
+      "example": {}
+    }
+  },
   "pluginFieldRequired": "Required",
   "pluginFieldUrl": "Please enter an address starting with http:// or https://",
   "pluginFieldNumber": "Please enter a number",
   "pluginInstalling": "Installing. This can take a few minutes.",
   "pluginInstallNoAnswer": "No answer from the server. The installation may still be running there: check the list in a moment.",
   "pluginInstalled": "{name} is installed",
+  "@pluginInstalled": {
+    "placeholders": {
+      "name": {}
+    }
+  },
   "pluginUpdated": "{name} is updated",
+  "@pluginUpdated": {
+    "placeholders": {
+      "name": {}
+    }
+  },
   "pluginActiveNow": "The plugin is active.",
   "pluginNeedsSetup": "Enter the missing settings and it is active.",
   "pluginRestartNeeded": "To make everything take effect, restart the hub (docker compose restart familienhub).",
   "pluginRemoveQuestion": "Remove plugin?",
   "pluginRemoveHint": "“{name}” and its stored settings will be deleted.",
+  "@pluginRemoveHint": {
+    "placeholders": {
+      "name": {}
+    }
+  },
   "pluginRemoved": "Plugin removed",
   "pluginRemovedRestart": "Plugin removed. Restarting the hub cleans it up completely.",
   "pluginCheckUpdate": "Check for update",
   "pluginFromGithub": "Installed from GitHub · {version}",
+  "@pluginFromGithub": {
+    "placeholders": {
+      "version": {}
+    }
+  },
   "pluginsNotLoaded": "Installed but not loaded",
   "planOnDate": "Plan for {day}",
   "@planOnDate": {
@@ -794,6 +1433,13 @@
   "shoppingShowAsList": "Show as list",
   "shoppingNoRecipe": "No recipe",
   "shoppingFromRecipeCount": "for {count, plural, =1{1 recipe} other{{count} recipes}}",
+  "@shoppingFromRecipeCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "recipeIngredientsTitle": "Recipe ingredients",
   "recipeIngredientsMerge": "Merge onto our shopping list",
   "recipeIngredientsMergeHint": "Ingredients from Cookidoo, Mealie and the recipe book go onto one list; equal ingredients are merged.",
@@ -805,8 +1451,29 @@
   "alarmHourBefore": "1 hour before",
   "alarmDayBefore": "1 day before",
   "alarmMinutesBefore": "{n} minutes before",
+  "@alarmMinutesBefore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "alarmHoursBefore": "{n} hours before",
+  "@alarmHoursBefore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "alarmDaysBefore": "{n} days before",
+  "@alarmDaysBefore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "calendarOnPhone": "Calendar is set up on my phone",
   "calendarOnPhoneHint": "Then your phone reminds you of events. If this is off, the hub sends a notification when an event reminder is due.",
   "customiseToday": "Customise Today",
@@ -829,7 +1496,21 @@
   "templateAddItem": "Add item",
   "templateRemoveItem": "Remove item",
   "templateItemCount": "{count, plural, =0{No items} =1{1 item} other{{count} items}}",
+  "@templateItemCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "templateDeleteQuestion": "Delete template “{name}”?",
+  "@templateDeleteQuestion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "templatePickItems": "Choose items",
   "templateApplyShopping": "Add to the shopping list",
   "templateApplyTasks": "Create as tasks",
@@ -837,8 +1518,32 @@
   "templateSaveShopping": "Save shopping list as template",
   "templateSaved": "Template saved",
   "templateAppliedShopping": "{added} added, {skipped} were already on the list",
+  "@templateAppliedShopping": {
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
   "templateAppliedTasks": "{created} tasks created",
+  "@templateAppliedTasks": {
+    "placeholders": {
+      "created": {
+        "type": "int"
+      }
+    }
+  },
   "templateAppliedPartial": "{failed} items could not be applied",
+  "@templateAppliedPartial": {
+    "placeholders": {
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
   "templateListUnavailable": "The shopping list is not reachable right now",
   "templateNothingSelected": "Choose at least one item",
   "importFromLink": "Import from link",
@@ -946,7 +1651,11 @@
   "timetableHint": "Lessons, sports, music and clubs of the children",
   "timetableHolidays": "School holidays",
   "timetableSchoolUntil": "School until {time}",
-  "@timetableSchoolUntil": {"placeholders": {"time": {}}},
+  "@timetableSchoolUntil": {
+    "placeholders": {
+      "time": {}
+    }
+  },
   "timetableNoChildren": "No child account yet. Create an account with the Child role and the timetable appears here.",
   "timetableEmptyDay": "Nothing entered",
   "timetableAddEntry": "Add entry",
@@ -965,36 +1674,88 @@
   "timetableDay": "Day",
   "timetableCopyDay": "Copy day",
   "timetableCopyDayTo": "Copy {day} to",
-  "@timetableCopyDayTo": {"placeholders": {"day": {}}},
+  "@timetableCopyDayTo": {
+    "placeholders": {
+      "day": {}
+    }
+  },
   "timetableCopyReplaces": "Existing entries on these days are replaced.",
   "timetableCopyWeek": "Copy {src} to {dst}",
-  "@timetableCopyWeek": {"placeholders": {"src": {}, "dst": {}}},
+  "@timetableCopyWeek": {
+    "placeholders": {
+      "src": {},
+      "dst": {}
+    }
+  },
   "timetableCopied": "{count, plural, =1{1 entry copied} other{{count} entries copied}}",
-  "@timetableCopied": {"placeholders": {"count": {"type": "int"}}},
+  "@timetableCopied": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "timetableSettings": "Settings",
   "timetableAbWeeks": "A/B weeks",
   "timetableAbWeeksHelp": "For timetables that alternate every other week. Pick any week that is an A week.",
   "timetableAbReference": "Week A: {date}",
-  "@timetableAbReference": {"placeholders": {"date": {}}},
+  "@timetableAbReference": {
+    "placeholders": {
+      "date": {}
+    }
+  },
   "timetableAbOff": "Off",
   "timetablePickWeek": "Pick week",
   "timetableHolidayFeed": "Holiday calendar",
   "timetableHolidayFeedHelp": "A calendar subscription (Administration, calendar subscriptions) whose events are school holidays. Lessons are hidden on those days.",
   "timetableHolidayFeedNone": "None",
   "timetableHolidayNow": "School holidays until {date}: lessons hidden",
-  "@timetableHolidayNow": {"placeholders": {"date": {}}},
+  "@timetableHolidayNow": {
+    "placeholders": {
+      "date": {}
+    }
+  },
   "timetableHolidayNext": "Next holidays: {title} from {date}",
-  "@timetableHolidayNext": {"placeholders": {"title": {}, "date": {}}},
+  "@timetableHolidayNext": {
+    "placeholders": {
+      "title": {},
+      "date": {}
+    }
+  },
   "timetableThisWeek": "This week: {week}",
-  "@timetableThisWeek": {"placeholders": {"week": {}}},
+  "@timetableThisWeek": {
+    "placeholders": {
+      "week": {}
+    }
+  },
   "timetableEndAfterStart": "The end must be after the start",
   "starsTitle": "Stars",
   "starsHint": "Collect stars, claim rewards",
   "starsCount": "{n} stars",
+  "@starsCount": {
+    "placeholders": {
+      "n": {}
+    }
+  },
   "starsAvailable": "{n} available",
+  "@starsAvailable": {
+    "placeholders": {
+      "n": {}
+    }
+  },
   "starsReserved": "{n} reserved for requests",
+  "@starsReserved": {
+    "placeholders": {
+      "n": {}
+    }
+  },
   "nextReward": "Next reward",
   "starsMissing": "{n} more stars to go",
+  "@starsMissing": {
+    "placeholders": {
+      "n": {}
+    }
+  },
   "rewardWithinReach": "You can ask for it!",
   "rewards": "Rewards",
   "starsNoRewards": "No rewards yet.",
@@ -1027,21 +1788,68 @@
   "starsConfirmTasksHint": "Stars only count once a parent has confirmed.",
   "taskStars": "Stars for this task",
   "starsWaitingForYou": "{n} waiting for you",
+  "@starsWaitingForYou": {
+    "placeholders": {
+      "n": {}
+    }
+  },
   "starsNotEnough": "Not enough stars yet.",
   "catStars": "Stars and rewards",
   "catPlugins": "Plugins",
   "pluginCardEmpty": "No details",
   "pluginCardOpenLink": "Opens {host}",
+  "@pluginCardOpenLink": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
   "pluginCardFrom": "From the plugin {name}",
+  "@pluginCardFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "rewardAction": "Action (plugin)",
   "rewardActionHint": "Runs when you approve this reward, e.g. in a connected service.",
   "rewardActionNone": "No action",
   "rewardActionUnavailable": "unavailable",
   "rewardActionPluginOff": "The plugin of this action is switched off. The action does not run until it is active again.",
   "rewardActionParamMissing": "{label} is required",
+  "@rewardActionParamMissing": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
   "rewardActionParamNumber": "{label} must be a number",
+  "@rewardActionParamNumber": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
   "rewardActionDone": "Approved. Action done: {message}",
+  "@rewardActionDone": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
   "rewardActionFailed": "Approved, but the action failed: {message}",
+  "@rewardActionFailed": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
   "pluginTestFailedHint": "The plugin is installed, but the connection test failed. You can check the settings under Plugins & access.",
   "backupTitle": "Backup",
   "backupHint": "Back up and restore",
@@ -1137,55 +1945,168 @@
   "storeUpdate": "Update",
   "storeUpdateAvailable": "Update available",
   "storeUpdateFromTo": "Installed: {installed} · new: {available}",
+  "@storeUpdateFromTo": {
+    "placeholders": {
+      "installed": {
+        "type": "String"
+      },
+      "available": {
+        "type": "String"
+      }
+    }
+  },
   "storeConflict": "Already installed from another source",
   "storeIncompatible": "Needs Familienhub {version} or newer",
+  "@storeIncompatible": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "storeNoMatches": "No matching entries",
   "storeEmpty": "The store has no entries yet",
   "storeSourceUnreachable": "{name}: not reachable right now. Please try again later.",
+  "@storeSourceUnreachable": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "storeSourceInvalid": "{name}: no valid index.json found.",
+  "@storeSourceInvalid": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "storeSourceStale": "{name}: not reachable, showing the last known list.",
+  "@storeSourceStale": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "storeSources": "Sources",
   "storeSourcesHint": "The official store only lists entries the maintainers reviewed. Custom sources are GitHub repositories with an index.json in the same format.",
   "storeOfficial": "Official store",
   "storeEntries": "{count} entries",
+  "@storeEntries": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "storeAddSource": "Add source",
   "storeUnverifiedTitle": "Unreviewed source",
   "storeUnverifiedSourceBody": "The maintainers have not reviewed entries from custom sources. Plugins from them run inside the hub with full access. Only add repositories whose owners you trust.",
   "storeUnverifiedInstallBody": "“{name}” comes from a source the maintainers have not reviewed. Only install it if you trust the source.",
+  "@storeUnverifiedInstallBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "storeUnderstand": "I understand",
   "storeContinueAnyway": "Continue anyway",
   "storeRemoveSource": "Remove source?",
   "storeRemoveSourceHint": "“{name}” disappears from the store. Installed plugins and themes stay.",
+  "@storeRemoveSourceHint": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "storeSourceAdded": "Source added",
   "storeNeeds": "Settings",
   "storeNoSettings": "No settings needed",
   "storeDetailsFailed": "Details could not be loaded right now.",
   "storeColors": "Colours",
   "storeThemeInstalled": "Theme “{name}” installed",
+  "@storeThemeInstalled": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "storeThemeUpdated": "Theme “{name}” updated",
+  "@storeThemeUpdated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "storeOpenRepo": "Open repository",
   "storeScreenshot": "Screenshot {index}",
+  "@storeScreenshot": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
   "storeVersion": "Version",
   "timetableSchoolCancelled": "School cancelled",
   "timetablePeriodsCancelled": "{periods} period cancelled",
-  "@timetablePeriodsCancelled": {"placeholders": {"periods": {}}},
+  "@timetablePeriodsCancelled": {
+    "placeholders": {
+      "periods": {}
+    }
+  },
   "timetableLessonsCancelled": "{count, plural, =1{1 lesson cancelled} other{{count} lessons cancelled}}",
-  "@timetableLessonsCancelled": {"placeholders": {"count": {"type": "int"}}},
+  "@timetableLessonsCancelled": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "timetableSubstitutions": "{count, plural, =1{1 substitution} other{{count} substitutions}}",
-  "@timetableSubstitutions": {"placeholders": {"count": {"type": "int"}}},
+  "@timetableSubstitutions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "timetableEntryCancelled": "{title} cancelled",
-  "@timetableEntryCancelled": {"placeholders": {"title": {}}},
+  "@timetableEntryCancelled": {
+    "placeholders": {
+      "title": {}
+    }
+  },
   "timetableStatusCancelled": "Cancelled",
   "timetableStatusSubstitution": "Substitution",
   "timetableStatusChanged": "Changed",
   "timetableViewWeek": "This week",
   "timetableViewTemplate": "Weekly plan",
   "timetableFromPlugin": "Timetable from {name}",
-  "@timetableFromPlugin": {"placeholders": {"name": {}}},
+  "@timetableFromPlugin": {
+    "placeholders": {
+      "name": {}
+    }
+  },
   "timetablePluginUnavailable": "{name} is not reachable. Your own entries are shown.",
-  "@timetablePluginUnavailable": {"placeholders": {"name": {}}},
+  "@timetablePluginUnavailable": {
+    "placeholders": {
+      "name": {}
+    }
+  },
   "timetableWeekRange": "{start} – {end}",
-  "@timetableWeekRange": {"placeholders": {"start": {}, "end": {}}},
+  "@timetableWeekRange": {
+    "placeholders": {
+      "start": {},
+      "end": {}
+    }
+  },
   "timetablePrevWeek": "Previous week",
   "timetableNextWeek": "Next week",
   "timetableSources": "Timetable sources",
@@ -1211,8 +2132,24 @@
   "listCreated": "List created",
   "mainList": "General",
   "namedListHeading": "-List {name} (from {person})",
+  "@namedListHeading": {
+    "placeholders": {
+      "name": {},
+      "person": {}
+    }
+  },
   "namedListHeadingPlain": "-List {name}",
+  "@namedListHeadingPlain": {
+    "placeholders": {
+      "name": {}
+    }
+  },
   "assignedItem": "(assigned to {name})",
+  "@assignedItem": {
+    "placeholders": {
+      "name": {}
+    }
+  },
   "myConnections": "My connections",
   "myConnectionsHint": "Your own logins for plugins",
   "myConnectionsEmpty": "None of the active plugins needs personal details.",
@@ -1245,17 +2182,49 @@
   "areasExplanation": "Areas you switch off disappear from the tab bar, from More and from Today for everyone. Nothing is deleted, and notifications keep arriving.",
   "resetPassword": "Reset password",
   "resetFor": "New password for {name}",
+  "@resetFor": {
+    "placeholders": {
+      "name": {}
+    }
+  },
   "resetHello": "Hi {name}, here is your code for a new password in our Familienhub.",
+  "@resetHello": {
+    "placeholders": {
+      "name": {}
+    }
+  },
   "resetStep1": "1. Open the app and tap “Forgot password?” on the sign-in page. Server address: {server}",
+  "@resetStep1": {
+    "placeholders": {
+      "server": {}
+    }
+  },
   "resetStep2": "2. Enter the code {code}{until} and choose a new password.",
+  "@resetStep2": {
+    "placeholders": {
+      "code": {},
+      "until": {}
+    }
+  },
   "resetHint": "The old password works until the code is redeemed. After that, all other devices of this person are signed out.",
   "forgotPassword": "Forgot password?",
   "forgotPasswordHelp": "Ask an admin of your family for a code: More → Administration → Family & roles → Reset password. With it you choose a new password.",
   "forgotPasswordAdmin": "Are you the only admin? Then this command on the server creates the code (add your username):",
   "enterCode": "Enter code",
   "inviteStep1Release": "1. Get the app: Android at {url} (APK file) – iPhone: open {server} in Safari and choose “Add to Home Screen”.",
+  "@inviteStep1Release": {
+    "placeholders": {
+      "url": {},
+      "server": {}
+    }
+  },
   "codeExpired": "expired",
   "codeValidUntil": "valid until {date}",
+  "@codeValidUntil": {
+    "placeholders": {
+      "date": {}
+    }
+  },
   "demoBanner": "Demo with a made-up family. Nothing is saved.",
   "demoRestart": "Start over",
   "demoInstall": "Install your own",
@@ -1273,6 +2242,13 @@
   "kioskModeHint": "Use this device as a wall tablet: only the family's day, no menu",
   "kioskAbout": "Shows the clock, the weather and the family's cards in large, without a menu. The page refreshes itself and the screen stays on. Which cards it shows is set as usual with \"Customise Today\".",
   "kioskAccountTitle": "Signed in as {name}",
+  "@kioskAccountTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "kioskAccountHint": "Whoever stands at the tablet acts with this account. For a wall, use its own account with the Guest role: it sees everything shared and ticks off shopping, but cannot change tasks or control the house. With the Child role it can also tick off tasks, with the Partner role also switch lights. An admin creates it under \"Family & roles\".",
   "kioskSize": "Size",
   "kioskPinTitle": "PIN to leave (optional)",
@@ -1282,6 +2258,13 @@
   "kioskPinSet": "A PIN is set.",
   "kioskPinWrong": "Wrong PIN",
   "kioskPinLocked": "Too many attempts. Please wait {seconds} seconds.",
+  "@kioskPinLocked": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
   "kioskNoWakeLock": "This browser does not let the page keep the screen on (this needs HTTPS). Set the device to keep its screen on.",
   "kioskStart": "Start kiosk mode",
   "kioskLeave": "Leave kiosk",
@@ -1289,5 +2272,12 @@
   "kioskLeaveHint": "To leave, press and hold the clock",
   "kioskNoEvents": "Nothing in the calendar for the next 7 days",
   "kioskNoMeals": "Nothing planned for the next days yet",
-  "kioskUntil": "until {date}"
+  "kioskUntil": "until {date}",
+  "@kioskUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  }
 }

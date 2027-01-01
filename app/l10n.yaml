@@ -1,6 +1,6 @@
-# Übersetzungen: Vorlage ist Deutsch, weitere Sprachen als app_<code>.arb daneben.
+# Translations: English is the template (and the fallback for missing texts), other languages are app_<code>.arb.
 arb-dir: lib/l10n
-template-arb-file: app_de.arb
+template-arb-file: app_en.arb
 output-dir: lib/l10n/gen
 output-localization-file: app_localizations.dart
 output-class: AppLocalizations

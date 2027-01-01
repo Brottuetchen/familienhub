@@ -1,76 +1,63 @@
 # Translations (maintainer setup)
 
-The app's UI texts are ARB files in `app/lib/l10n/`. German (`app_de.arb`) is the template; other languages are `app_<code>.arb`. Community members translate on Hosted Weblate; Weblate sends pull requests. Contributor instructions are in [CONTRIBUTING](https://github.com/Brottuetchen/familienhub/blob/main/CONTRIBUTING.md#translations).
+The app's UI texts are ARB files in `app/lib/l10n/`. English (`app_en.arb`) is the template and the fallback for missing texts; other languages are `app_<code>.arb`. Community members translate on Hosted Weblate; Weblate sends pull requests. Contributor instructions are in [CONTRIBUTING](https://github.com/Brottuetchen/familienhub/blob/main/CONTRIBUTING.md#translations).
 
-This page is the checklist for the repository owner. The Weblate project needs the owner's account, so it cannot be created from the repository.
+This page is the checklist for the repository owner. The Weblate project needs the owner's account, so it cannot be created from the repository. The steps follow the Weblate documentation as of January 2027 ([GitHub access](https://docs.weblate.org/en/latest/admin/code-hosting.html#code-hosting-github-repositories), [component settings](https://docs.weblate.org/en/latest/admin/projects.html), [ARB files](https://docs.weblate.org/en/latest/formats/arb.html)).
 
-## 1. Apply for the free plan
-Hosted Weblate (https://hosted.weblate.org) is free for open source through the "libre" plan.
+## 1. Create the project
+On <https://hosted.weblate.org>: *Add → Add new translation project*.
 
-1. Create an account on hosted.weblate.org and sign in (GitHub login works).
-2. Create a project: *Projects -> Add new translation project*. Name `Familienhub`, slug `familienhub`, website `https://github.com/Brottuetchen/familienhub`.
-3. Choose the **Libre / open source plan** when asked for a plan (or request it at https://hosted.weblate.org/hosting/). The project must use an OSI-approved license (AGPL-3.0 is) and be publicly accessible.
-4. Wait for the approval; until then the project may be limited.
+| Setting | Value |
+|---|---|
+| Project name | `Familienhub` (URL slug `familienhub`) |
+| Project website | `https://github.com/Brottuetchen/familienhub` |
+| Translation instructions | `https://github.com/Brottuetchen/familienhub/blob/main/CONTRIBUTING.md#translations` |
 
-## 2. Create the component for the app
-In the project: *Add new translation component -> From version control*.
+A new project starts as a trial. Public projects under a free licence get the [Libre plan](https://weblate.org/en/try/) for free; request it once the component below works.
+
+## 2. Connect GitHub
+Use *Connect GitHub account* in Weblate and install the **Hosted Weblate** app for the repository `familienhub` only. The app reads the repository, pushes its own branch, opens pull requests and reports merged changes back. No webhook, no collaborator and no token are needed.
+
+`main` is protected, so Weblate can never push to it.
+
+## 3. Create the component
+*Add new translation component*, imported from the connected GitHub account.
 
 | Setting | Value |
 |---|---|
 | Component name | `App` (slug `app`) |
-| Source code repository | `https://github.com/Brottuetchen/familienhub.git` |
-| Repository branch | `main` |
-| Push URL | leave empty at first (see section 3) |
-| Repository push branch | `weblate` (Weblate pushes here, never to `main`) |
-| Merge style | Rebase |
+| Repository / branch | `Brottuetchen/familienhub`, `main` |
+| Repository push branch | `weblate` |
+| File format | **ARB file** |
 | File mask | `app/lib/l10n/app_*.arb` |
-| Monolingual base language file | `app/lib/l10n/app_de.arb` |
-| Template for new translations | `app/lib/l10n/app_de.arb` |
-| File format | **ARB file** (Flutter) |
-| Source language | German (`de`) |
-| Edit base file | off (German is changed in code reviews only) |
+| Monolingual base language file | `app/lib/l10n/app_en.arb` |
+| Template for new translations | empty |
+| Edit base file | off (English changes in code reviews only) |
+| Source language | English |
 | Translation license | AGPL-3.0-only |
-| Language code style | Default (`fr`, `pt_BR` become `app_fr.arb`, `app_pt_BR.arb`) |
-| Allow translation propagation | off |
-| Enable suggestions / reviews | optional: *Enable reviews* is a good idea once there are several translators |
+| Translation flags | `icu-message-format` |
 
-Notes:
-- The ARB format is monolingual: keys are identifiers, the German file supplies the source texts.
-- The `@key` metadata entries (descriptions, placeholders) are kept by Weblate. `tools/check_arb.py` in CI protects them in pull requests.
-- New languages: with *Template for new translations* set, Weblate creates `app_<code>.arb` itself and translators can click *Start new translation*. They must translate `languageName` (the language's own name).
+**Check the source language before you save.** Changing it later means starting over.
 
-## 3. Version control: pull requests, not direct push
-`main` is protected, so Weblate must not push to it.
+## 4. Add-ons
+*Component → Operations → Add-ons*:
 
-1. Easiest: install the **Weblate GitHub app / use "GitHub" as VCS integration**: in Weblate *Administration -> Settings* (hosted: *Project -> Manage -> Settings -> Version control*) set *Version control system* to **GitHub** (pull requests). On hosted.weblate.org, sign in with GitHub and authorise Weblate for the repository (https://github.com/apps/weblate or the OAuth prompt) so it may push the `weblate` branch and open pull requests.
-2. Alternative without the app: add the Weblate user as collaborator with write access to a fork, set *Push URL* to the fork and let Weblate open pull requests from there (*GitHub* VCS).
-3. Pull requests go to `main`; merge them by hand like any other PR (CI runs `tools/check_arb.py`). Weblate rebases its branch afterwards.
+- **Customize JSON output:** indentation 2, so that pull requests show only changed texts.
+- **Cleanup translation files:** removes texts that are gone from the template.
+- **Squash Git commits:** one commit per language.
 
-## 4. Webhooks (both directions)
-- **GitHub -> Weblate** (so Weblate sees merged changes quickly): repository *Settings -> Webhooks -> Add webhook*; payload URL `https://hosted.weblate.org/hooks/github/`, content type `application/json`, event *Just the push event*. Hosted Weblate also accepts the GitHub app for this.
-- **Weblate -> GitHub**: handled by the GitHub integration above (it opens and updates the pull requests).
+## 5. After creating the project
+- Replace the placeholder in [CONTRIBUTING](https://github.com/Brottuetchen/familienhub/blob/main/CONTRIBUTING.md#translations) and in the READMEs' "Help translate" line with `https://hosted.weblate.org/engage/familienhub/`, optionally with the status badge.
+- Request the Libre plan in the project's billing page.
+- Close [#25](https://github.com/Brottuetchen/familienhub/issues/25) and announce it in Discussions.
+- Do not store a Weblate token or any other secret in the repository.
 
-## 5. Add-ons (component -> Manage -> Add-ons)
-- **Cleanup translation files**: removes keys that are gone from the template.
-- **Update ARB files** (*Update ARB files*, a.k.a. "Update ARB files to match the base file"): keeps ARB files in sync with `app_de.arb`, so new German keys appear in every language as untranslated.
-- **Squash Git commits**: one commit per language per push, keeps the history tidy (set *Commit message*: `Translations: update {{ language_name }}`).
-- **Statistics / Flag unchanged translations** (optional): marks strings that are identical to the source.
-- Component setting *Commit message*: `Translations update from Hosted Weblate`; *Committer*: the Weblate bot. The commit text is English as required by CLAUDE.md.
-
-## 6. Quality checks (component -> Settings -> Translation flags)
-- Add the flag `icu-message-format` so Weblate validates ICU plurals and placeholders such as `{count}`.
-- Keep the default checks on (placeholders, plurals, trailing punctuation).
-
-## 7. After creating the project
-- Replace the placeholder in [CONTRIBUTING](https://github.com/Brottuetchen/familienhub/blob/main/CONTRIBUTING.md#translations) and in the READMEs' "Help translate" line with the project URL, `https://hosted.weblate.org/projects/familienhub/` (optionally the status badge `https://hosted.weblate.org/widget/familienhub/app/svg-badge.svg` linked to that URL).
-- Announce the project (issue #25 can then be closed) and label some issues `good first issue` / `translation`.
-- Do not store the Weblate API token or any other secret in the repository.
-
-## How German stays the template
-- New or changed UI texts: edit `app_de.arb` (template) and `app_en.arb` in the same pull request. Other languages follow through Weblate.
-- Missing translations are fine: `flutter gen-l10n` generates a fallback to the German template text for every key a language file lacks.
-- `tools/check_arb.py` (CI job `arb`) fails on duplicate keys, invalid JSON, keys not in the template, a missing `languageName`, and placeholder mismatches. Run `python3 tools/check_arb.py --self-test` for its self-test.
-- The language picker in the app is generated from the available locales and the `languageName` key, so a new language needs no Dart change. Only iOS needs the code in `CFBundleLocalizations` (`app/ios/Runner/Info.plist`).
+## Rules for texts
+- New or changed UI texts: edit `app_en.arb` (with the `@key` metadata for placeholders) and `app_de.arb` in the same pull request. Other languages follow through Weblate.
+- Missing translations are fine: `flutter gen-l10n` falls back to the English text for every key a language lacks.
+- `tools/check_arb.py` (CI job "Translation files") fails on duplicate keys, invalid JSON, keys that are not in the template, a missing `languageName`, placeholder mismatches and missing German texts. `--self-test` runs its self-test.
+- The language picker is generated from the available locales and the `languageName` key. Dates use day before month; patterns are written in German in the code and converted in `app/lib/l10n/l10n.dart`. Only iOS needs the code in `CFBundleLocalizations` (`app/ios/Runner/Info.plist`).
+- The Android widgets have their own texts in `app/android/app/src/main/res/values*/strings.xml` (English by default, German in `values-de`). They are not in Weblate yet.
 
 ## Server texts
 The backend translates German source texts through the dictionary `EN` in `backend/app/core/i18n.py` (plus plugin manifest texts and `backend/app/routers/voice.py` phrases). It is a single Python dictionary per language, keyed by the German text, with `{name}` placeholders. Weblate cannot read a Python dictionary, so these texts are **not connected yet**.
