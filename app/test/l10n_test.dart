@@ -8,6 +8,7 @@ import 'package:familienhub/screens/more/more_screen.dart';
 import 'package:familienhub/widgets/common.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'helpers.dart';
@@ -17,18 +18,41 @@ void main() {
   setUp(setUpTestEnv);
   tearDown(() => setAppLanguage('de'));
 
-  test('Jeder deutsche Text hat eine englische Übersetzung mit denselben Platzhaltern', () {
+  test('German and English are both complete and use the same placeholders', () {
     Map<String, dynamic> arb(String lang) =>
         jsonDecode(File('lib/l10n/app_$lang.arb').readAsStringSync()) as Map<String, dynamic>;
+    Set<String> texts(Map<String, dynamic> m) => {for (final k in m.keys) if (!k.startsWith('@')) k};
     final de = arb('de'), en = arb('en');
-    final keys = de.keys.where((k) => !k.startsWith('@')).toList();
-    expect(keys.length, greaterThan(500));
+    expect(texts(en).length, greaterThan(500));
+    expect(texts(de), texts(en));
     final placeholder = RegExp(r'(?<![\w=])\{(\w+)[,}]'); // nicht die Zweige von plural ({Termin})
-    for (final k in keys) {
-      expect(en[k], isA<String>(), reason: 'fehlt im Englischen: $k');
-      final want = placeholder.allMatches(de[k] as String).map((m) => m.group(1)).toSet();
-      final got = placeholder.allMatches(en[k] as String).map((m) => m.group(1)).toSet();
-      expect(got, want, reason: 'Platzhalter in $k');
+    for (final k in texts(en)) {
+      Set<String?> used(Map<String, dynamic> m) => placeholder.allMatches(m[k] as String).map((m) => m.group(1)).toSet();
+      expect(used(de), used(en), reason: 'Platzhalter in $k');
+    }
+  });
+
+  test('dates in a language that has no own patterns', () {
+    final day = DateTime(2026, 10, 4, 9, 5);
+    String fr(String pattern) => DateFormat(datePattern(pattern, 'fr'), intlLocale('fr')).format(day);
+    expect(fr('EEEE, d. MMMM'), 'dimanche, 4 octobre');
+    expect(fr('EEE, d. MMMM y'), 'dim., 4 octobre 2026');
+    expect(fr('d.M.'), '4/10');
+    expect(fr('E, d.M.'), 'dim., 4/10');
+    expect(fr('dd.MM. HH:mm'), '04/10 09:05');
+    expect(fr('d.M.yyyy HH:mm'), '4/10/2026 09:05');
+    expect(fr('d.'), '4');
+    expect(intlLocale('xx'), 'en_US'); // unknown to intl
+  });
+
+  test('every date pattern in the code has an English counterpart', () {
+    final used = {
+      for (final f in Directory('lib').listSync(recursive: true).whereType<File>().where((f) => f.path.endsWith('.dart')))
+        for (final m in RegExp(r"localDate\('([^']+)'\)").allMatches(f.readAsStringSync())) m.group(1)!,
+    };
+    expect(used.length, greaterThan(10));
+    for (final p in used.where((p) => p.contains('d.') || p.contains('M.'))) {
+      expect(datePattern(p, 'en'), isNot(contains(RegExp(r'd\.|M\.'))), reason: p);
     }
   });
 

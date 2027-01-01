@@ -1,23 +1,8 @@
 {
   "@@locale": "de",
   "languageName": "Deutsch",
-  "@languageName": {"description": "Name of this language in its own language, shown in the language picker"},
   "pendingRejected": "{count, plural, =1{1 Änderung abgelehnt} other{{count} Änderungen abgelehnt}}",
-  "@pendingRejected": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "pendingWaiting": "{count, plural, =1{1 Änderung wartet auf Netz} other{{count} Änderungen warten auf Netz}}",
-  "@pendingWaiting": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "oidcUnknownUser": "Dein Authentik-Konto ist im Familienhub nicht freigeschaltet. Die E-Mail-Adresse muss zu einem Hub-Konto passen.",
   "oidcDisabled": "Dein Familienhub-Konto ist deaktiviert.",
   "oidcCancelled": "Anmeldung abgebrochen.",
@@ -37,11 +22,6 @@
   "install": "Installieren",
   "themeRemoveQuestion": "Theme entfernen?",
   "themeRemoveHint": "„{name}“ steht danach niemandem mehr zur Auswahl.",
-  "@themeRemoveHint": {
-    "placeholders": {
-      "name": {}
-    }
-  },
   "remove": "Entfernen",
   "appearance": "Darstellung",
   "fromGithub": "Aus GitHub",
@@ -60,11 +40,6 @@
   "moreProfileHint": "Profil, Bild und Farbe",
   "notifications": "Mitteilungen",
   "unreadCount": "{unread} neu",
-  "@unreadCount": {
-    "placeholders": {
-      "unread": {}
-    }
-  },
   "notificationsHistory": "Verlauf aller Mitteilungen",
   "reminders": "Erinnerungen",
   "documents": "Dokumente",
@@ -90,63 +65,17 @@
   "logout": "Abmelden",
   "logoutQuestion": "Abmelden?",
   "logoutPendingWarning": "{count} Änderungen ohne Netz sind noch nicht gesendet und gehen beim Abmelden verloren.",
-  "@logoutPendingWarning": {
-    "placeholders": {
-      "count": {}
-    }
-  },
   "loading": "Lädt",
   "patternDayMonthTime": "dd.MM. HH:mm",
   "asOf": ", Stand {at}",
-  "@asOf": {
-    "placeholders": {
-      "at": {}
-    }
-  },
   "offlineStatus": "Offline{stand}",
-  "@offlineStatus": {
-    "placeholders": {
-      "stand": {}
-    }
-  },
   "refreshFailed": "Aktualisierung fehlgeschlagen{stand} – {error}",
-  "@refreshFailed": {
-    "placeholders": {
-      "stand": {},
-      "error": {}
-    }
-  },
   "refreshing": "Wird aktualisiert{stand}",
-  "@refreshing": {
-    "placeholders": {
-      "stand": {}
-    }
-  },
   "upToDate": "Aktuell{stand}",
-  "@upToDate": {
-    "placeholders": {
-      "stand": {}
-    }
-  },
   "sourceNotConfigured": "{source} ist noch nicht eingerichtet",
-  "@sourceNotConfigured": {
-    "placeholders": {
-      "source": {}
-    }
-  },
   "sourceUnavailable": "{source} gerade nicht erreichbar",
-  "@sourceUnavailable": {
-    "placeholders": {
-      "source": {}
-    }
-  },
   "retry": "Erneut versuchen",
   "unexpectedError": "Unerwarteter Fehler: {error}",
-  "@unexpectedError": {
-    "placeholders": {
-      "error": {}
-    }
-  },
   "savedOffline": "Ohne Netz gemerkt – wird gesendet, sobald der Hub erreichbar ist",
   "today": "Heute",
   "tomorrow": "Morgen",
@@ -155,27 +84,12 @@
   "notSentYet": "Noch nicht gesendet",
   "pendingExplain": "Wird automatisch gesendet, sobald der Hub erreichbar ist. Beim Abmelden gehen diese Änderungen verloren.",
   "rejectedReason": "Abgelehnt: {conflict}",
-  "@rejectedReason": {
-    "placeholders": {
-      "conflict": {}
-    }
-  },
   "savedAt": "gemerkt {time}",
-  "@savedAt": {
-    "placeholders": {
-      "time": {}
-    }
-  },
   "hide": "Ausblenden",
   "discard": "Verwerfen",
   "sendNow": "Jetzt senden",
   "pleaseSignInAgain": "Bitte erneut anmelden",
   "listNotShared": "Die Liste „{listName}“ ist nicht für dich freigegeben",
-  "@listNotShared": {
-    "placeholders": {
-      "listName": {}
-    }
-  },
   "nextcloudFirst": "Bitte zuerst unter Mehr → Einstellungen → CalDAV-Konto dein Konto eintragen",
   "noConnectionNotSaved": "Keine Verbindung zum Server – Änderung nicht gespeichert",
   "nativeStateStale": "Änderung bestätigt, aber der native Zustand konnte nicht aktualisiert werden. Bitte neu laden; nicht wiederholen.",
@@ -217,73 +131,23 @@
   "done": "Erledigt",
   "delete": "Löschen",
   "doneCount": "Erledigt ({count})",
-  "@doneCount": {
-    "placeholders": {
-      "count": {}
-    }
-  },
   "completeTitle": "„{title}“ erledigen",
-  "@completeTitle": {
-    "placeholders": {
-      "title": {}
-    }
-  },
   "waitingForNetwork": "Wartet auf Netz",
   "noOpenTasks": "Keine offenen Aufgaben",
   "nothingAssignedToYou": "Niemand hat dir etwas zugewiesen",
   "youAssignedNothing": "Du hast niemandem etwas zugewiesen",
   "noFamilyTasks": "Keine Familienaufgaben",
   "fromName": "von {name}",
-  "@fromName": {
-    "placeholders": {
-      "name": {}
-    }
-  },
   "forName": "für {name}",
-  "@forName": {
-    "placeholders": {
-      "name": {}
-    }
-  },
   "deleteTaskQuestion": "Aufgabe löschen?",
   "deletedPermanently": "„{title}“ wird endgültig gelöscht.",
-  "@deletedPermanently": {
-    "placeholders": {
-      "title": {}
-    }
-  },
   "close": "Schließen",
   "editTask": "Aufgabe bearbeiten",
   "dueLabel": "Fällig: {due}",
-  "@dueLabel": {
-    "placeholders": {
-      "due": {}
-    }
-  },
   "forLabel": "Für: {name}",
-  "@forLabel": {
-    "placeholders": {
-      "name": {}
-    }
-  },
   "fromLabel": "Von: {name}",
-  "@fromLabel": {
-    "placeholders": {
-      "name": {}
-    }
-  },
   "listLabel": "Liste: {listName}",
-  "@listLabel": {
-    "placeholders": {
-      "listName": {}
-    }
-  },
   "rotationLabel": "Rotation: {people}",
-  "@rotationLabel": {
-    "placeholders": {
-      "people": {}
-    }
-  },
   "rotationExplain": "Nach Erledigung wechselt der nächste Termin zur nächsten Person.",
   "rotationNeedsPerson": "Bitte mindestens eine Person für die Rotation auswählen",
   "me": "Ich",
@@ -309,17 +173,7 @@
   "apiKeyChangeOnly": "API-Schlüssel (nur zum Ändern eingeben)",
   "checkSaveAccount": "Eigenes Konto prüfen und speichern",
   "serverLabel": "Server: {url}",
-  "@serverLabel": {
-    "placeholders": {
-      "url": {}
-    }
-  },
   "accountLabel": "Konto: {account}",
-  "@accountLabel": {
-    "placeholders": {
-      "account": {}
-    }
-  },
   "nativeWritesEnabled": "Native Schreibaktionen freigegeben",
   "readModeHint": "Lesemodus: Betreiber muss den geprüften Single-Writer-Übergang freigeben.",
   "unclearResult": "Unklares Operationsergebnis: im Fachsystem prüfen. Keine automatische Wiederholung oder Rückbuchung.",
@@ -331,11 +185,6 @@
   "reopen": "Wieder öffnen",
   "complete": "Erledigen",
   "reopenTitle": "„{title}“ wieder öffnen",
-  "@reopenTitle": {
-    "placeholders": {
-      "title": {}
-    }
-  },
   "nativeTasksUnreadable": "Native Aufgaben nicht lesbar",
   "nativeTaskNotFound": "Native Aufgabe in der Aktualisierung nicht gefunden.",
   "deleteNativeQuestion": "Native Aufgabe endgültig löschen?",
@@ -396,21 +245,7 @@
   "reloadFromHabitica": "Aus Habitica neu laden",
   "deleteInHabitica": "Aufgabe in Habitica löschen",
   "shoppingOpenCount": "{count, plural, =0{Einkaufsliste ist leer} =1{1 Artikel offen} other{{count} Artikel offen}}",
-  "@shoppingOpenCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "eventsCountLabel": "{count, plural, =1{Termin} other{Termine}}",
-  "@eventsCountLabel": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "goodMorning": "Guten Morgen",
   "hello": "Hallo",
   "goodEvening": "Guten Abend",
@@ -422,19 +257,9 @@
   "nothingPlannedToday": "Heute noch nichts geplant",
   "shoppingList": "Einkaufsliste",
   "unreadNotifications": "{unread} neue Mitteilungen",
-  "@unreadNotifications": {
-    "placeholders": {
-      "unread": {}
-    }
-  },
   "mine": "Meine",
   "forMe": "Für mich",
   "moreCount": "+ {count} weitere",
-  "@moreCount": {
-    "placeholders": {
-      "count": {}
-    }
-  },
   "addEllipsis": "Hinzufügen…",
   "houseControlsUnavailable": "Haussteuerung nicht verfügbar. Bitte aktualisieren.",
   "house": "Haus",
@@ -445,98 +270,39 @@
   "script": "Skript",
   "brightness": "Helligkeit",
   "brightnessOf": "{name}: Helligkeit {value} von 255",
-  "@brightnessOf": {
-    "placeholders": {
-      "name": {},
-      "value": {}
-    }
-  },
   "item": "Artikel",
   "noPlanIngredients": "Keine Zutaten aus dem Wochenplan",
   "nothingOnList": "Nichts auf der Liste",
   "removedTitle": "„{title}“ entfernt",
-  "@removedTitle": {
-    "placeholders": {
-      "title": {}
-    }
-  },
   "add": "Hinzufügen",
   "ownDish": "Eigenes Gericht",
   "recipeFromCookidoo": "Rezept aus Cookidoo",
   "mealOn": "Essen am {day}",
-  "@mealOn": {
-    "placeholders": {
-      "day": {}
-    }
-  },
   "dish": "Gericht",
   "deleteEntryQuestion": "Eintrag löschen?",
   "removeFromPlanHint": "„{title}“ aus dem Plan entfernen.",
-  "@removeFromPlanHint": {
-    "placeholders": {
-      "title": {}
-    }
-  },
   "ingredientsOnCookidooList": "{n} Zutaten auf der Cookidoo-Einkaufsliste",
-  "@ingredientsOnCookidooList": {
-    "placeholders": {
-      "n": {}
-    }
-  },
   "ingredientsNext7Days": "Zutaten der Woche auf die Einkaufsliste",
   "previousWeek": "Vorige Woche",
   "thisWeekRange": "Diese Woche · {range}",
-  "@thisWeekRange": {
-    "placeholders": {
-      "range": {}
-    }
-  },
   "weekNumberRange": "KW {week} · {range}",
-  "@weekNumberRange": {
-    "placeholders": {
-      "week": {},
-      "range": {}
-    }
-  },
   "nextWeek": "Nächste Woche",
   "minutesShort": "{minutes} Min.",
-  "@minutesShort": {
-    "placeholders": {
-      "minutes": {}
-    }
-  },
   "openInCookidoo": "In Cookidoo öffnen",
   "recipeActions": "Rezept-Aktionen",
   "ingredientsToList": "Zutaten auf die Einkaufsliste",
   "removeFromPlan": "Aus dem Plan nehmen",
   "addMeal": "Essen eintragen",
   "recipeFor": "Rezept für {day}",
-  "@recipeFor": {
-    "placeholders": {
-      "day": {}
-    }
-  },
   "searchCookidoo": "Rezept in Cookidoo suchen",
   "min3Letters": "Mindestens 3 Buchstaben eingeben",
   "nothingFound": "Nichts gefunden",
   "event": "Termin",
   "noEvents30": "Keine Termine in den nächsten 30 Tagen",
   "durationMinutes": "{minutes} min",
-  "@durationMinutes": {
-    "placeholders": {
-      "minutes": {}
-    }
-  },
   "newEvent": "Neuer Termin",
   "allDay": "Ganztägig",
   "testSentCount": "{count, plural, =1{Test an 1 Gerät gesendet} other{Test an {count} Geräte gesendet}}",
-  "@testSentCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "firebaseNotSetUp": "Firebase nicht eingerichtet",
   "seerrUnavailable": "Seerr gerade nicht erreichbar",
   "paperlessUser": "Paperless-Nutzer",
@@ -551,11 +317,6 @@
   "accessCustomHint": "Pro Bereich Lesen und/oder Schreiben festlegen. Schreiben schließt Lesen ein.",
   "accessWriteWarning": "Achtung: Mit Schreibrechten kann der Schlüssel in diesen Bereichen Einträge ändern und löschen – als du.",
   "accessCustomSummary": "Eigene Auswahl ({n} Bereiche)",
-  "@accessCustomSummary": {
-    "placeholders": {
-      "n": {}
-    }
-  },
   "accessCanRead": "Lesen",
   "accessCanWrite": "Schreiben",
   "accessScopesTitle": "Berechtigungen",
@@ -573,11 +334,6 @@
   "whatFor": "Wofür?",
   "egVoiceAssistant": "z. B. Sprachassistent",
   "keyFor": "Schlüssel für „{name}“",
-  "@keyFor": {
-    "placeholders": {
-      "name": {}
-    }
-  },
   "tokenShownOnce": "Wird nur jetzt angezeigt. Im Assistenten bei der Familienhub-Anbindung eintragen.",
   "tokenNotReturned": "Der Zugang wurde angelegt, aber der Schlüssel kam nicht an. Bitte den Zugang widerrufen und neu anlegen.",
   "copy": "Kopieren",
@@ -586,11 +342,6 @@
   "assistantAccessExplain": "Mit einem Zugang kann z. B. ein Sprachassistent deine Aufgaben, Einkäufe und Termine lesen und anlegen – immer nur als du. Widerrufen geht jederzeit.",
   "noAccessYet": "Noch kein Zugang angelegt",
   "lastUsed": "zuletzt {time}",
-  "@lastUsed": {
-    "placeholders": {
-      "time": {}
-    }
-  },
   "neverUsed": "noch nie benutzt",
   "revoke": "Widerrufen",
   "imageUnreadable": "Bild nicht lesbar",
@@ -598,23 +349,12 @@
   "rotate": "Drehen",
   "cropHint": "Mit zwei Fingern zoomen, mit einem verschieben",
   "requestedKindTitle": "{kind} „{title}“ gewünscht",
-  "@requestedKindTitle": {
-    "placeholders": {
-      "kind": {},
-      "title": {}
-    }
-  },
   "titleOrAuthor": "Titel oder Autor",
   "min3Chars": "Mindestens 3 Zeichen",
   "searchWithEnter": "Suchen mit Enter",
   "clear": "Leeren",
   "search": "Suchen",
   "nothingFoundAs": "Nichts als {kind} gefunden",
-  "@nothingFoundAs": {
-    "placeholders": {
-      "kind": {}
-    }
-  },
   "alreadyRequested": "Schon gewünscht",
   "request": "Wünschen",
   "myRequests": "Meine Wünsche",
@@ -628,11 +368,6 @@
   "appPassword": "App-Passwort",
   "savedReenterToChange": "Gespeichert. Zum Ändern neu eingeben.",
   "reminderCreatedOn": "Erinnerung am {date} angelegt",
-  "@reminderCreatedOn": {
-    "placeholders": {
-      "date": {}
-    }
-  },
   "reminderExists": "Erinnerung gibt es schon",
   "disconnectPaperless": "Paperless-Zugang trennen",
   "paperlessNotSetUp": "Paperless ist nicht eingerichtet",
@@ -640,20 +375,10 @@
   "clearSearch": "Suche leeren",
   "newest": "Neueste",
   "hitsCount": "{count} Treffer",
-  "@hitsCount": {
-    "placeholders": {
-      "count": {}
-    }
-  },
   "noDocuments": "Keine Dokumente",
   "deadlines": "Fristen",
   "remind": "Erinnern",
   "connectedAs": "Verbunden als {name}",
-  "@connectedAs": {
-    "placeholders": {
-      "name": {}
-    }
-  },
   "paperlessTokenInvalid": "Dein Paperless-Zugang gilt nicht mehr",
   "connectPaperless": "Paperless verbinden",
   "paperlessExplain": "Der Hub zeigt nur, was du auch selbst in Paperless siehst. Dafür brauchst du dein eigenes API-Token:\n1. Paperless im Browser öffnen\n2. Oben rechts auf deinen Namen → „Mein Profil“\n3. Bei „API-Token“ erzeugen bzw. kopieren und hier einfügen",
@@ -668,23 +393,10 @@
   "area": "Bereich",
   "yourFeedback": "Deine Rückmeldung",
   "feedbackIncludes": "Mitgeschickt werden App-Version ({appVersion}) und Plattform ({appPlatform}).",
-  "@feedbackIncludes": {
-    "placeholders": {
-      "appVersion": {},
-      "appPlatform": {}
-    }
-  },
   "toFamilyAdmins": "An die Verwaltung der Familie",
   "toDevelopers": "An die Entwickler (GitHub)",
   "githubIssueHint": "Öffnet ein vorausgefülltes GitHub-Issue; abschicken mit deinem eigenen GitHub-Konto.",
   "requestedKindTitleStatus": "{kind} „{title}“ gewünscht · {status}",
-  "@requestedKindTitleStatus": {
-    "placeholders": {
-      "kind": {},
-      "title": {},
-      "status": {}
-    }
-  },
   "all": "Alles",
   "movies": "Filme",
   "shows": "Serien",
@@ -698,33 +410,13 @@
   "notificationSettings": "Benachrichtigungen",
   "enablePushHere": "Mitteilungen auf diesem Gerät aktivieren",
   "pushOffHere": "Push auf diesem Gerät ist aus: {reason}.",
-  "@pushOffHere": {
-    "placeholders": {
-      "reason": {}
-    }
-  },
   "quietHours": "Ruhezeit",
   "quietHoursOff": "Ruhezeit aus",
   "fromTime": "Von {time}",
-  "@fromTime": {
-    "placeholders": {
-      "time": {}
-    }
-  },
   "untilTime": "Bis {time}",
-  "@untilTime": {
-    "placeholders": {
-      "time": {}
-    }
-  },
   "devices": "Geräte",
   "noDevices": "Noch kein Gerät registriert",
   "lastSeen": "zuletzt {time}",
-  "@lastSeen": {
-    "placeholders": {
-      "time": {}
-    }
-  },
   "sendTestNotification": "Test-Benachrichtigung senden",
   "noDeviceReached": "Kein Gerät erreicht. Ist Push eingerichtet und nicht stummgeschaltet?",
   "noNotifications": "Noch keine Mitteilungen",
@@ -748,11 +440,6 @@
   "colour": "Farbe",
   "profileSaved": "Profil gespeichert",
   "managedByAuthentik": "{username} · über Authentik verwaltet",
-  "@managedByAuthentik": {
-    "placeholders": {
-      "username": {}
-    }
-  },
   "createReminder": "Erinnerung anlegen",
   "noOpenReminders": "Keine offenen Erinnerungen",
   "firstHome": "Wer zuerst heimkommt",
@@ -786,22 +473,10 @@
   "listPrivate": "Privat",
   "taskListsExplain": "Private Listen siehst nur du. In Familienlisten dürfen alle schreiben.",
   "problemsCount": "{count, plural, =0{Alles läuft} =1{1 Problem} other{{count} Probleme}}",
-  "@problemsCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "feedback": "Feedback",
   "noFeedback": "Noch kein Feedback",
   "reportOnGithub": "Auf GitHub melden",
   "maxDevices": "Höchstens {max} – erst ein anderes Gerät abwählen",
-  "@maxDevices": {
-    "placeholders": {
-      "max": {}
-    }
-  },
   "houseCardSaved": "Haus-Karte gespeichert",
   "haNotSetUp": "Home Assistant ist noch nicht eingerichtet (Plugins & Zugänge)",
   "haUnavailable": "Home Assistant gerade nicht erreichbar",
@@ -820,11 +495,6 @@
   "familyRoles": "Familie & Rollen",
   "familyRolesHint": "Personen, Rollen, Verbindungen",
   "activeCount": "{count} aktiv",
-  "@activeCount": {
-    "placeholders": {
-      "count": {}
-    }
-  },
   "houseAdminHint": "Geräte für die Haus-Karte auswählen",
   "pluginsHint": "Anschalten, abschalten, Zugangsdaten",
   "serviceKeysHint": "Home Assistant & Co. benachrichtigen über den Hub",
@@ -833,55 +503,17 @@
   "feedbackAdminHint": "Rückmeldungen der Familie, weitergeben an GitHub",
   "logHint": "Letzte Warnungen und Fehler",
   "healthLine": "{message} · {ms} ms",
-  "@healthLine": {
-    "placeholders": {
-      "message": {},
-      "ms": {}
-    }
-  },
   "serverVersion": "Server {version}",
-  "@serverVersion": {
-    "placeholders": {
-      "version": {}
-    }
-  },
   "pushAndroidDevices": "Push Android: {count} Geräte",
-  "@pushAndroidDevices": {
-    "placeholders": {
-      "count": {}
-    }
-  },
   "pushAndroidOff": "Push Android: nicht eingerichtet",
   "webPushDevices": "Web-Push: {count}",
-  "@webPushDevices": {
-    "placeholders": {
-      "count": {}
-    }
-  },
   "createWithoutInvite": "Ohne Einladung anlegen (mit Start-Passwort)",
   "invitePerson": "Person einladen",
   "familyRolesExplain": "Anmeldung und Passwörter laufen über die Anmeldung (z. B. Authentik). Hier legst du fest, was jemand im Hub darf.",
   "neverSignedIn": "noch nie angemeldet",
   "lastSignIn": "zuletzt {date}",
-  "@lastSignIn": {
-    "placeholders": {
-      "date": {}
-    }
-  },
   "nameYou": "{name} (du)",
-  "@nameYou": {
-    "placeholders": {
-      "name": {}
-    }
-  },
   "userLine": "{username} · {last} · {count} Geräte",
-  "@userLine": {
-    "placeholders": {
-      "username": {},
-      "last": {},
-      "count": {}
-    }
-  },
   "createPerson": "Person anlegen",
   "usernameHint": "klein, ohne Leerzeichen",
   "usernameInvalid": "Nur Kleinbuchstaben, Ziffern und . _ - (2–40 Zeichen)",
@@ -907,12 +539,6 @@
   "enterServerAddress": "Bitte die Adresse des Servers eingeben",
   "serverNotRunning": "Server meldet keinen Betrieb",
   "noHubAt": "Kein Familienhub unter {url} erreichbar ({error})",
-  "@noHubAt": {
-    "placeholders": {
-      "url": {},
-      "error": {}
-    }
-  },
   "whichServer": "Mit welchem Server soll sich die App verbinden?",
   "serverAddress": "Server-Adresse",
   "enterSetupCode": "Einrichtungscode aus dem Server-Log eingeben",
@@ -944,64 +570,17 @@
   "setupComplete": "Fertig eingerichtet",
   "noServicesYet": "Noch keine Dienste verbunden – Termine, Erinnerungen und Essensplan funktionieren trotzdem.",
   "connectedList": "Verbunden: {services}.",
-  "@connectedList": {
-    "placeholders": {
-      "services": {}
-    }
-  },
   "setupDoneHint": "Alles lässt sich später unter Mehr → Verwaltung ändern. Push-Mitteilungen brauchen ein Firebase-Projekt (siehe Betriebsanleitung).",
   "validUntil": " (gültig bis {date})",
-  "@validUntil": {
-    "placeholders": {
-      "date": {}
-    }
-  },
   "inviteHello": "Hallo {name}, du bist zu unserem Familienhub eingeladen!",
-  "@inviteHello": {
-    "placeholders": {
-      "name": {}
-    }
-  },
   "inviteStep1": "1. App holen: Android unter {server}/downloads/ – iPhone: {server} in Safari öffnen und „Zum Home-Bildschirm“ wählen.",
-  "@inviteStep1": {
-    "placeholders": {
-      "server": {}
-    }
-  },
   "inviteStep2": "2. Server-Adresse in der App: {server}",
-  "@inviteStep2": {
-    "placeholders": {
-      "server": {}
-    }
-  },
   "inviteStep3Oidc": "3. „Mit Authentik anmelden“ und mit {email} anmelden.",
-  "@inviteStep3Oidc": {
-    "placeholders": {
-      "email": {}
-    }
-  },
   "inviteStep3OidcCode": "   Ohne Authentik-Konto: „Einladung einlösen“ mit dem Code {code}{until}.",
-  "@inviteStep3OidcCode": {
-    "placeholders": {
-      "code": {},
-      "until": {}
-    }
-  },
   "inviteStep3Code": "3. „Einladung einlösen“ tippen, Code {code}{until} eingeben und ein eigenes Passwort festlegen.",
-  "@inviteStep3Code": {
-    "placeholders": {
-      "code": {},
-      "until": {}
-    }
-  },
   "inviteEmailHint": "Bei Authentik: dieselbe Adresse wie dort",
   "invite": "Einladen",
   "inviteFor": "Einladung für {name}",
-  "@inviteFor": {
-    "placeholders": {
-      "name": {}
-    }
-  },
   "inviteCopied": "Einladung kopiert – jetzt z. B. per Messenger schicken",
   "copyText": "Text kopieren",
   "inviteCodeOnce": "Der Code wird nur jetzt angezeigt. Verloren? In der Familienliste einen neuen erzeugen.",
@@ -1019,103 +598,38 @@
   "noServer": "Kein Server eingerichtet",
   "sessionRenewed": "Sitzung erneuert; Aktion nicht wiederholt. Zustand aktualisieren.",
   "serverError": "Serverfehler ({status})",
-  "@serverError": {
-    "placeholders": {
-      "status": {}
-    }
-  },
   "houseActionRunning": "Diese Hausaktion läuft bereits.",
   "createdTitle": "„{title}“ angelegt",
-  "@createdTitle": {
-    "placeholders": {
-      "title": {}
-    }
-  },
   "completedTitle": "„{title}“ erledigt",
-  "@completedTitle": {
-    "placeholders": {
-      "title": {}
-    }
-  },
   "noTaskAccount": "Kein eigenes Aufgabenkonto gewählt",
   "actionRunningUnclear": "Aktion läuft oder Ergebnis unklar. Fachsystem prüfen; nicht wiederholen.",
   "actionRunning": "Aktion läuft. Fachsystem prüfen; nicht wiederholen.",
   "addedToList": "„{item}“ auf die Einkaufsliste",
-  "@addedToList": {
-    "placeholders": {
-      "item": {}
-    }
-  },
   "deletedTitle": "„{title}“ gelöscht",
-  "@deletedTitle": {
-    "placeholders": {
-      "title": {}
-    }
-  },
   "ingredientsAdded": "{count} Zutaten hinzugefügt",
-  "@ingredientsAdded": {
-    "placeholders": {
-      "count": {}
-    }
-  },
   "requested": "Gewünscht",
   "creatingInBackground": "Wird im Hintergrund angelegt",
   "noEvents": "Keine Termine",
   "nothingDueShort": "Nichts fällig",
   "widgetListEmpty": "🛒 Liste leer",
   "widgetOpenCount": "🛒 {count} offen",
-  "@widgetOpenCount": {
-    "placeholders": {
-      "count": {}
-    }
-  },
   "widgetTomorrow": "morgen",
   "asOfTime": "Stand {time}",
-  "@asOfTime": {
-    "placeholders": {
-      "time": {}
-    }
-  },
   "shoppingCount": "Einkauf · {count}",
-  "@shoppingCount": {
-    "placeholders": {
-      "count": {}
-    }
-  },
   "andMore": "\n… und {count} weitere",
-  "@andMore": {
-    "placeholders": {
-      "count": {}
-    }
-  },
   "in1HourShort": "In 1 Std.",
   "iosPushHint": "Auf dem iPhone kommen Mitteilungen über ntfy (siehe unten, falls eingerichtet) oder über die Web-App: Hub in Safari öffnen, „Zum Home-Bildschirm“ und dort Mitteilungen erlauben.",
   "firebaseMissing": "Firebase ist in dieser App-Version nicht eingerichtet",
   "androidNotificationsOff": "Mitteilungen sind in den Android-Einstellungen aus",
   "pushSetupFailed": "Push konnte nicht eingerichtet werden: {error}",
-  "@pushSetupFailed": {
-    "placeholders": {
-      "error": {}
-    }
-  },
   "browserNoNotifications": "Dieser Browser unterstützt keine Mitteilungen",
   "iosAddToHomeFirst": "Auf dem iPhone zuerst „Zum Home-Bildschirm“ hinzufügen und von dort öffnen",
   "notificationsBlocked": "Mitteilungen sind für diese Seite blockiert",
   "webPushNotOnServer": "Web Push ist auf dem Server nicht eingerichtet",
   "notificationsNotAllowed": "Mitteilungen nicht erlaubt",
   "webPushFailed": "Web Push fehlgeschlagen: {error}",
-  "@webPushFailed": {
-    "placeholders": {
-      "error": {}
-    }
-  },
   "webAppHome": "Web-App (Home-Bildschirm)",
   "familienhubApp": "Familienhub-App ({platform})",
-  "@familienhubApp": {
-    "placeholders": {
-      "platform": {}
-    }
-  },
   "widgetAndroid": "Widget (Android-Gerät)",
   "fromRecipes": "Aus Rezepten",
   "freeItems": "Freie Artikel",
@@ -1124,11 +638,6 @@
   "ntfyTitle": "Mitteilungen über ntfy",
   "ntfySubtitle": "Für iPhones und alle ohne Familienhub-App: echte Push-Mitteilungen über die ntfy-App",
   "ntfySteps": "1. ntfy-App installieren (App Store / Play Store)\n2. In der App den Server {server} eintragen\n3. Dieses Topic abonnieren – es ist geheim, nicht weitergeben:",
-  "@ntfySteps": {
-    "placeholders": {
-      "server": {}
-    }
-  },
   "ntfyCopyTopic": "Topic kopieren",
   "ntfyOpen": "In ntfy öffnen",
   "ntfyNewTopic": "Neues Topic",
@@ -1136,11 +645,6 @@
   "ntfyNewTopicHint": "Das alte Topic bekommt danach nichts mehr. Das neue musst du in der ntfy-App abonnieren.",
   "deleteEvent": "Termin löschen",
   "deleteEventQuestion": "„{title}“ aus dem Familienkalender löschen?",
-  "@deleteEventQuestion": {
-    "placeholders": {
-      "title": {}
-    }
-  },
   "sourcesTitle": "Woher kommen die Daten?",
   "sourcesHint": "Der Hub speichert Aufgaben, Einkauf und Termine selbst. Angeschlossene Dienste ersetzen oder ergänzen das. Nicht eingerichtete Dienste erst einrichten.",
   "sourcesAdmin": "Quellen je Bereich",
@@ -1165,58 +669,15 @@
   "recipeLink": "Link (optional)",
   "planOnDay": "Auf einen Tag legen",
   "plannedOn": "Für {day} eingeplant",
-  "@plannedOn": {
-    "placeholders": {
-      "day": {}
-    }
-  },
   "ingredientsToListCount": "{count, plural, =0{Keine Zutaten hinzugefügt} =1{1 Zutat auf der Einkaufsliste} other{{count} Zutaten auf der Einkaufsliste}}",
-  "@ingredientsToListCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "deleteRecipeQuestion": "Rezept löschen?",
   "deleteRecipeHint": "„{title}“ wird aus dem Rezeptbuch gelöscht.",
-  "@deleteRecipeHint": {
-    "placeholders": {
-      "title": {}
-    }
-  },
   "servingsMinutes": "{servings} Portionen · {minutes} Min.",
-  "@servingsMinutes": {
-    "placeholders": {
-      "servings": {},
-      "minutes": {}
-    }
-  },
   "servingsOnly": "{servings} Portionen",
-  "@servingsOnly": {
-    "placeholders": {
-      "servings": {}
-    }
-  },
   "openLink": "Link öffnen",
   "recipeFromSource": "Rezept aus {name}",
-  "@recipeFromSource": {
-    "placeholders": {
-      "name": {}
-    }
-  },
   "searchInSource": "Rezept in {name} suchen",
-  "@searchInSource": {
-    "placeholders": {
-      "name": {}
-    }
-  },
   "openInSource": "In {name} öffnen",
-  "@openInSource": {
-    "placeholders": {
-      "name": {}
-    }
-  },
   "discover": "Entdecken",
   "shelfPopular": "Beliebt",
   "shelfNew": "Neu & beliebt",
@@ -1235,19 +696,7 @@
   "icsUrlHint": "Oft unter „Kalender abonnieren“, „iCal“ oder „Export“ zu finden",
   "icsCheck": "Prüfen",
   "icsFound": "{count, plural, =0{Erreichbar, aber keine Termine in den nächsten 90 Tagen} =1{1 Termin in den nächsten 90 Tagen} other{{count} Termine in den nächsten 90 Tagen}}",
-  "@icsFound": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "icsRemoveQuestion": "„{name}“ nicht mehr abonnieren?",
-  "@icsRemoveQuestion": {
-    "placeholders": {
-      "name": {}
-    }
-  },
   "stepAreas": "Bereiche",
   "areasQuestion": "Wo sollen eure Daten liegen? Der Hub speichert alles selbst – angeschlossene Dienste ersetzen oder ergänzen das. Ihr könnt das später jederzeit ändern.",
   "inTheHub": "Im Hub",
@@ -1256,11 +705,6 @@
   "forYourChoice": "Für eure Auswahl einrichten",
   "moreServices": "Weitere Dienste (optional)",
   "notSetUpStaysInHub": "{services} noch nicht eingerichtet – bis dahin im Hub.",
-  "@notSetUpStaysInHub": {
-    "placeholders": {
-      "services": {}
-    }
-  },
   "unusedNotSwitchedOff": "Nicht genutzte Dienste konnten nicht abgeschaltet werden. Das geht unter Verwaltung → Plugins & Zugänge.",
   "viewList": "Liste",
   "viewWeek": "Woche",
@@ -1269,18 +713,7 @@
   "previousMonth": "Voriger Monat",
   "nextMonth": "Nächster Monat",
   "untilDate": "bis {date}",
-  "@untilDate": {
-    "placeholders": {
-      "date": {}
-    }
-  },
   "weekRange": "KW {week} · {range}",
-  "@weekRange": {
-    "placeholders": {
-      "week": {},
-      "range": {}
-    }
-  },
   "calendarTarget": "Kalender",
   "startLabel": "Beginn",
   "endLabel": "Ende",
@@ -1291,65 +724,24 @@
   "partOfSeries": "Teil einer Serie",
   "seriesTimesHint": "Zeiten einer Serie bitte im Kalender selbst ändern. Titel, Ort und Notiz gelten für die ganze Serie.",
   "deleteSeriesQuestion": "„{title}“ löschen? Das löscht die ganze Serie.",
-  "@deleteSeriesQuestion": {
-    "placeholders": {
-      "title": {}
-    }
-  },
   "deleteEventPlain": "„{title}“ löschen?",
-  "@deleteEventPlain": {
-    "placeholders": {
-      "title": {}
-    }
-  },
   "taskPlace": "Aufgabenort",
   "taskPlaceHint": "Hierhin kommen Aufgaben, die andere dir geben. Standardmäßig richtet sich der Ort nach deinen verbundenen Konten.",
   "taskPlaceAuto": "Automatisch ({place})",
-  "@taskPlaceAuto": {
-    "placeholders": {
-      "place": {}
-    }
-  },
   "taskPlaceNextcloud": "Nextcloud",
   "taskPlaceHabitica": "Habitica",
   "taskPlaceHub": "Familienhub",
   "taskPlaceSaved": "Aufgabenort gespeichert",
   "taskLandsWhereTheyWork": "Die Aufgabe landet dort, wo {name} sie bekommt.",
-  "@taskLandsWhereTheyWork": {
-    "placeholders": {
-      "name": {}
-    }
-  },
   "taskAssignedVia": "liegt in {place}",
-  "@taskAssignedVia": {
-    "placeholders": {
-      "place": {}
-    }
-  },
   "taskStatusUnknown": "Status unbekannt",
   "taskPriority": "Priorität",
   "taskOptionsIn": "Optionen in {place}",
-  "@taskOptionsIn": {
-    "placeholders": {
-      "place": {}
-    }
-  },
   "pluginInstall": "Plugin installieren",
   "pluginLinkHint": "Füge den Link zum GitHub-Repository des Plugins ein. Der Hub liest die Beschreibung des Plugins (familienhub-plugin.json) und zeigt dir, was es braucht, bevor etwas installiert wird.",
   "pluginCheck": "Prüfen",
   "pluginBy": "von {author}",
-  "@pluginBy": {
-    "placeholders": {
-      "author": {}
-    }
-  },
   "pluginVersionCommit": "Version {version} · Commit {sha}",
-  "@pluginVersionCommit": {
-    "placeholders": {
-      "version": {},
-      "sha": {}
-    }
-  },
   "pluginRepository": "Repository",
   "pluginHosts": "Verbindet sich mit",
   "pluginNoHosts": "Keine Angabe",
@@ -1358,69 +750,28 @@
   "pluginWarningBody": "Ein Plugin läuft im Hub mit vollem Zugriff: auf alle Daten, alle gespeicherten Zugangsdaten und das Netz, in dem der Hub steht. Installiere nur Plugins von Quellen, die du kennst und denen du vertraust.",
   "pluginTrust": "Ich kenne die Quelle und vertraue ihr",
   "pluginUpdateFrom": "Update von Version {oldVersion} auf {newVersion}",
-  "@pluginUpdateFrom": {
-    "placeholders": {
-      "oldVersion": {},
-      "newVersion": {}
-    }
-  },
   "pluginSameCommit": "Dieser Stand ist schon installiert. Du kannst ihn neu installieren, das repariert fehlende Dateien.",
   "pluginInstallOff": "Die Installation aus GitHub ist vom Betreiber abgeschaltet.",
   "pluginSettingsHeading": "Einstellungen für {name}",
-  "@pluginSettingsHeading": {
-    "placeholders": {
-      "name": {}
-    }
-  },
   "pluginExample": "z. B. {example}",
-  "@pluginExample": {
-    "placeholders": {
-      "example": {}
-    }
-  },
   "pluginFieldRequired": "Pflichtfeld",
   "pluginFieldUrl": "Bitte eine Adresse mit http:// oder https://",
   "pluginFieldNumber": "Bitte eine Zahl",
   "pluginInstalling": "Wird installiert. Das kann einige Minuten dauern.",
   "pluginInstallNoAnswer": "Keine Antwort vom Server. Die Installation kann dort noch laufen: schau gleich in der Liste nach.",
   "pluginInstalled": "{name} ist installiert",
-  "@pluginInstalled": {
-    "placeholders": {
-      "name": {}
-    }
-  },
   "pluginUpdated": "{name} ist aktualisiert",
-  "@pluginUpdated": {
-    "placeholders": {
-      "name": {}
-    }
-  },
   "pluginActiveNow": "Das Plugin ist aktiv.",
   "pluginNeedsSetup": "Trage noch die fehlenden Einstellungen ein, dann ist es aktiv.",
   "pluginRestartNeeded": "Damit alles vollständig greift, starte den Hub neu (docker compose restart familienhub).",
   "pluginRemoveQuestion": "Plugin entfernen?",
   "pluginRemoveHint": "„{name}“ und die gespeicherten Einstellungen werden gelöscht.",
-  "@pluginRemoveHint": {
-    "placeholders": {
-      "name": {}
-    }
-  },
   "pluginRemoved": "Plugin entfernt",
   "pluginRemovedRestart": "Plugin entfernt. Ein Neustart des Hubs räumt es ganz auf.",
   "pluginCheckUpdate": "Auf Update prüfen",
   "pluginFromGithub": "Aus GitHub installiert · {version}",
-  "@pluginFromGithub": {
-    "placeholders": {
-      "version": {}
-    }
-  },
   "pluginsNotLoaded": "Installiert, aber nicht geladen",
   "planOnDate": "Auf {day} einplanen",
-  "@planOnDate": {
-    "placeholders": {
-      "day": {}
-    }
-  },
   "recipeNoDetails": "Zu diesem Rezept gibt es hier keine weiteren Angaben.",
   "recipeDetailsFailed": "Die Rezeptdetails konnten nicht geladen werden.",
   "recipeQuickView": "Rezept",
@@ -1428,13 +779,6 @@
   "shoppingShowAsList": "Als Liste anzeigen",
   "shoppingNoRecipe": "Ohne Rezept",
   "shoppingFromRecipeCount": "aus {count, plural, =1{1 Rezept} other{{count} Rezepten}}",
-  "@shoppingFromRecipeCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "recipeIngredientsTitle": "Rezeptzutaten",
   "recipeIngredientsMerge": "Auf unsere Einkaufsliste zusammenführen",
   "recipeIngredientsMergeHint": "Zutaten von Cookidoo, Mealie und dem Rezeptbuch landen auf einer Liste, gleiche Zutaten werden zusammengeführt.",
@@ -1446,29 +790,8 @@
   "alarmHourBefore": "1 Stunde vorher",
   "alarmDayBefore": "1 Tag vorher",
   "alarmMinutesBefore": "{n} Minuten vorher",
-  "@alarmMinutesBefore": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "alarmHoursBefore": "{n} Stunden vorher",
-  "@alarmHoursBefore": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "alarmDaysBefore": "{n} Tage vorher",
-  "@alarmDaysBefore": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "calendarOnPhone": "Kalender ist am Handy eingerichtet",
   "calendarOnPhoneHint": "Dann erinnert das Handy an Termine. Ist das aus, schickt der Hub eine Mitteilung, sobald eine Termin-Erinnerung fällig ist.",
   "customiseToday": "Heute anpassen",
@@ -1491,9 +814,7 @@
   "templateAddItem": "Eintrag hinzufügen",
   "templateRemoveItem": "Eintrag entfernen",
   "templateItemCount": "{count, plural, =0{Keine Einträge} =1{1 Eintrag} other{{count} Einträge}}",
-  "@templateItemCount": {"placeholders": {"count": {"type": "int"}}},
   "templateDeleteQuestion": "Vorlage „{name}“ löschen?",
-  "@templateDeleteQuestion": {"placeholders": {"name": {"type": "String"}}},
   "templatePickItems": "Einträge auswählen",
   "templateApplyShopping": "Auf die Einkaufsliste",
   "templateApplyTasks": "Als Aufgaben anlegen",
@@ -1501,11 +822,8 @@
   "templateSaveShopping": "Einkaufsliste als Vorlage speichern",
   "templateSaved": "Vorlage gespeichert",
   "templateAppliedShopping": "{added} hinzugefügt, {skipped} standen schon auf der Liste",
-  "@templateAppliedShopping": {"placeholders": {"added": {"type": "int"}, "skipped": {"type": "int"}}},
   "templateAppliedTasks": "{created} Aufgaben angelegt",
-  "@templateAppliedTasks": {"placeholders": {"created": {"type": "int"}}},
   "templateAppliedPartial": "{failed} Einträge konnten nicht übernommen werden",
-  "@templateAppliedPartial": {"placeholders": {"failed": {"type": "int"}}},
   "templateListUnavailable": "Die Einkaufsliste ist gerade nicht erreichbar",
   "templateNothingSelected": "Wähle mindestens einen Eintrag",
   "importFromLink": "Von Link importieren",
@@ -1536,74 +854,14 @@
   "birthdayRemind": "Erinnerung",
   "birthdayRemindNone": "Keine Erinnerung",
   "birthdayRemindDays": "{days, plural, =0{Am Tag selbst} =1{1 Tag vorher} other{{days} Tage vorher}}",
-  "@birthdayRemindDays": {
-    "placeholders": {
-      "days": {
-        "type": "int"
-      }
-    }
-  },
   "birthdayDeleteQuestion": "Eintrag löschen?",
   "birthdayDeleteHint": "Auch die Geschenkideen dazu werden gelöscht.",
   "birthdayWhenBirthday": "{name} hat {days, plural, =0{heute} =1{morgen} other{in {days} Tagen}} Geburtstag",
-  "@birthdayWhenBirthday": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "days": {
-        "type": "int"
-      }
-    }
-  },
   "birthdayWhenTurns": "{name} wird {age} {days, plural, =0{heute} =1{morgen} other{in {days} Tagen}}",
-  "@birthdayWhenTurns": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "age": {
-        "type": "int"
-      },
-      "days": {
-        "type": "int"
-      }
-    }
-  },
   "birthdayWhenAnniversary": "{name}: Jahrestag {days, plural, =0{heute} =1{morgen} other{in {days} Tagen}}",
-  "@birthdayWhenAnniversary": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "days": {
-        "type": "int"
-      }
-    }
-  },
   "birthdayWhenAnniversaryYears": "{name}: {years}. Jahrestag {days, plural, =0{heute} =1{morgen} other{in {days} Tagen}}",
-  "@birthdayWhenAnniversaryYears": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "years": {
-        "type": "int"
-      },
-      "days": {
-        "type": "int"
-      }
-    }
-  },
   "giftIdeas": "Geschenkideen",
   "giftIdeaCount": "{count, plural, =1{1 Geschenkidee} other{{count} Geschenkideen}}",
-  "@giftIdeaCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "giftIdeaText": "Geschenkidee",
   "giftIdeaLink": "Link (optional)",
   "giftIdeasEmpty": "Noch keine Ideen. Sammle sie übers Jahr.",
@@ -1613,7 +871,6 @@
   "timetableHint": "Unterricht, Sport, Musik und Vereine der Kinder",
   "timetableHolidays": "Schulferien",
   "timetableSchoolUntil": "Schule bis {time}",
-  "@timetableSchoolUntil": {"placeholders": {"time": {}}},
   "timetableNoChildren": "Noch kein Kinderkonto. Lege ein Konto mit der Rolle Kind an, dann erscheint hier der Stundenplan.",
   "timetableEmptyDay": "Nichts eingetragen",
   "timetableAddEntry": "Eintrag hinzufügen",
@@ -1632,56 +889,29 @@
   "timetableDay": "Tag",
   "timetableCopyDay": "Tag kopieren",
   "timetableCopyDayTo": "{day} kopieren nach",
-  "@timetableCopyDayTo": {"placeholders": {"day": {}}},
   "timetableCopyReplaces": "Vorhandene Einträge an diesen Tagen werden ersetzt.",
   "timetableCopyWeek": "{src} nach {dst} kopieren",
-  "@timetableCopyWeek": {"placeholders": {"src": {}, "dst": {}}},
   "timetableCopied": "{count, plural, =1{1 Eintrag kopiert} other{{count} Einträge kopiert}}",
-  "@timetableCopied": {"placeholders": {"count": {"type": "int"}}},
   "timetableSettings": "Einstellungen",
   "timetableAbWeeks": "A/B-Wochen",
   "timetableAbWeeksHelp": "Für Stundenpläne, die jede zweite Woche wechseln. Wähle eine Woche, die eine A-Woche ist.",
   "timetableAbReference": "A-Woche: {date}",
-  "@timetableAbReference": {"placeholders": {"date": {}}},
   "timetableAbOff": "Aus",
   "timetablePickWeek": "Woche wählen",
   "timetableHolidayFeed": "Ferienkalender",
   "timetableHolidayFeedHelp": "Ein Kalender-Abo (Administration, Kalender-Abos), dessen Termine Schulferien sind. An diesen Tagen entfällt der Unterricht.",
   "timetableHolidayFeedNone": "Keiner",
   "timetableHolidayNow": "Schulferien bis {date}: Unterricht ausgeblendet",
-  "@timetableHolidayNow": {"placeholders": {"date": {}}},
   "timetableHolidayNext": "Nächste Ferien: {title} ab {date}",
-  "@timetableHolidayNext": {"placeholders": {"title": {}, "date": {}}},
   "timetableThisWeek": "Diese Woche: {week}",
-  "@timetableThisWeek": {"placeholders": {"week": {}}},
   "timetableEndAfterStart": "Das Ende muss nach dem Beginn liegen",
   "starsTitle": "Sterne",
   "starsHint": "Sterne sammeln, Belohnungen holen",
   "starsCount": "{n} Sterne",
-  "@starsCount": {
-    "placeholders": {
-      "n": {}
-    }
-  },
   "starsAvailable": "{n} verfügbar",
-  "@starsAvailable": {
-    "placeholders": {
-      "n": {}
-    }
-  },
   "starsReserved": "{n} für Wünsche reserviert",
-  "@starsReserved": {
-    "placeholders": {
-      "n": {}
-    }
-  },
   "nextReward": "Nächste Belohnung",
   "starsMissing": "noch {n} Sterne",
-  "@starsMissing": {
-    "placeholders": {
-      "n": {}
-    }
-  },
   "rewardWithinReach": "Du kannst sie dir wünschen!",
   "rewards": "Belohnungen",
   "starsNoRewards": "Noch keine Belohnungen.",
@@ -1714,41 +944,25 @@
   "starsConfirmTasksHint": "Sterne zählen erst, wenn ein Elternteil bestätigt hat.",
   "taskStars": "Sterne für diese Aufgabe",
   "starsWaitingForYou": "{n} warten auf dich",
-  "@starsWaitingForYou": {
-    "placeholders": {
-      "n": {}
-    }
-  },
   "starsNotEnough": "Dafür fehlen noch Sterne.",
   "catStars": "Sterne und Belohnungen",
   "catPlugins": "Plugins",
   "pluginCardEmpty": "Keine Angaben",
   "pluginCardOpenLink": "Öffnet {host}",
-  "@pluginCardOpenLink": {"placeholders": {"host": {"type": "String"}}},
   "pluginCardFrom": "Vom Plugin {name}",
-  "@pluginCardFrom": {"placeholders": {"name": {"type": "String"}}},
   "rewardAction": "Aktion (Plugin)",
   "rewardActionHint": "Wird ausgeführt, wenn du diese Belohnung bewilligst, z. B. in einem verbundenen Dienst.",
   "rewardActionNone": "Keine Aktion",
   "rewardActionUnavailable": "nicht verfügbar",
   "rewardActionPluginOff": "Das Plugin dieser Aktion ist aus. Die Aktion läuft erst wieder, wenn es aktiv ist.",
   "rewardActionParamMissing": "{label} fehlt",
-  "@rewardActionParamMissing": {"placeholders": {"label": {"type": "String"}}},
   "rewardActionParamNumber": "{label} muss eine Zahl sein",
-  "@rewardActionParamNumber": {"placeholders": {"label": {"type": "String"}}},
   "rewardActionDone": "Bewilligt. Aktion ausgeführt: {message}",
-  "@rewardActionDone": {"placeholders": {"message": {"type": "String"}}},
   "rewardActionFailed": "Bewilligt, aber die Aktion ist fehlgeschlagen: {message}",
-  "@rewardActionFailed": {"placeholders": {"message": {"type": "String"}}},
   "pluginTestFailedHint": "Das Plugin ist installiert, aber der Verbindungstest ist fehlgeschlagen. Die Einstellungen kannst du unter Plugins & Zugänge prüfen.",
   "backupTitle": "Backup",
   "backupHint": "Sichern und wiederherstellen",
   "backupLastLine": "Letztes Backup: {date}",
-  "@backupLastLine": {
-    "placeholders": {
-      "date": {}
-    }
-  },
   "backupNoneYet": "Noch kein Backup",
   "backupLastFailed": "Das letzte Backup ist fehlgeschlagen",
   "backupDownload": "Backup herunterladen",
@@ -1759,25 +973,10 @@
   "backupNoneStored": "Noch keine Backups im Datenordner des Hubs",
   "backupAuto": "Nächtliches Backup",
   "backupAutoHint": "Jede Nacht ab {time} Uhr in den Datenordner des Hubs",
-  "@backupAutoHint": {
-    "placeholders": {
-      "time": {}
-    }
-  },
   "backupKeep": "Letzte Backups behalten: {count}",
-  "@backupKeep": {
-    "placeholders": {
-      "count": {}
-    }
-  },
   "backupRestore": "Wiederherstellen",
   "backupRestoreTitle": "Backup wiederherstellen?",
   "backupRestoreWarning": "ACHTUNG: Alle aktuellen Daten des Hubs werden durch dieses Backup ersetzt (Stand {date}). Davor wird der jetzige Stand automatisch als Backup abgelegt. Danach muss der Hub neu gestartet werden.",
-  "@backupRestoreWarning": {
-    "placeholders": {
-      "date": {}
-    }
-  },
   "backupRestoreConfirm": "Alles ersetzen",
   "backupRestoreDone": "Wiederhergestellt",
   "backupRestartNeeded": "Bitte den Hub jetzt neu starten (docker compose restart familienhub), damit alles neu geladen wird.",
@@ -1799,17 +998,7 @@
   "updateTitle": "Updates",
   "updateHint": "Hinweis auf neue Versionen",
   "updateAvailable": "Version {version} ist verfügbar",
-  "@updateAvailable": {
-    "placeholders": {
-      "version": {}
-    }
-  },
   "updateCurrent": "Installiert: {version}",
-  "@updateCurrent": {
-    "placeholders": {
-      "version": {}
-    }
-  },
   "updateUpToDate": "Der Hub ist auf dem neuesten Stand",
   "updateReleaseNotes": "Versionshinweise ansehen",
   "updateCommand": "Update-Befehl auf dem Server",
@@ -1835,66 +1024,48 @@
   "storeUpdate": "Aktualisieren",
   "storeUpdateAvailable": "Update verfügbar",
   "storeUpdateFromTo": "Installiert: {installed} · neu: {available}",
-  "@storeUpdateFromTo": {"placeholders": {"installed": {"type": "String"}, "available": {"type": "String"}}},
   "storeConflict": "Schon aus einer anderen Quelle installiert",
   "storeIncompatible": "Braucht Familienhub {version} oder neuer",
-  "@storeIncompatible": {"placeholders": {"version": {"type": "String"}}},
   "storeNoMatches": "Keine passenden Einträge",
   "storeEmpty": "Im Store gibt es noch keine Einträge",
   "storeSourceUnreachable": "{name}: gerade nicht erreichbar. Bitte später erneut versuchen.",
-  "@storeSourceUnreachable": {"placeholders": {"name": {"type": "String"}}},
   "storeSourceInvalid": "{name}: keine gültige index.json gefunden.",
-  "@storeSourceInvalid": {"placeholders": {"name": {"type": "String"}}},
   "storeSourceStale": "{name}: nicht erreichbar, zeigt den letzten bekannten Stand.",
-  "@storeSourceStale": {"placeholders": {"name": {"type": "String"}}},
   "storeSources": "Quellen",
   "storeSourcesHint": "Der offizielle Store enthält nur Einträge, die die Maintainer geprüft haben. Eigene Quellen sind GitHub-Repositorys mit einer index.json im selben Format.",
   "storeOfficial": "Offizieller Store",
   "storeEntries": "{count} Einträge",
-  "@storeEntries": {"placeholders": {"count": {"type": "int"}}},
   "storeAddSource": "Quelle hinzufügen",
   "storeUnverifiedTitle": "Nicht geprüfte Quelle",
   "storeUnverifiedSourceBody": "Einträge aus eigenen Quellen haben die Maintainer nicht geprüft. Plugins daraus laufen im Hub mit vollem Zugriff. Füge nur Repositorys hinzu, deren Betreibern du vertraust.",
   "storeUnverifiedInstallBody": "„{name}“ stammt aus einer Quelle, die die Maintainer nicht geprüft haben. Installiere es nur, wenn du der Quelle vertraust.",
-  "@storeUnverifiedInstallBody": {"placeholders": {"name": {"type": "String"}}},
   "storeUnderstand": "Ich habe verstanden",
   "storeContinueAnyway": "Trotzdem fortfahren",
   "storeRemoveSource": "Quelle entfernen?",
   "storeRemoveSourceHint": "„{name}“ verschwindet aus dem Store. Installierte Plugins und Themes bleiben erhalten.",
-  "@storeRemoveSourceHint": {"placeholders": {"name": {"type": "String"}}},
   "storeSourceAdded": "Quelle hinzugefügt",
   "storeNeeds": "Einstellungen",
   "storeNoSettings": "Keine Einstellungen nötig",
   "storeDetailsFailed": "Details ließen sich gerade nicht laden.",
   "storeColors": "Farben",
   "storeThemeInstalled": "Theme „{name}“ installiert",
-  "@storeThemeInstalled": {"placeholders": {"name": {"type": "String"}}},
   "storeThemeUpdated": "Theme „{name}“ aktualisiert",
-  "@storeThemeUpdated": {"placeholders": {"name": {"type": "String"}}},
   "storeOpenRepo": "Repository öffnen",
   "storeScreenshot": "Bildschirmfoto {index}",
-  "@storeScreenshot": {"placeholders": {"index": {"type": "int"}}},
   "storeVersion": "Version",
   "timetableSchoolCancelled": "Schule fällt aus",
   "timetablePeriodsCancelled": "{periods} Stunde ausgefallen",
-  "@timetablePeriodsCancelled": {"placeholders": {"periods": {}}},
   "timetableLessonsCancelled": "{count, plural, =1{1 Stunde ausgefallen} other{{count} Stunden ausgefallen}}",
-  "@timetableLessonsCancelled": {"placeholders": {"count": {"type": "int"}}},
   "timetableSubstitutions": "{count, plural, =1{1 Vertretung} other{{count} Vertretungen}}",
-  "@timetableSubstitutions": {"placeholders": {"count": {"type": "int"}}},
   "timetableEntryCancelled": "{title} fällt aus",
-  "@timetableEntryCancelled": {"placeholders": {"title": {}}},
   "timetableStatusCancelled": "Ausgefallen",
   "timetableStatusSubstitution": "Vertretung",
   "timetableStatusChanged": "Geändert",
   "timetableViewWeek": "Aktuelle Woche",
   "timetableViewTemplate": "Wochenplan",
   "timetableFromPlugin": "Stundenplan von {name}",
-  "@timetableFromPlugin": {"placeholders": {"name": {}}},
   "timetablePluginUnavailable": "{name} ist nicht erreichbar. Es gelten die eigenen Einträge.",
-  "@timetablePluginUnavailable": {"placeholders": {"name": {}}},
   "timetableWeekRange": "{start} – {end}",
-  "@timetableWeekRange": {"placeholders": {"start": {}, "end": {}}},
   "timetablePrevWeek": "Vorherige Woche",
   "timetableNextWeek": "Nächste Woche",
   "timetableSources": "Stundenplan-Quellen",
@@ -1920,24 +1091,8 @@
   "listCreated": "Liste angelegt",
   "mainList": "Allgemein",
   "namedListHeading": "-Liste {name} (von {person})",
-  "@namedListHeading": {
-    "placeholders": {
-      "name": {},
-      "person": {}
-    }
-  },
   "namedListHeadingPlain": "-Liste {name}",
-  "@namedListHeadingPlain": {
-    "placeholders": {
-      "name": {}
-    }
-  },
   "assignedItem": "(zugeordnet {name})",
-  "@assignedItem": {
-    "placeholders": {
-      "name": {}
-    }
-  },
   "myConnections": "Meine Verbindungen",
   "myConnectionsHint": "Eigene Zugänge für Plugins",
   "myConnectionsEmpty": "Keines der aktiven Plugins braucht persönliche Angaben.",
@@ -1956,11 +1111,6 @@
   "settingsGroupAccounts": "Konten & Verbindungen",
   "taskPlaceTitle": "Wo meine Aufgaben liegen",
   "appVersionLine": "App-Version {version}",
-  "@appVersionLine": {
-    "placeholders": {
-      "version": {}
-    }
-  },
   "adminGroupFamily": "Familie",
   "adminGroupData": "Daten",
   "adminGroupExtensions": "Erweiterungen",
@@ -1970,49 +1120,17 @@
   "areasExplanation": "Ausgeschaltete Bereiche verschwinden bei allen aus der Leiste, aus „Mehr“ und von „Heute“. Es wird nichts gelöscht, und Mitteilungen kommen weiterhin.",
   "resetPassword": "Passwort zurücksetzen",
   "resetFor": "Neues Passwort für {name}",
-  "@resetFor": {
-    "placeholders": {
-      "name": {}
-    }
-  },
   "resetHello": "Hallo {name}, hier ist dein Code für ein neues Passwort im Familienhub.",
-  "@resetHello": {
-    "placeholders": {
-      "name": {}
-    }
-  },
   "resetStep1": "1. App öffnen und bei der Anmeldung „Passwort vergessen?“ tippen. Server-Adresse: {server}",
-  "@resetStep1": {
-    "placeholders": {
-      "server": {}
-    }
-  },
   "resetStep2": "2. Code {code}{until} eingeben und ein neues Passwort festlegen.",
-  "@resetStep2": {
-    "placeholders": {
-      "code": {},
-      "until": {}
-    }
-  },
   "resetHint": "Das alte Passwort gilt, bis der Code eingelöst ist. Danach sind alle anderen Geräte dieser Person abgemeldet.",
   "forgotPassword": "Passwort vergessen?",
   "forgotPasswordHelp": "Bitte einen Admin eurer Familie um einen Code: Mehr → Verwaltung → Familie & Rollen → Passwort zurücksetzen. Damit legst du ein neues Passwort fest.",
   "forgotPasswordAdmin": "Bist du der einzige Admin? Dann erzeugt dieser Befehl auf dem Server den Code (Benutzername anhängen):",
   "enterCode": "Code eingeben",
   "inviteStep1Release": "1. App holen: Android unter {url} (APK-Datei) – iPhone: {server} in Safari öffnen und „Zum Home-Bildschirm“ wählen.",
-  "@inviteStep1Release": {
-    "placeholders": {
-      "url": {},
-      "server": {}
-    }
-  },
   "codeExpired": "abgelaufen",
   "codeValidUntil": "gültig bis {date}",
-  "@codeValidUntil": {
-    "placeholders": {
-      "date": {}
-    }
-  },
   "demoBanner": "Demo mit erfundener Familie. Nichts wird gespeichert.",
   "demoRestart": "Neu starten",
   "demoInstall": "Selbst installieren",
@@ -2030,7 +1148,6 @@
   "kioskModeHint": "Dieses Gerät als Wandtablet: nur der Tag der Familie, ohne Menü",
   "kioskAbout": "Zeigt Uhr, Wetter und die Karten der Familie groß und ohne Menü. Die Seite aktualisiert sich selbst, und der Bildschirm bleibt an. Welche Karten zu sehen sind, legst du wie gewohnt über „Heute anpassen“ fest.",
   "kioskAccountTitle": "Angemeldet als {name}",
-  "@kioskAccountTitle": {"placeholders": {"name": {"type": "String"}}},
   "kioskAccountHint": "Wer am Tablet steht, handelt mit diesem Konto. Für die Wand eignet sich ein eigenes Konto mit der Rolle Gast: Es sieht alles Gemeinsame und hakt den Einkauf ab, kann aber keine Aufgaben ändern und nichts im Haus schalten. Mit der Rolle Kind lassen sich auch Aufgaben abhaken, mit der Rolle Partner auch Lichter schalten. Ein Admin legt es unter „Familie & Rollen“ an.",
   "kioskSize": "Größe",
   "kioskPinTitle": "PIN zum Verlassen (freiwillig)",
@@ -2040,7 +1157,6 @@
   "kioskPinSet": "Eine PIN ist gesetzt.",
   "kioskPinWrong": "Falsche PIN",
   "kioskPinLocked": "Zu viele Versuche. Bitte {seconds} Sekunden warten.",
-  "@kioskPinLocked": {"placeholders": {"seconds": {"type": "int"}}},
   "kioskNoWakeLock": "Dieser Browser lässt die Seite den Bildschirm nicht wach halten (das geht nur über HTTPS). Stelle im Gerät ein, dass der Bildschirm an bleibt.",
   "kioskStart": "Kiosk-Modus starten",
   "kioskLeave": "Kiosk verlassen",
@@ -2048,6 +1164,5 @@
   "kioskLeaveHint": "Zum Verlassen lange auf die Uhr drücken",
   "kioskNoEvents": "In den nächsten 7 Tagen nichts im Kalender",
   "kioskNoMeals": "Für die nächsten Tage noch nichts geplant",
-  "kioskUntil": "bis {date}",
-  "@kioskUntil": {"placeholders": {"date": {"type": "String"}}}
+  "kioskUntil": "bis {date}"
 }

@@ -32,10 +32,17 @@ String resolveLanguage(String? choice, {Locale? device}) {
   return appLanguages.containsKey(code) ? code : 'en';
 }
 
+/// Locale for dates and numbers. Languages that `intl` does not know use the English formats.
+String intlLocale(String code) => switch (code) {
+      'de' => 'de_DE',
+      'en' => 'en_US',
+      _ => DateFormat.localeExists(code) ? code : 'en_US',
+    };
+
 /// Sprache setzen: Texte, Datums- und Zahlenformate.
 void setAppLanguage(String code) {
   _current = lookupAppLocalizations(Locale(code));
-  Intl.defaultLocale = code == 'de' ? 'de_DE' : 'en_US';
+  Intl.defaultLocale = intlLocale(code);
 }
 
 /// Für Hintergrund-Isolates und den Start: gespeicherte Wahl laden und setzen.
@@ -65,8 +72,25 @@ const _enPatterns = {
   'EEE, d.M. HH:mm': 'EEE, M/d HH:mm',
   'd.': 'd',
   'd. MMMM': 'MMMM d',
+  'd. MMM': 'MMM d',
+  'd. MMM yyyy': 'MMM d, yyyy',
+  'EEEE, d. MMM': 'EEEE, MMM d',
+  'd.M.y HH:mm': 'M/d/y HH:mm',
 };
 
-/// Datumsformat in der Sprache der App. Muster werden deutsch notiert, Englisch über [_enPatterns].
-DateFormat localDate(String dePattern) =>
-    appLanguage == 'de' ? DateFormat(dePattern, 'de_DE') : DateFormat(_enPatterns[dePattern] ?? dePattern, 'en_US');
+/// The pattern for any other language: day before month like German, without the German dots ("d. MMMM" → "d MMMM",
+/// "d.M.yyyy" → "d/M/yyyy").
+String _neutralPattern(String de) => de
+    .replaceAllMapped(RegExp(r'\bd(d?)\.M(M?)\.(y+)'), (m) => 'd${m[1]}/M${m[2]}/${m[3]}')
+    .replaceAllMapped(RegExp(r'\bd(d?)\.M(M?)\.'), (m) => 'd${m[1]}/M${m[2]}')
+    .replaceAll(RegExp(r'\bd\.'), 'd');
+
+/// Date pattern for the language [code]; the code notes patterns in German.
+String datePattern(String dePattern, String code) => switch (code) {
+      'de' => dePattern,
+      'en' => _enPatterns[dePattern] ?? dePattern,
+      _ => _neutralPattern(dePattern),
+    };
+
+/// Datumsformat in der Sprache der App. Muster werden deutsch notiert, siehe [datePattern].
+DateFormat localDate(String dePattern) => DateFormat(datePattern(dePattern, appLanguage), intlLocale(appLanguage));

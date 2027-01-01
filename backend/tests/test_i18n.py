@@ -4,7 +4,7 @@ import ast
 import pathlib
 import re
 
-from app.core.i18n import EN, parse_accept_language, translate
+from app.core.i18n import EN, known_or_english, parse_accept_language, translate
 
 APP = pathlib.Path(__file__).resolve().parents[1] / "app"
 
@@ -77,6 +77,15 @@ def test_accept_language_parsing():
     assert parse_accept_language(None) is None
 
 
+def test_readers_of_other_languages_get_english():
+    assert known_or_english("fr") == "en"
+    assert known_or_english("fr-FR,fr;q=0.9,de;q=0.5") == "de"  # they said German is fine
+    assert known_or_english("de-AT") == "de"
+    # no wish at all: the default stays
+    for header in (None, "", "*", "*;q=0.5"):
+        assert known_or_english(header) is None
+
+
 def test_error_detail_follows_the_app_language(client, monkeypatch):
     from app.config import settings
 
@@ -85,10 +94,12 @@ def test_error_detail_follows_the_app_language(client, monkeypatch):
     de = client.get("/api/push/vapid-public-key")
     en = client.get("/api/push/vapid-public-key", headers={"Accept-Language": "en-GB,en;q=0.9"})
     app_wins = client.get("/api/push/vapid-public-key", headers={"Accept-Language": "en", "X-App-Language": "de"})
+    french = client.get("/api/push/vapid-public-key", headers={"Accept-Language": "fr-FR,fr;q=0.9", "X-App-Language": "fr"})
     assert de.status_code == en.status_code == 501
     assert de.json()["detail"] == "Web Push nicht eingerichtet (VAPID-Schlüssel fehlen)"
     assert en.json()["detail"] == "Web Push not set up (VAPID keys missing)"
     assert app_wins.json()["detail"] == de.json()["detail"]
+    assert french.json()["detail"] == en.json()["detail"]  # a language the server lacks
 
 
 def test_cookies_survive_translation(client, admin_token):
