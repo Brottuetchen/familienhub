@@ -1,5 +1,5 @@
 import 'dart:typed_data';
-import 'dart:ui' show ImageFilter, PointerDeviceKind;
+import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -11,6 +11,7 @@ import '../../providers/providers.dart';
 import '../../widgets/common.dart';
 import '../more/plugin_pages.dart';
 import 'live_picture.dart';
+import 'photo_viewer.dart';
 
 /// A card an installed plugin adds to "Today": title, icon, a few lines, an optional picture and badge, and an
 /// optional target: a page of the plugin (inside the app) or a link (outside). The server has already validated and shortened all of it.
@@ -38,19 +39,26 @@ class PluginCard extends ConsumerWidget {
     final link = page == null ? _link : null;
     final slides = card.slides.length >= 2 ? card.slides : const <PluginCardSlide>[];
     final image = slides.isEmpty ? card.image : null;
+    // Pictures open large in the app. The link to the photo server stays on its own line: there one has to sign in.
+    final photos = [
+      if (image != null && !card.live) PluginCardSlide(image, caption: card.title, link: card.link) else ...slides,
+    ];
+    void large(int first) => showPhotos(context, photos, first, open: opens ? (uri) => _open(uri) : null).ignore();
     return SectionCard(
       key: Key('plugin-card-${card.key}'),
       icon: pluginCardIcon(card.icon),
       title: card.title,
       onTap: page != null
           ? () => openPluginPage(context, ref, card.plugin, page.id, path: page.path)
-          : (link == null ? null : () => _open(link)),
+          : photos.isNotEmpty
+              ? () => large(0)
+              : (link == null ? null : () => _open(link)),
       trailing: card.switchOn != null
           ? _CardSwitch(card: card)
           : card.badge == null
           ? (page != null
               ? Icon(Icons.chevron_right, size: 20, color: theme.colorScheme.onSurfaceVariant)
-              : (link == null ? null : Icon(Icons.open_in_new, size: 18, color: theme.colorScheme.onSurfaceVariant)))
+              : (link == null || photos.isNotEmpty ? null : Icon(Icons.open_in_new, size: 18, color: theme.colorScheme.onSurfaceVariant)))
           : ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 96),
               child: Container(
@@ -79,7 +87,7 @@ class PluginCard extends ConsumerWidget {
           else if (slides.isNotEmpty)
             Padding(
               padding: EdgeInsets.only(bottom: card.lines.isEmpty ? 0 : 8),
-              child: _PluginCardSlides(slides: slides, label: card.title, open: _open),
+              child: _PluginCardSlides(slides: slides, label: card.title, open: large),
             ),
           if (image != null && !card.live)
             Padding(
@@ -101,7 +109,16 @@ class PluginCard extends ConsumerWidget {
           if (link != null)
             Padding(
               padding: const EdgeInsets.only(top: 6),
-              child: Text(l10n.pluginCardOpenLink(link.host), style: muted),
+              child: photos.isEmpty
+                  ? Text(l10n.pluginCardOpenLink(link.host), style: muted)
+                  : InkWell(
+                      key: const Key('plugin-card-link'),
+                      onTap: () => _open(link),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 4),
+                        child: Text(l10n.pluginCardOpenLink(link.host), style: muted),
+                      ),
+                    ),
             ),
         ],
       ),
@@ -169,12 +186,11 @@ Uri? _httpsUri(String? value) {
   return uri != null && uri.scheme == 'https' && uri.host.isNotEmpty ? uri : null;
 }
 
-/// Two or more pictures in one card: swipe between them, dots show where you are. Tapping a picture opens its
-/// own link (if any).
+/// Two or more pictures in one card: swipe between them, dots show where you are. Tapping a picture shows it large.
 class _PluginCardSlides extends StatefulWidget {
   final List<PluginCardSlide> slides;
   final String label;
-  final Future<void> Function(Uri uri) open;
+  final void Function(int index) open;
   const _PluginCardSlides({required this.slides, required this.label, required this.open});
 
   @override
@@ -201,22 +217,18 @@ class _PluginCardSlidesState extends State<_PluginCardSlides> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _PictureFrame(
-          // Flutter only lets touch and trackpad drag by default; on a PC the other pictures were out of reach.
-          child: ScrollConfiguration(
-            behavior: ScrollConfiguration.of(context).copyWith(dragDevices: PointerDeviceKind.values.toSet()),
-            child: PageView.builder(
-              key: const Key('plugin-card-slides'),
-              controller: _controller,
-              itemCount: slides.length,
-              onPageChanged: (i) => setState(() => _page = i),
-              itemBuilder: (context, i) {
-                final link = _httpsUri(slides[i].link);
-                final picture = _PluginCardImage(path: slides[i].image, label: slides[i].caption ?? widget.label);
-                return Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 2),
-                  child: link == null ? picture : GestureDetector(onTap: () => widget.open(link), child: picture),
-                );
-              },
+          child: PageView.builder(
+            key: const Key('plugin-card-slides'),
+            controller: _controller,
+            scrollBehavior: anyPointerDrags(context),
+            itemCount: slides.length,
+            onPageChanged: (i) => setState(() => _page = i),
+            itemBuilder: (context, i) => Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 2),
+              child: GestureDetector(
+                onTap: () => widget.open(i),
+                child: _PluginCardImage(path: slides[i].image, label: slides[i].caption ?? widget.label),
+              ),
             ),
           ),
         ),

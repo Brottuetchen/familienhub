@@ -1,3 +1,5 @@
+import 'dart:ui' show PointerDeviceKind;
+
 import 'package:expressive_loading_indicator/expressive_loading_indicator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -488,3 +490,8 @@ class SectionHeader extends StatelessWidget {
             style: Theme.of(context).textTheme.labelLarge?.copyWith(color: Theme.of(context).colorScheme.primary)),
       );
 }
+
+/// Lets every pointer pull a page. Flutter only lets touch and trackpad do that by default, so on a PC the other
+/// pages were out of reach of the mouse.
+ScrollBehavior anyPointerDrags(BuildContext context) => ScrollConfiguration.of(context)
+    .copyWith(dragDevices: PointerDeviceKind.values.toSet(), scrollbars: false, overscroll: false);

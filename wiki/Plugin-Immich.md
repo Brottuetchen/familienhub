@@ -6,7 +6,7 @@ Voraussetzung: **Familienhub 1.0.0 oder neuer**. Ausführliche Beschreibung (Eng
 
 ## Was es tut
 
-- **Eine** Karte "An diesem Tag" mit bis zu 3 Fotos (einstellbar) zum Wischen. Unter jedem Foto steht, wie viele Jahre es her ist, dazu das Datum und ggf. die Beschreibung aus Immich. Antippen öffnet das Foto in Immich, aber nur, wenn eure Immich-Adresse mit `https://` beginnt.
+- **Eine** Karte "An diesem Tag" mit bis zu 3 Fotos (einstellbar) zum Wischen. Unter jedem Foto steht, wie viele Jahre es her ist, dazu das Datum und ggf. die Beschreibung aus Immich. Antippen zeigt das Foto groß in der App, ohne Anmeldung bei Immich. Beginnt eure Immich-Adresse mit `https://`, führt dort ein Knopf weiter zu Immich.
 - Quelle sind Immichs eigene "An diesem Tag"-Erinnerungen. Favoriten werden bevorzugt, verschiedene Jahre vor einem zweiten Foto desselben Jahres.
 - Keine Karte, wenn es nichts gibt oder Immich nicht antwortet. Der Heute-Bildschirm zeigt deswegen nie einen Fehler.
 - Nur Fotos, keine Videos. Das Ergebnis wird für den Tag zwischengespeichert.
