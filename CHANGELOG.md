@@ -5,7 +5,6 @@ All notable changes per release. Versions follow the Git tags (`v1.1.1` → imag
 ## [Unreleased]
 
 ### Added
-- **Kiosk mode for a wall tablet.** *More → Settings → Kiosk mode* shows clock, weather and the cards of "Today" in large, without a menu. It refreshes itself, keeps the screen on and opens again after a restart. Press and hold the clock to leave, with a PIN if you like. With its own guest account nobody changes tasks by accident. See [kiosk mode](docs/kiosk.md).
 - `AI-DECLARATION.md`: how AI was used to build the project.
 - **Plugin cards that do something.** A card on "Today" can have a switch and show a camera as a moving picture. See [Plugins](docs/plugins.md#cards-that-do-something).
 - On a tablet that hangs or stands upright the menu is at the bottom, like on a phone.

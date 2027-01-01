@@ -179,8 +179,7 @@ class TodayHeader extends ConsumerWidget {
 class TaskChecklist extends ConsumerStatefulWidget {
   final List<Task> tasks;
   final bool online;
-  final int limit;
-  const TaskChecklist({super.key, required this.tasks, required this.online, this.limit = 6});
+  const TaskChecklist({super.key, required this.tasks, required this.online});
 
   @override
   ConsumerState<TaskChecklist> createState() => _TaskChecklistState();
@@ -210,7 +209,7 @@ class _TaskChecklistState extends ConsumerState<TaskChecklist> {
     final people = {for (final p in ref.watch(peopleProvider).valueOrNull ?? const <Person>[]) p.id: p};
     return Column(
       children: [
-        for (final t in widget.tasks.take(widget.limit))
+        for (final t in widget.tasks.take(6))
           Padding(
             key: ValueKey(t.identity),
             padding: const EdgeInsets.symmetric(vertical: 1),
@@ -279,8 +278,7 @@ class _TaskTag extends StatelessWidget {
 class ShoppingQuick extends ConsumerStatefulWidget {
   final int openCount;
   final bool online;
-  final int limit;
-  const ShoppingQuick({super.key, required this.openCount, required this.online, this.limit = 4});
+  const ShoppingQuick({super.key, required this.openCount, required this.online});
 
   @override
   ConsumerState<ShoppingQuick> createState() => _ShoppingQuickState();
@@ -335,7 +333,7 @@ class _ShoppingQuickState extends ConsumerState<ShoppingQuick> {
         Text(
             l10n.shoppingOpenCount(count),
             style: muted),
-        for (final i in open.take(widget.limit))
+        for (final i in open.take(4))
           Row(
             key: ValueKey('shop-${i.uid}'),
             children: [
@@ -348,8 +346,8 @@ class _ShoppingQuickState extends ConsumerState<ShoppingQuick> {
               if (i.pending) const Icon(Icons.cloud_upload_outlined, size: 16),
             ],
           ),
-        if (open.length > widget.limit)
-          Padding(padding: const EdgeInsets.only(left: 12), child: Text(l10n.moreCount(open.length - widget.limit), style: muted)),
+        if (open.length > 4)
+          Padding(padding: const EdgeInsets.only(left: 12), child: Text(l10n.moreCount(open.length - 4), style: muted)),
         Padding( // auch offline: wird gemerkt
             padding: const EdgeInsets.only(top: 6),
             child: TextField(

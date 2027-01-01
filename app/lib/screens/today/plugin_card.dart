@@ -21,21 +21,18 @@ class PluginCard extends ConsumerWidget {
 
   /// Opens the link; replaced in tests.
   final Future<void> Function(Uri uri)? openUrl;
+  const PluginCard({super.key, required this.card, this.openUrl});
 
-  /// False on the kiosk: the card only shows, it leads nowhere.
-  final bool opens;
-  const PluginCard({super.key, required this.card, this.openUrl, this.opens = true});
-
-  Uri? get _link => opens ? _httpsUri(card.link) : null;
+  Uri? get _link => _httpsUri(card.link);
 
   Future<void> _open(Uri uri) =>
-      opens ? (openUrl ?? (u) => launchUrl(u, mode: LaunchMode.externalApplication))(uri) : Future<void>.value();
+      (openUrl ?? (u) => launchUrl(u, mode: LaunchMode.externalApplication))(uri);
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final muted = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
-    final page = opens ? card.page : null;
+    final page = card.page;
     final link = page == null ? _link : null;
     final slides = card.slides.length >= 2 ? card.slides : const <PluginCardSlide>[];
     final image = slides.isEmpty ? card.image : null;
@@ -43,7 +40,7 @@ class PluginCard extends ConsumerWidget {
     final photos = [
       if (image != null && !card.live) PluginCardSlide(image, caption: card.title, link: card.link) else ...slides,
     ];
-    void large(int first) => showPhotos(context, photos, first, open: opens ? (uri) => _open(uri) : null).ignore();
+    void large(int first) => showPhotos(context, photos, first, open: (uri) => _open(uri)).ignore();
     return SectionCard(
       key: Key('plugin-card-${card.key}'),
       icon: pluginCardIcon(card.icon),

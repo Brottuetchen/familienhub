@@ -64,7 +64,6 @@ Die ausführliche Doku ist auf Englisch; die Links unten führen dorthin.
 - **Android:** App mit Widgets, Schnellaktionen und Offline-Warteschlange. [Apps besorgen](docs/getting-started.md#3-get-the-apps)
 - **Web-App (PWA):** im Browser installierbar; Web Push funktioniert auch dort. [Mitteilungen](docs/notifications.md)
 - **iOS:** App zum Sideloaden aus dem Release; Push über ntfy. TestFlight und Widgets brauchen eine Apple-Lizenz, siehe [#9](https://github.com/Brottuetchen/familienhub/issues/9). [iPhone](docs/notifications.md#iphone)
-- **Kiosk-Modus:** ein Wandtablet mit Uhr, Wetter und großen Karten, ohne Menü. [Kiosk-Modus](docs/kiosk.md)
 - **Sprachen:** Deutsch und Englisch.
 
 <details>
