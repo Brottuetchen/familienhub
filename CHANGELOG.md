@@ -11,6 +11,7 @@ All notable changes per release. Versions follow the Git tags (`v1.2.0` → imag
 - With Mealie connected, new recipes and recipes imported from a link are stored in Mealie instead of the hub, with picture and amounts that can be scaled. Recipes already in the hub stay there.
 
 ### Fixed
+- Meals planned in Mealie were missing on "Today".
 - The number of servings of Mealie recipes was missing in the app.
 - Headings inside Mealie's preparation steps ran into the first sentence.
 - Mealie's ingredients were worded in English grammar ("400 g Möhre"); they follow the language of the app now.
