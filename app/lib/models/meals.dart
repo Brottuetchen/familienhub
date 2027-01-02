@@ -69,6 +69,40 @@ class RecipeSource {
   factory RecipeSource.fromJson(Map<String, dynamic> j) => RecipeSource(j['id'] as String, (j['name'] as String?) ?? j['id'] as String);
 }
 
+/// Recipe of the service that keeps the recipe book (`/api/recipe-sources/book`), e.g. Mealie.
+class SourceRecipe {
+  final String id;
+  final String title;
+  final int? minutes;
+  final int? servings;
+  final String? image;
+  final String? url;
+  const SourceRecipe({required this.id, required this.title, this.minutes, this.servings, this.image, this.url});
+
+  factory SourceRecipe.fromJson(Map<String, dynamic> j) => SourceRecipe(
+        id: '${j['id']}',
+        title: (j['title'] as String?) ?? '',
+        minutes: parseInt(j['minutes']),
+        servings: parseInt(j['servings']),
+        image: j['image'] as String?,
+        url: j['url'] as String?,
+      );
+}
+
+/// The recipe book of a connected service. Without one [source] is null and the hub keeps the recipes itself.
+class SourceBook {
+  final String? source;
+  final String name;
+  final SourceResult<SourceRecipe> result;
+  const SourceBook({this.source, this.name = '', this.result = const SourceResult(status: SourceStatus.ok)});
+
+  factory SourceBook.fromJson(Map<String, dynamic> j) => SourceBook(
+        source: j['source'] as String?,
+        name: (j['name'] as String?) ?? '',
+        result: SourceResult.fromJson(j, SourceRecipe.fromJson),
+      );
+}
+
 /// Recipe in the hub's recipe book (`/api/recipes`).
 class HubRecipe {
   final int? id;
@@ -82,8 +116,11 @@ class HubRecipe {
   final String? imageUrl;
   final String? tags;
 
+  /// Set when a new recipe was stored in a connected service (Mealie) instead of the hub; then [id] is null.
+  final String? savedIn;
+
   const HubRecipe({this.id, required this.title, this.description, this.ingredients = const [], this.instructions,
-      this.servings = 2, this.prepMinutes, this.sourceUrl, this.imageUrl, this.tags});
+      this.servings = 2, this.prepMinutes, this.sourceUrl, this.imageUrl, this.tags, this.savedIn});
 
   factory HubRecipe.fromJson(Map<String, dynamic> j) => HubRecipe(
         id: parseInt(j['id']),
@@ -96,6 +133,7 @@ class HubRecipe {
         sourceUrl: j['source_url'] as String?,
         imageUrl: j['image_url'] as String?,
         tags: j['tags'] as String?,
+        savedIn: j['source_name'] as String?,
       );
 
   Map<String, dynamic> toJson() => {

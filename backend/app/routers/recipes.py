@@ -110,6 +110,16 @@ async def get_recipe(recipe_id: int, db: Session = Depends(get_db), current_user
 
 @router.post("")
 async def create_recipe(data: RecipeRequest, db: Session = Depends(get_db), current_user: User = Depends(require_min_role(ROLE_PARTNER))):
+    """Stores a recipe in the hub's recipe book, or in Mealie if that is connected as recipe source. Then ``id`` is
+    null (it is no hub recipe) and ``source``, ``source_name``, ``recipe_id`` and ``url`` say where it is."""
+    from app.services.mealie import MealieUnavailable, is_recipe_book, mealie_service
+
+    if is_recipe_book():
+        try:
+            saved = await mealie_service.create(data.model_dump())
+        except MealieUnavailable as exc:
+            raise HTTPException(503, str(exc)) from exc
+        return {**data.model_dump(), "id": None, "source": "mealie", "source_name": "Mealie", **saved}
     recipe = Recipe(
         title=data.title,
         description=data.description,

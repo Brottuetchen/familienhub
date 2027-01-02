@@ -10,6 +10,7 @@ import respx
 from app.config import settings
 from app.services import cookidoo as cookidoo_module
 from app.services import config_store
+from tests.test_mealie import hub_recipe
 
 M = "http://mealie.test:9000"
 TODAY = date.today().isoformat()
@@ -123,9 +124,9 @@ def test_source_mode_week_button_leaves_ingredients_in_the_sources(client, auth,
 
 def test_source_mode_hub_recipes_still_merge_on_our_list(client, auth, cookidoo, mealie, monkeypatch):
     _mode(monkeypatch, "source")
-    rid = client.post("/api/recipes", headers=auth, json={"title": "Hubsuppe", "ingredients": ["1 Hubrübe"]}).json()["id"]
+    rid = hub_recipe("Hubsuppe", ["1 Hubrübe"])
     client.post("/api/recipes/%d/shopping" % rid, headers=auth)
-    rid2 = client.post("/api/recipes", headers=auth, json={"title": "Hubeintopf", "ingredients": ["2 Hubrüben"]}).json()["id"]
+    rid2 = hub_recipe("Hubeintopf", ["2 Hubrüben"])
     client.post("/api/recipes/%d/shopping" % rid2, headers=auth)
     assert _hub(client, auth)["3 Hubrüben"]["recipes"] == ["Hubsuppe", "Hubeintopf"]
 

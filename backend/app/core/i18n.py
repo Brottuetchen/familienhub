@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import json
 import re
+from contextvars import ContextVar
 from functools import lru_cache
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -341,8 +342,8 @@ EN: Dict[str, str] = {
     "Aktuelles Wetter für „Heute“.": "Current weather for “Today”.",
     "Push-Mitteilungen über ntfy – z. B. für iPhones ohne App-Store-App. Jede Person abonniert ihr eigenes geheimes Topic.":
         "Push notifications via ntfy – e.g. for iPhones without an App Store app. Everyone subscribes to their own secret topic.",
-    "Rezepte aus Mealie suchen und einplanen, Mealie-Essensplan im Wochenplan, Mealie-Einkaufsliste als Einkaufsquelle.":
-        "Search and plan recipes from Mealie, Mealie's meal plan in the week, Mealie's shopping list as shopping source.",
+    "Rezepte aus Mealie suchen und einplanen, neue und importierte Rezepte dort speichern, Mealie-Essensplan im Wochenplan, Mealie-Einkaufsliste als Einkaufsquelle.":
+        "Search and plan recipes from Mealie, keep new and imported recipes there, Mealie's meal plan in the week, Mealie's shopping list as shopping source.",
     "Rezepte suchen, auf Tage legen und Zutaten auf die Cookidoo-Einkaufsliste setzen.":
         "Search recipes, put them on days and add the ingredients to the Cookidoo shopping list.",
     "Schulferien, Müllabfuhr, Vereinstermine: abonnierte Kalender erscheinen im Familienkalender (nur lesen).":
@@ -412,6 +413,7 @@ EN: Dict[str, str] = {
     "Öffentliche/interne Adresse zum Öffnen im Browser; leer = wie oben": "Public/internal address for opening in the browser; empty = same as above",
     "z. B. http://homeassistant.local:8123": "e.g. http://homeassistant.local:8123",
     "z. B. http://mealie.lan:9000": "e.g. http://mealie.lan:9000",
+    "Mealie hat das Rezept nicht angenommen": "Mealie did not accept the recipe",
     "z. B. http://paperless.lan:8000": "e.g. http://paperless.lan:8000",
     "z. B. http://seerr.lan:5055": "e.g. http://seerr.lan:5055",
     "z. B. https://ntfy.sh oder http://ntfy.lan:8093": "e.g. https://ntfy.sh or http://ntfy.lan:8093",    # --- plugin installer (admin) ---
@@ -679,6 +681,10 @@ def known_or_english(header: Optional[str]) -> Optional[str]:
     return parse_accept_language(header) or ("en" if re.match(r"\s*[A-Za-z]{2}", header or "") else None)
 
 
+# Language of the request being answered, for services that ask other servers for texts
+current_language: ContextVar[str] = ContextVar("fh_language", default=DEFAULT)
+
+
 def request_language(request) -> str:
     """The app's own setting (``X-App-Language``) wins over the browser's ``Accept-Language``."""
     return (known_or_english(request.headers.get("x-app-language"))
@@ -719,8 +725,9 @@ def install(app) -> None:
 
     class TranslateMiddleware(BaseHTTPMiddleware):
         async def dispatch(self, request, call_next):
-            response = await call_next(request)
             lang = request_language(request)
+            current_language.set(lang)
+            response = await call_next(request)
             if lang != "en" or "application/json" not in response.headers.get("content-type", ""):
                 return response
             body = b"".join([chunk async for chunk in response.body_iterator])

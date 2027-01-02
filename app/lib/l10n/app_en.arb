@@ -1550,6 +1550,12 @@
   "importLinkLabel": "Link to the recipe page",
   "importFetch": "Read recipe",
   "importPreviewHint": "Check the recipe and edit it before you save it.",
+  "savedInSource": "Saved in {name}",
+  "@savedInSource": {
+    "placeholders": {
+      "name": {}
+    }
+  },
   "importNoRecipe": "No recipe data was found on this page. Nothing was saved.",
   "importBlocked": "The hub is not allowed to open this address.",
   "importUnreachable": "The page could not be loaded.",

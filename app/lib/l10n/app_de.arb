@@ -830,6 +830,7 @@
   "importLinkLabel": "Link zur Rezeptseite",
   "importFetch": "Rezept lesen",
   "importPreviewHint": "Prüfe das Rezept und passe es an, bevor du es speicherst.",
+  "savedInSource": "In {name} gespeichert",
   "importNoRecipe": "Auf dieser Seite wurden keine Rezeptdaten gefunden. Es wurde nichts gespeichert.",
   "importBlocked": "Diese Adresse darf der Hub nicht abrufen.",
   "importUnreachable": "Die Seite konnte nicht geladen werden.",

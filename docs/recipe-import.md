@@ -7,6 +7,23 @@ recipe in the normal editor: title, picture, servings, time, ingredients, steps 
 Check and edit it, then tap "Save". Nothing is stored before that. Afterwards it behaves like any hub recipe
 (plan it on a day, put the ingredients on the shopping list).
 
+## With Mealie
+
+If [Mealie](https://mealie.io) is connected as a recipe source, it keeps the recipe book: new and imported
+recipes are stored in Mealie instead of the hub, and the recipe book in the app lists Mealie's recipes next to
+the hub's own. Recipes that are already in the hub stay there.
+
+- Amount, unit and food are handed over separately where the line is clear ("500 g flour"), so Mealie can scale the
+  recipe. Mealie only recognises units and foods it knows; fill its lists under *Data Management* (*Seed*). Everything
+  else ("2-3 eggs", "salt to taste") stays as written.
+- Mealie fetches the picture and keeps its own copy.
+- If the name is taken, Mealie adds a number.
+- If Mealie cannot be reached, the app says so and nothing is saved. The form stays open.
+- Edit or delete these recipes in Mealie (*Open in Mealie*).
+- To keep new recipes in the hub although Mealie is connected, leave it out of `MEAL_PLANNING_SOURCES`.
+
+## Good to know
+
 - Pages without recipe data show a message and nothing is saved.
 - Times are read from ISO 8601 durations (`PT1H30M`); if there is no total time, preparation and cooking time are added.
 - Steps in sections (`HowToSection`) keep their headings as separate lines.

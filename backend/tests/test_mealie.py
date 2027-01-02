@@ -26,6 +26,18 @@ def mealie(monkeypatch):
         yield http
 
 
+def hub_recipe(title, ingredients):
+    """A recipe from before Mealie was connected (new ones are stored in Mealie)."""
+    from app.core.database import SessionLocal
+    from app.models.recipe import Recipe
+
+    with SessionLocal() as db:
+        recipe = Recipe(title=title, ingredients_json=json.dumps(ingredients), servings=2)
+        db.add(recipe)
+        db.commit()
+        return recipe.id
+
+
 def _recipe(rid="r1", name="Shakshuka", slug="shakshuka"):
     return {"id": rid, "name": name, "slug": slug, "image": "abc", "totalTimeSeconds": 1800}
 

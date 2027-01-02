@@ -16,6 +16,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
+from app.core.i18n import current_language
 from app.core.security import get_current_user, require_min_role
 from app.models.user import ROLE_PARTNER, User
 
@@ -60,6 +61,22 @@ async def list_sources(_: User = Depends(get_current_user)):
     return [{"id": p.id, "name": p.name} for p in built_in + recipe_plugins()]
 
 
+@router.get("/book")
+async def source_book(q: str = "", _: User = Depends(get_current_user)):
+    """Recipes of the source that keeps the recipe book (Mealie), shown next to the hub's own recipes.
+
+    New recipes from ``POST /api/recipes`` go there as well. ``source`` is null if the hub keeps them itself."""
+    from app.services.mealie import MealieUnavailable, is_recipe_book, mealie_service
+
+    if not is_recipe_book():
+        return {"source": None, "name": None, "status": "ok", "error": None, "items": []}
+    book = {"source": "mealie", "name": "Mealie"}
+    try:
+        return {**book, "status": "ok", "error": None, "items": await mealie_service.book(q.strip())}
+    except MealieUnavailable as exc:
+        return {**book, "status": "unavailable", "error": str(exc), "items": []}
+
+
 @router.get("/{source_id}/search")
 async def search(source_id: str, q: str, _: User = Depends(get_current_user)):
     service = _source(source_id)
@@ -75,7 +92,7 @@ async def search(source_id: str, q: str, _: User = Depends(get_current_user)):
 # spares the sources (and Cookidoo's login) when the family browses. No personal data is stored.
 _DETAIL_TTL = 3600
 _DETAIL_MAX = 300
-_details: Dict[Tuple[str, str], Tuple[float, Dict[str, Any]]] = {}
+_details: Dict[Tuple[str, str, str], Tuple[float, Dict[str, Any]]] = {}
 
 
 def _detail(title: Any, image: Any, minutes: Any, servings: Any, ingredients: Any, steps: Any, url: Any, source: str,
@@ -110,7 +127,7 @@ async def recipe_details(source_id: str, recipe_id: str, _: User = Depends(get_c
     if source_id == "hub":
         return _hub_recipe(recipe_id, db)
     service = _source(source_id)
-    key = (source_id, recipe_id)
+    key = (source_id, recipe_id, current_language.get())
     hit = _details.get(key)
     if hit and time.monotonic() - hit[0] < _DETAIL_TTL:
         return hit[1]
