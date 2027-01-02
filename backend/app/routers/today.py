@@ -141,6 +141,15 @@ async def get_today(
                     meals.append({"source": "cookidoo", "title": e.get("summary", "")})
             except Exception as exc:
                 logger.warning("Failed to fetch meals: %s", exc, exc_info=True)
+        from app.plugins.registry import plugin_registry
+        from app.services.mealie import MealieUnavailable, mealie_service
+
+        if plugin_registry.serves("meal_planning", "mealie"):
+            try:  # shorter than the limit of this part, so a hanging Mealie does not take the other meals with it
+                plan = await asyncio.wait_for(mealie_service.plan_between(today, today), 3)
+                meals += [{"source": "mealie", "title": e["title"]} for e in plan.get(today_str, [])]
+            except (MealieUnavailable, asyncio.TimeoutError) as exc:
+                logger.warning("Mealie für Heute nicht erreichbar: %s", exc or "Zeitüberschreitung")
         return meals
 
     async def shopping_part():

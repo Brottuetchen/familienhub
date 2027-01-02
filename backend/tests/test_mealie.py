@@ -23,6 +23,7 @@ def mealie(monkeypatch):
     with respx.mock(using="httpx", assert_all_called=False) as http:
         http.route(host="testserver").pass_through()
         http.get(f"{M}/api/groups/self").mock(return_value=httpx.Response(200, json={"slug": "home", "id": "g1", "name": "Home"}))
+        http.get(f"{M}/api/households/mealplans").mock(return_value=httpx.Response(200, json={"items": []}))
         yield http
 
 
@@ -139,3 +140,33 @@ def test_inactive_source_and_roles(client, auth):
     tok = client.post("/api/auth/login", json={"username": "mealie_kid", "password": "pw-12345"}).json()["access_token"]
     r = client.post("/api/recipe-sources/mealie/plan", headers={"Authorization": f"Bearer {tok}"}, json={"date": TODAY, "recipe_id": "r1"})
     assert r.status_code == 403
+
+
+def test_mealie_meals_of_today_on_the_today_page(client, auth, mealie):
+    plan = mealie.get(f"{M}/api/households/mealplans").mock(return_value=httpx.Response(200, json={"items": [
+        {"id": 9, "date": TODAY, "entryType": "dinner", "recipeId": "r1", "recipe": _recipe()}]}))
+    meals = client.get("/api/today", headers=auth).json()["meals"]
+    assert {"source": "mealie", "title": "Shakshuka"} in meals
+    assert plan.calls.last.request.url.params["start_date"] == plan.calls.last.request.url.params["end_date"]
+
+
+@pytest.mark.parametrize("trouble", ["down", "hanging"])
+def test_mealie_trouble_keeps_the_other_meals_of_today(client, auth, mealie, monkeypatch, trouble):
+    import asyncio
+
+    from app.services.mealie import mealie_service
+
+    async def hang(*_):
+        await asyncio.sleep(30)
+
+    if trouble == "down":
+        mealie.get(f"{M}/api/households/mealplans").mock(side_effect=httpx.ConnectError("down"))
+    else:
+        monkeypatch.setattr(mealie_service, "plan_between", hang)
+    made = client.post("/api/meals/plan", headers=auth, json={"date": TODAY, "custom_title": "Pfannkuchen"})
+    assert made.status_code == 200, made.text
+    try:
+        r = client.get("/api/today", headers=auth)
+        assert r.status_code == 200 and "Pfannkuchen" in [m["title"] for m in r.json()["meals"]]
+    finally:
+        client.delete(f"/api/meals/{made.json()['id']}", headers=auth)
