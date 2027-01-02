@@ -10,6 +10,16 @@ Ein Rezept von einer Webseite in euer Rezeptbuch holen, ohne abzutippen.
 4. Ihr bekommt das Rezept im normalen Editor: Titel, Bild, Portionen, Zeit, Zutaten, Schritte und Quellen-Link. **Prüfen, bei Bedarf ändern, dann Speichern.** Vorher wird nichts gespeichert.
 5. Danach ist es ein normales Hub-Rezept: auf einen Tag planen, Zutaten auf die Einkaufsliste.
 
+## Mit Mealie
+
+Ist [Mealie](https://mealie.io) als Rezeptquelle verbunden, liegt das Rezeptbuch dort: Neue und importierte Rezepte werden in Mealie gespeichert, und das Rezeptbuch in der App zeigt Mealies Rezepte neben denen aus dem Hub. Rezepte, die schon im Hub liegen, bleiben dort.
+
+- Menge, Einheit und Zutat werden getrennt übergeben, wo die Zeile eindeutig ist ("500 g Mehl"). Dann kann Mealie das Rezept umrechnen. Mealie erkennt nur Einheiten und Lebensmittel, die es kennt. Alles andere ("2-3 Eier", "etwas Salz") bleibt, wie es dasteht.
+- Mealie holt sich das Bild und behält eine eigene Kopie.
+- Gibt es den Namen schon, hängt Mealie eine Zahl an.
+- Ist Mealie nicht erreichbar, sagt die App das und speichert nichts. Das Formular bleibt offen.
+- Ändern und löschen könnt ihr diese Rezepte in Mealie (*In Mealie öffnen*).
+
 ## Gut zu wissen
 
 - Seiten **ohne Rezeptdaten** zeigen eine Meldung, es wird nichts gespeichert.

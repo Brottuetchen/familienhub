@@ -4,6 +4,18 @@ All notable changes per release. Versions follow the Git tags (`v1.2.0` → imag
 
 ## [Unreleased]
 
+### Added
+- **Mealie keeps the recipe book.** With Mealie connected as a recipe source, the recipe book lists its recipes next to the hub's own, to open, plan and put on the shopping list. See [recipe import](docs/recipe-import.md#with-mealie).
+
+### Changed
+- With Mealie connected, new recipes and recipes imported from a link are stored in Mealie instead of the hub, with picture and amounts that can be scaled. Recipes already in the hub stay there.
+
+### Fixed
+- The number of servings of Mealie recipes was missing in the app.
+- Headings inside Mealie's preparation steps ran into the first sentence.
+- Mealie's ingredients were worded in English grammar ("400 g Möhre"); they follow the language of the app now.
+- Recipes imported from some pages, such as chefkoch.de, had no picture. Notes in double brackets have one pair again.
+
 ## [1.2.0]
 
 Plugin cards with a switch and a moving picture, photos that open large inside the app, and a menu at the bottom on upright tablets.

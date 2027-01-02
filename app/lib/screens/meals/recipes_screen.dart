@@ -9,13 +9,22 @@ import '../../widgets/common.dart';
 import 'recipe_import_screen.dart';
 import 'recipe_quick_view.dart';
 
-final recipesProvider = FutureProvider.autoDispose.family<List<HubRecipe>, String>(
-    (ref, query) => ref.watch(apiClientProvider).recipes(query: query));
+/// The recipe book: the hub's own recipes and those of the service that keeps the book (Mealie), if connected.
+typedef RecipeBook = ({List<HubRecipe> hub, SourceBook source});
+
+final recipesProvider = FutureProvider.autoDispose.family<RecipeBook, String>((ref, query) async {
+  final api = ref.watch(apiClientProvider);
+  final parts = await Future.wait<Object>([api.recipes(query: query), api.sourceBook(query: query)]);
+  return (hub: parts[0] as List<HubRecipe>, source: parts[1] as SourceBook);
+});
 
 String _meta(HubRecipe r) =>
     r.prepMinutes == null ? l10n.servingsOnly(r.servings) : l10n.servingsMinutes(r.servings, r.prepMinutes!);
 
-/// The hub's recipe book. With [pickFor], tapping a recipe plans it on that day and closes with `true`.
+/// One line of the recipe book, from the hub or from the connected service.
+typedef _BookEntry = ({Key key, String title, String meta, VoidCallback onTap});
+
+/// The recipe book. With [pickFor], tapping a recipe plans it on that day and closes with `true`.
 class RecipesScreen extends ConsumerStatefulWidget {
   final DateTime? pickFor;
   const RecipesScreen({super.key, this.pickFor});
@@ -34,22 +43,42 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
     super.dispose();
   }
 
-  Future<void> _tap(HubRecipe r) async {
+  Future<void> _open(RecipeRef recipe, {int? hubId}) async {
     final day = widget.pickFor;
-    final result = await showRecipeQuickView(
-      context,
-      RecipeRef(source: 'hub', id: '${r.id}', title: r.title, url: r.sourceUrl, minutes: r.prepMinutes),
-      planDay: day,
-      canEdit: day == null,
-    );
+    final result = await showRecipeQuickView(context, recipe, planDay: day, canEdit: day == null);
     if (!mounted) return;
     if (result == QuickViewResult.changed && day != null) {
       Navigator.pop(context, true);
-    } else if (result == QuickViewResult.edit) {
-      await Navigator.push(context, MaterialPageRoute(builder: (_) => RecipeDetailScreen(recipeId: r.id!)));
+    } else if (result == QuickViewResult.edit && hubId != null) {
+      await Navigator.push(context, MaterialPageRoute(builder: (_) => RecipeDetailScreen(recipeId: hubId)));
     }
     ref.invalidate(recipesProvider);
   }
+
+  /// Hub recipes and those of the connected service in one list, by title.
+  List<_BookEntry> _entries(RecipeBook book) => [
+        for (final r in book.hub)
+          (
+            key: ValueKey('recipe-${r.id}'),
+            title: r.title,
+            meta: _meta(r),
+            onTap: () => _open(
+                RecipeRef(source: 'hub', id: '${r.id}', title: r.title, url: r.sourceUrl, minutes: r.prepMinutes),
+                hubId: r.id),
+          ),
+        for (final r in book.source.result.items)
+          (
+            key: ValueKey('recipe-${book.source.source}-${r.id}'),
+            title: r.title,
+            meta: [
+              if (r.servings != null) l10n.servingsOnly(r.servings!),
+              if (r.minutes != null) l10n.minutesShort(r.minutes!),
+              book.source.name,
+            ].join(' · '),
+            onTap: () => _open(RecipeRef(source: book.source.source!, id: r.id, title: r.title, image: r.image, url: r.url,
+                minutes: r.minutes, sourceLabel: book.source.name)),
+          ),
+      ]..sort((a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()));
 
   Future<void> _create() async {
     final saved = await Navigator.push<HubRecipe>(context, MaterialPageRoute(builder: (_) => const RecipeEditScreen()));
@@ -98,21 +127,39 @@ class _RecipesScreenState extends ConsumerState<RecipesScreen> {
           child: async.when(
             loading: () => const Center(child: HubLoader()),
             error: (e, _) => ErrorView(error: e, onRetry: () => ref.invalidate(recipesProvider)),
-            data: (list) => list.isEmpty
-                ? EmptyHint(icon: Icons.menu_book_outlined, text: _query.isNotEmpty
+            data: (book) {
+              final entries = _entries(book);
+              final problem = book.source.result.isOk ? null : book.source.result.error ?? l10n.recipeDetailsFailed;
+              if (entries.isEmpty && problem == null) {
+                return EmptyHint(icon: Icons.menu_book_outlined, text: _query.isNotEmpty
                     ? l10n.nothingFound
-                    : canEdit ? l10n.noRecipes : l10n.noRecipesYet)
-                : ListView(padding: const EdgeInsets.only(bottom: 96), children: [
-                    for (final r in list)
-                      ListTile(
-                        key: ValueKey('recipe-${r.id}'),
-                        leading: const Icon(Icons.restaurant_menu),
-                        title: Text(r.title),
-                        subtitle: Text(_meta(r)),
-                        trailing: const Icon(Icons.chevron_right),
-                        onTap: () => _tap(r),
-                      ),
-                  ]),
+                    : canEdit ? l10n.noRecipes : l10n.noRecipesYet);
+              }
+              return ListView.builder(
+                padding: const EdgeInsets.only(bottom: 96),
+                itemCount: entries.length + (problem == null ? 0 : 1),
+                itemBuilder: (context, i) {
+                  if (problem != null && i == 0) {
+                    return ListTile(
+                      key: const Key('recipe-book-problem'),
+                      leading: Icon(Icons.error_outline, color: Theme.of(context).colorScheme.error),
+                      title: Text(problem),
+                      trailing: IconButton(
+                          tooltip: l10n.retry, icon: const Icon(Icons.refresh), onPressed: () => ref.invalidate(recipesProvider)),
+                    );
+                  }
+                  final e = entries[i - (problem == null ? 0 : 1)];
+                  return ListTile(
+                    key: e.key,
+                    leading: const Icon(Icons.restaurant_menu),
+                    title: Text(e.title),
+                    subtitle: Text(e.meta),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: e.onTap,
+                  );
+                },
+              );
+            },
           ),
         ),
       ]),
@@ -309,7 +356,9 @@ class _RecipeEditScreenState extends ConsumerState<RecipeEditScreen> {
     setState(() => _saving = true);
     try {
       final saved = await ref.read(apiClientProvider).saveRecipe(recipe);
-      if (mounted) Navigator.pop(context, saved);
+      if (!mounted) return;
+      if (saved.savedIn != null) showInfo(context, l10n.savedInSource(saved.savedIn!));
+      Navigator.pop(context, saved);
     } catch (e) {
       if (mounted) {
         setState(() => _saving = false);

@@ -178,3 +178,18 @@ def test_child_may_not_import_and_anonymous_neither(client):
     child = _auth(client, "imp_kid", role="child")
     assert _preview(client, child, PAGE).status_code == 403
     assert client.post("/api/recipes/import/preview", json={"url": PAGE}).status_code in (401, 403)
+
+
+def test_notes_in_double_brackets_lose_one_pair():
+    page = ('<script type="application/ld+json">{"@type": "Recipe", "name": "Zopf", "recipeIngredient": '
+            '["500 g Mehl ((Type 550))", "1 Ei (Größe M (53 g))"]}</script>')
+    assert parse_recipe(page, PAGE)["ingredients"] == ["500 g Mehl (Type 550)", "1 Ei (Größe M (53 g))"]
+
+
+def test_picture_given_as_a_reference():
+    graph = ('{"@graph": [{"@type": "Recipe", "name": "Lasagne", "recipeIngredient": ["500 g Hack"], "image": {"@id": "%s#primaryimage"}}%s]}')
+    picture = ', {"@type": "ImageObject", "@id": "%s#primaryimage", "url": "https://img.example.test/lasagne.jpg"}' % PAGE
+    og = '<meta property="og:image" content="https://img.example.test/og.jpg">'
+    script = '<script type="application/ld+json">%s</script>'
+    assert parse_recipe(script % (graph % (PAGE, picture)) + og, PAGE)["image_url"] == "https://img.example.test/lasagne.jpg"
+    assert parse_recipe(script % (graph % (PAGE, "")) + og, PAGE)["image_url"] == "https://img.example.test/og.jpg"

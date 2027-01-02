@@ -44,6 +44,17 @@ mixin MealsApi on ApiClientBase {
     return _maps(await _send('GET', '/api/recipes$q')).map(HubRecipe.fromJson).toList();
   }
 
+  /// Recipes of the service that keeps the recipe book (Mealie); empty if there is none or the server is older.
+  Future<SourceBook> sourceBook({String? query}) async {
+    final q = query == null || query.isEmpty ? '' : '?q=${Uri.encodeQueryComponent(query)}';
+    try {
+      return SourceBook.fromJson(await _send('GET', '/api/recipe-sources/book$q') as Map<String, dynamic>);
+    } on ApiException catch (e) {
+      if (e.statusCode == 404) return const SourceBook();
+      rethrow;
+    }
+  }
+
   Future<HubRecipe> recipe(int id) async => HubRecipe.fromJson(await _send('GET', '/api/recipes/$id') as Map<String, dynamic>);
 
   Future<HubRecipe> saveRecipe(HubRecipe r) async => HubRecipe.fromJson(await (r.id == null

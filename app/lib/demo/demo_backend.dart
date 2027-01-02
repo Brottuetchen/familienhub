@@ -120,6 +120,7 @@ class DemoBackend extends http.BaseClient {
         ('POST', ['meals', 'shopping-list']) => _mealsToShopping(q),
         ('DELETE', ['meals', final id]) => _remove(data.meals, id),
         ('GET', ['recipe-sources']) => const [],
+        ('GET', ['recipe-sources', 'book']) => const {'source': null, 'name': null, 'status': 'ok', 'error': null, 'items': []},
         ('GET', ['recipe-sources', 'hub', 'recipes', final id]) => _recipeDetails(_find(data.recipes, id)),
         ('GET', ['recipes']) => [
             for (final r in data.recipes)

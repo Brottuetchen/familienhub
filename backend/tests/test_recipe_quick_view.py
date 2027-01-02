@@ -71,14 +71,15 @@ def test_cookidoo_failure_is_soft_and_not_cached(client, auth, fake):  # noqa: F
 def test_mealie_details(client, auth, mealie):  # noqa: F811
     route = mealie.get(f"{M}/api/recipes/r1").mock(return_value=httpx.Response(200, json={
         "id": "r1", "name": "Shakshuka", "slug": "shakshuka", "image": "abc", "totalTimeSeconds": 1800,
-        "recipeServings": 4,
+        "recipeServings": 4.0,
         "recipeIngredient": [{"display": "4 Eier"}, {"originalText": "1 Dose Tomaten"}, {"note": ""}],
         "recipeInstructions": [{"title": "Sauce", "text": "Tomaten kochen"}, {"text": "Eier einschlagen"}]}))
     r = client.get("/api/recipe-sources/mealie/recipes/r1", headers=auth).json()
     assert set(r) == KEYS
     assert (r["status"], r["title"], r["minutes"], r["servings"]) == ("ok", "Shakshuka", 30, 4)
+    assert isinstance(r["servings"], int)  # 4.0 would not be shown in the app
     assert r["ingredients"] == ["4 Eier", "1 Dose Tomaten"]
-    assert r["steps"] == ["Sauce Tomaten kochen", "Eier einschlagen"]
+    assert r["steps"] == ["Sauce: Tomaten kochen", "Eier einschlagen"]
     assert r["url"] == "https://mealie.example.org/g/home/r/shakshuka"
     assert r["image"].startswith("https://mealie.example.org/api/media/recipes/r1/")
     assert route.calls.last.request.headers["Authorization"] == "Bearer mealie-token"

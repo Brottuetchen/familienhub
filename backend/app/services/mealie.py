@@ -6,16 +6,22 @@ Errors come as ``MealieUnavailable`` with a short message, never as raw exceptio
 
 from __future__ import annotations
 
+import re
 from datetime import date
 from typing import Any, Dict, List, Optional
 from urllib.parse import quote
 
 import httpx
 
+from app.core.i18n import current_language
 from app.core.logging_config import get_logger
 from app.plugins.base import get_setting
 
 logger = get_logger("service.mealie")
+
+
+# Mealie words ingredients by language ("400 g Möhren", "400 g carrot") and only knows full codes
+_LOCALES = {"de": "de-DE", "en": "en-US"}
 
 
 class MealieUnavailable(Exception):
@@ -27,6 +33,13 @@ def plugin_active() -> bool:
 
     plugin = plugin_registry.get("mealie")
     return bool(plugin and plugin.active)
+
+
+def is_recipe_book() -> bool:
+    """New recipes (typed in or imported from a link) are stored in Mealie while it is the recipe source."""
+    from app.plugins.registry import plugin_registry
+
+    return plugin_registry.serves("meal_planning", "mealie")
 
 
 def _base() -> str:
@@ -44,6 +57,99 @@ def _minutes(recipe: Dict[str, Any]) -> Optional[int]:
     return None
 
 
+def _servings(recipe: Dict[str, Any]) -> Optional[int]:
+    """Whole number: Mealie sends 4.0, which the app does not read as a number of servings."""
+    value = recipe.get("recipeServings") or recipe.get("recipeYieldQuantity")
+    return max(1, round(value)) if isinstance(value, (int, float)) and value > 0 else None
+
+
+def _names(thing: Optional[Dict[str, Any]]) -> List[str]:
+    """Every spelling of a Mealie food or unit: name, plural, abbreviation, aliases."""
+    thing = thing or {}
+    keys = ("name", "pluralName", "abbreviation", "pluralAbbreviation")
+    names = [thing.get(k) for k in keys] + [(a or {}).get("name") for a in thing.get("aliases") or []]
+    return [n for n in names if isinstance(n, str) and n.strip()]
+
+
+_FRACTIONS = {"½": 1 / 2, "¼": 1 / 4, "¾": 3 / 4, "⅓": 1 / 3, "⅔": 2 / 3, "⅛": 1 / 8}
+_AMOUNT = re.compile(r"\s*(?:(\d+)\s+(\d+)/(\d+)|(\d+)/(\d+)|(\d+(?:[.,]\d+)?)\s*([½¼¾⅓⅔⅛])?|([½¼¾⅓⅔⅛]))\s*")
+
+
+def _amount(line: str) -> tuple:
+    """Number at the start of an ingredient line and the text after it; ``(None, line)`` without a clear one."""
+    m = _AMOUNT.match(line)
+    if not m or re.match(r"(?:[-–—/]|bis\b|to\b)\s*[\d½¼¾⅓⅔⅛]", line[m.end():]):  # "2-3 eggs" stays text
+        return None, line
+    whole, top, bottom, top2, bottom2, number, extra, alone = m.groups()
+    if number and re.fullmatch(r"[1-9]\d{0,2}\.\d{3}", number):  # "1.000 g": a thousand in German, one in English
+        return None, line
+    if "0" in (bottom, bottom2):
+        return None, line
+    if whole:
+        value = int(whole) + int(top) / int(bottom)
+    elif top2:
+        value = int(top2) / int(bottom2)
+    elif number:
+        value = float(number.replace(",", ".")) + _FRACTIONS.get(extra or "", 0)
+    else:
+        value = _FRACTIONS[alone]
+    return (round(value, 3), line[m.end():]) if value > 0 else (None, line)
+
+
+def _after(text: str, thing: Optional[Dict[str, Any]]) -> Optional[str]:
+    """The rest of the text if it starts with a name of this Mealie food or unit, else ``None``."""
+    if not (thing or {}).get("id"):
+        return None
+    for name in sorted(_names(thing), key=len, reverse=True):
+        m = re.match(rf"{re.escape(name)}(?![^\W_]|\()\.?[\s,;]*", text, re.I)  # "Zwiebel(n)" stays one word
+        if m:
+            return text[m.end():]
+    return None
+
+
+def _ingredient(line: str, parsed: Any) -> Dict[str, Any]:
+    """One ingredient line for Mealie: amount, unit and food where they are certain, so the recipe can be scaled.
+
+    Mealie's parser also guesses similar words, so unit and food only count if the line literally says them, in this
+    order. Everything else stays in the note: read in a row, the parts are the line again."""
+    plain = {"quantity": 0, "unit": None, "food": None, "note": line, "originalText": line}
+    found = (parsed or {}).get("ingredient") if isinstance(parsed, dict) else None
+    if not isinstance(found, dict):
+        return plain
+    amount, rest = _amount(line)
+    # A second amount ("3 tbsp milk + 1 tbsp cream") would not be scaled; fine in brackets, in percent or as flour type
+    if re.search(r"\d(?![\d.,]*\s*%)", re.sub(r"\([^)]*\)|\btype?\s*\d+|\b\d{3,4}$", "", rest.strip(), flags=re.I)):
+        return plain
+    unit, food = found.get("unit") if amount else None, found.get("food")
+    after = _after(rest, unit)
+    unit, rest = (unit, after) if after is not None else (None, rest)
+    after = _after(rest, food)
+    food, rest = (food, after) if after is not None else (None, rest)
+    if not amount and (not food or rest):
+        return plain
+    return {"quantity": amount or 0, "unit": unit, "food": food, "note": rest.strip(), "originalText": line}
+
+
+def _instructions(text: Optional[str]) -> List[Dict[str, str]]:
+    """Steps from the editor, one per line. A short line ending in ":" is the heading of the steps below it."""
+    steps: List[Dict[str, str]] = []
+    heading = ""
+    for line in (text or "").splitlines():
+        line = re.sub(r"^\s*\d+[.)]\s+", "", line).strip()
+        if not line:
+            continue
+        if line.endswith(":") and len(line) <= 80:
+            if heading:
+                steps.append({"title": "", "text": heading})
+            heading = line[:-1].strip()
+            continue
+        steps.append({"title": heading, "text": line})
+        heading = ""
+    if heading:
+        steps.append({"title": "", "text": heading})
+    return steps
+
+
 class MealieService:
     def __init__(self):
         self._group_slug: Optional[str] = None
@@ -54,7 +160,8 @@ class MealieService:
             raise MealieUnavailable("Mealie ist nicht eingerichtet")
         try:
             async with httpx.AsyncClient(timeout=15) as client:
-                resp = await client.request(method, f"{base}{path}", headers={"Authorization": f"Bearer {token}"}, **kwargs)
+                resp = await client.request(method, f"{base}{path}", headers={
+                    "Authorization": f"Bearer {token}", "Accept-Language": _LOCALES.get(current_language.get(), "en-US")}, **kwargs)
         except httpx.HTTPError as exc:
             logger.warning("Mealie nicht erreichbar: %s", type(exc).__name__)
             raise MealieUnavailable("Mealie nicht erreichbar") from exc
@@ -87,17 +194,70 @@ class MealieService:
                   "url": await self._recipe_url(r.get("slug"))} for r in (data or {}).get("items", [])]
         return {"items": items, "total": (data or {}).get("total", len(items))}
 
+    async def book(self, query: str = "") -> List[Dict[str, Any]]:
+        """All recipes (or those matching the search) for the recipe book in the app, by name."""
+        params: Dict[str, Any] = {"perPage": 500, "page": 1, "orderBy": "name", "orderDirection": "asc"}
+        if query:
+            params["search"] = query
+        data = await self._call("GET", "/api/recipes", params=params)
+        return [{"id": r["id"], "title": r.get("name") or "", "minutes": _minutes(r), "servings": _servings(r),
+                 "image": self._image(r), "url": await self._recipe_url(r.get("slug"))}
+                for r in (data or {}).get("items", [])]
+
+    async def create(self, draft: Dict[str, Any]) -> Dict[str, Any]:
+        """Stores a recipe of the hub's editor (typed in or imported from a link) in Mealie."""
+        slug = await self._call("POST", "/api/recipes", json={"name": draft["title"]})
+        if not isinstance(slug, str) or not slug:
+            raise MealieUnavailable("Mealie hat das Rezept nicht angenommen")
+        path = f"/api/recipes/{quote(slug, safe='')}"
+        minutes = draft.get("prep_minutes")
+        # No name here: if it is taken, Mealie has just numbered the new recipe and would refuse the plain name
+        body = {
+            "description": draft.get("description") or "",
+            "recipeServings": draft.get("servings") or 0,
+            "recipeIngredient": await self._ingredients(draft.get("ingredients") or []),
+            "recipeInstructions": _instructions(draft.get("instructions")),
+            "orgURL": draft.get("source_url"),
+            "totalTime": f"{minutes} min" if minutes else None,
+            "totalTimeSeconds": minutes * 60 if minutes else None,
+        }
+        try:
+            saved = await self._call("PATCH", path, json=body) or {}
+        except MealieUnavailable:
+            try:  # no empty shell of a recipe left behind
+                await self._call("DELETE", path)
+            except MealieUnavailable:
+                logger.warning("Mealie: unvollständiges Rezept konnte nicht entfernt werden")
+            raise
+        if draft.get("image_url"):
+            try:  # Mealie fetches and keeps its own copy of the picture
+                await self._call("POST", f"{path}/image", json={"url": draft["image_url"]}, timeout=40)
+            except MealieUnavailable:
+                logger.info("Mealie: Bild zum Rezept nicht übernommen")
+        return {"recipe_id": saved.get("id") or slug, "title": saved.get("name") or draft["title"],
+                "url": await self._recipe_url(saved.get("slug") or slug)}
+
+    async def _ingredients(self, lines: List[str]) -> List[Dict[str, Any]]:
+        if not lines:
+            return []
+        try:
+            parsed = await self._call("POST", "/api/parser/ingredients", json={"parser": "brute", "ingredients": lines})
+        except MealieUnavailable:
+            parsed = None
+        if not isinstance(parsed, list) or len(parsed) != len(lines):
+            parsed = [None] * len(lines)
+        return [_ingredient(line, hit) for line, hit in zip(lines, parsed)]
+
     async def recipe(self, recipe_id: str) -> Dict[str, Any]:
         """Details for the quick view: ingredients and steps as plain text."""
         r = await self._call("GET", f"/api/recipes/{quote(recipe_id, safe='')}") or {}
         ingredients = [(i.get("display") or i.get("originalText") or i.get("note") or "").strip()
                        for i in r.get("recipeIngredient") or [] if isinstance(i, dict)]
-        steps = [" ".join(p for p in ((i.get("title") or "").strip(), (i.get("text") or "").strip()) if p)
+        steps = [": ".join(p for p in ((i.get("title") or "").strip(), (i.get("text") or "").strip()) if p)
                  for i in r.get("recipeInstructions") or [] if isinstance(i, dict)]
-        servings = r.get("recipeServings") or r.get("recipeYieldQuantity")
         return {"id": r.get("id") or recipe_id, "name": r.get("name") or "", "image": self._image(r),
                 "url": await self._recipe_url(r.get("slug")), "minutes": _minutes(r),
-                "servings": servings if isinstance(servings, (int, float)) and servings > 0 else None,
+                "servings": _servings(r),
                 "ingredients": [i for i in ingredients if i], "steps": [x for x in steps if x]}
 
     async def plan_between(self, start: date, end: date) -> Dict[str, List[Dict[str, Any]]]:

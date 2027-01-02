@@ -8,7 +8,7 @@ class MealiePlugin(Plugin):
         super().__init__(
             id="mealie",
             name="Mealie",
-            description="Rezepte aus Mealie suchen und einplanen, Mealie-Essensplan im Wochenplan, Mealie-Einkaufsliste als Einkaufsquelle.",
+            description="Rezepte aus Mealie suchen und einplanen, neue und importierte Rezepte dort speichern, Mealie-Essensplan im Wochenplan, Mealie-Einkaufsliste als Einkaufsquelle.",
             capabilities=frozenset({"meal_planning", "meal_source", "shopping"}),
             settings=(
                 Setting("MEALIE_URL", "Adresse (vom Server aus erreichbar)", help="z. B. http://mealie.lan:9000"),

@@ -8,6 +8,7 @@ import pytest
 import respx
 
 from app.services import cookidoo as cookidoo_module
+from tests.test_mealie import hub_recipe
 
 M = "http://mealie.test:9000"
 TODAY = date.today().isoformat()
@@ -76,7 +77,7 @@ def _mealie_plan(http):
 
 
 def _hub_recipe(client, h):
-    rid = client.post("/api/recipes", headers=h, json={"title": "Chili", "ingredients": ["Mais", "Bohnen"]}).json()["id"]
+    rid = hub_recipe("Chili", ["Mais", "Bohnen"])
     client.post("/api/meals/plan", headers=h, json={"date": TODAY, "recipe_id": rid})
 
 

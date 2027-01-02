@@ -72,7 +72,7 @@ def _image(value: Any, base: str) -> Optional[str]:
                 return url
         return None
     elif isinstance(value, dict):
-        return _image(value.get("url") or value.get("contentUrl") or value.get("@id"), base)
+        return _image(value.get("url") or value.get("contentUrl"), base)
     else:
         return None
     if not url:
@@ -128,6 +128,7 @@ def _ingredients(value: Any) -> List[str]:
     out = []
     for item in value:
         line = _line(item if isinstance(item, str) else (item.get("name") if isinstance(item, dict) else ""))
+        line = re.sub(r"\(\(([^()]*)\)\)", r"(\1)", line)  # some recipe plugins put brackets around a note in brackets
         if line:
             out.append(line[:200])
     return out[:100]
@@ -283,9 +284,15 @@ def parse_recipe(page: str, page_url: str) -> Optional[Dict[str, Any]]:
     except Exception:  # noqa: BLE001 - broken markup must never raise into the UI
         pass
     best: Optional[Dict[str, Any]] = None
-    for data in _json_blocks(scanner.jsonld):
+    blocks = list(_json_blocks(scanner.jsonld))
+    images = {node["@id"]: node for data in blocks for node in _walk(data)
+              if isinstance(node.get("@id"), str) and _image(node, page_url)}
+    for data in blocks:
         for node in _walk(data):
             if "recipe" in _types(node):
+                image = node.get("image")
+                if isinstance(image, dict) and image.get("@id") in images:  # only a reference to the picture elsewhere
+                    node = {**node, "image": images[image["@id"]]}
                 draft = _from_node(node, page_url)
                 if draft and (best is None or len(draft["ingredients"]) + len((draft["instructions"] or "")) >
                               len(best["ingredients"]) + len((best["instructions"] or ""))):
